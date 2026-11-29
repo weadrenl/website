@@ -306,7 +306,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/airtime/back.webp' }, { label: 'Front', src: 'lab/airtime/front.webp' }],
     refs: [
-      { src: 'lab/airtime/back-print.webp', w: 900, h: 1161, label: 'The back print, about 56 cm across, nearly the whole back', bg: '#151515' },
+      { src: 'lab/airtime/back-print.webp', w: 900, h: 1161, label: 'The back print, about 60 cm across, nearly the whole back', bg: '#151515' },
       { src: 'lab/airtime/dots.jpg', w: 760, h: 600, label: 'Up close: round dots, never solid, so it stays soft' },
     ],
     note: MOCKUP,
