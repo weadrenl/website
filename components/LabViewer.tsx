@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { img } from '@/lib/assets';
-import { LAB_RANGES } from '@/lib/lab';
+import { LAB_RANGES, sideFor } from '@/lib/lab';
 import { rupee } from './hooks';
 import { labTrack } from '@/lib/labtrack';
 import type { ShowItem } from './LabStrip';
@@ -53,7 +53,7 @@ export function LabViewer({ items, all, focus, instant, view, picks, onPick, ans
   const at = Math.max(0, items.findIndex((x) => x.id === cur));
   const [shown, setShown] = useState<Record<string, number>>(() => {
     const wide = isWide();
-    return Object.fromEntries(all.map((d) => [d.id, wide && d.shots.length > 1 ? d.shots.length : Math.max(0, d.shots.findIndex((s) => s.label === view))]));
+    return Object.fromEntries(all.map((d) => [d.id, wide && d.shots.length > 1 ? d.shots.length : Math.max(0, d.shots.findIndex((s) => s.label === sideFor(d, view)))]));
   });
   const lastFocus = useRef(-1);
   // The heart: a pop and a burst on the button, a big heart on the photo after a double tap, then "Would you buy it?".

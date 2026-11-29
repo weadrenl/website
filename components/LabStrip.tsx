@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { img } from '@/lib/assets';
-import { LAB_RANGES, type LabDesign, type LabRange } from '@/lib/lab';
+import { LAB_RANGES, sideFor, type LabDesign, type LabRange } from '@/lib/lab';
 import { labTrack } from '@/lib/labtrack';
 import { startTracking } from '@/lib/track';
 import { LabViewer } from './LabViewer';
@@ -134,7 +134,7 @@ export function LabShowroom({ items }: { items: ShowItem[] }) {
       </div>
       <div className="lab-cards" ref={strip} onScroll={onScroll}>
         {shown.map((d, i) => {
-          const s = d.shots.find((x) => x.label === view) ?? d.shots[0];
+          const s = d.shots.find((x) => x.label === sideFor(d, view)) ?? d.shots[0];
           const o = d.shots.find((x) => x.label !== s.label && VIEWS.includes(x.label));   // shown on hover with a mouse
           return (
             <a key={d.id} href={`#${d.id}`} className={d.range === 'archive' ? 'lab-card lab-card-archive' : 'lab-card'} onClick={(e) => { e.preventDefault(); setFull({ id: d.id, n: 0 }); labTrack('lab_open', { id: d.id, line: filter }); }}>

@@ -32,6 +32,8 @@ export type LabDesign = {
   /** What we want to learn from this one. */
   note?: string;
   range: LabRange;
+  /** The side that tells the design apart, when it is the front (SUNDOWN, WHITE ROOM): cards and the full view open on it. */
+  lead?: 'Front';
   /** A sister design on the same idea in the other line, shown side by side in the full view (WAKE and BARREL). */
   pair?: { id: string; label: string };
 };
@@ -56,6 +58,10 @@ export const LAB_RANGES: { id: LabRange; name: string; blurb: string }[] = [
   { id: 'mountain', name: 'Mountain release', blurb: 'The next drop. Peaks, powder and the people who ride them.' },
   { id: 'archive', name: 'Archive', blurb: 'Everything we tried before this, kept for the record.' },
 ];
+
+/** Which picture to show for the Back/Front switch: a design led by its front shows the front first, the logo back second. */
+export const sideFor = (d: { lead?: 'Front' }, view: string) =>
+  d.lead === 'Front' ? (view === 'Back' ? 'Front' : view === 'Front' ? 'Back' : view) : view;
 
 export const LAB_STATUS: Record<LabStatus, string> = {
   site: 'On the site · Batch 01',
@@ -341,13 +347,13 @@ const tests: LabDesign[] = [
   },
   {
     // 2026-11-29, the founder's pick: a friend's photograph (used with their OK, per the founder), framed on the chest, the
-    // powder breaking out of the frame and over the shoulder. Front only: the back is plain, so the card shows the front.
+    // powder breaking out of the frame and over the shoulder. Led by the front; the ADRENL logo on the back (2026-11-29).
     id: 'whiteroom', name: 'WHITE ROOM', colour: 'Black', swatch: '#1d1d1d', field: 'Snow',
     line: 'Inside the spray.',
-    story: 'A snowboarder lays a turn into deep snow and the spray goes up like a wall. A friend\u2019s photograph, framed on your chest, and the powder does not stay in the frame: it bursts out over the corner and across your shoulder. The back is plain.',
+    story: 'A snowboarder lays a turn into deep snow and the spray goes up like a wall. A friend\u2019s photograph, framed on your chest, and the powder does not stay in the frame: it bursts out over the corner and across your shoulder. On the back, the ADRENL logo.',
     print: 'A framed snowboard photograph on the chest, its powder spray bursting out of the frame',
-    status: 'test', show: true, range: 'bold',
-    shots: [{ label: 'Front', src: 'lab/whiteroom/front.webp' }],
+    status: 'test', show: true, range: 'bold', lead: 'Front',
+    shots: [{ label: 'Front', src: 'lab/whiteroom/front.webp' }, { label: 'Back', src: 'lab/whiteroom/back.webp' }],
     refs: [
       { src: 'lab/whiteroom/chest.jpg', w: 1000, h: 731, label: 'On the chest: the frame about 34 cm across, the spray over the shoulder' },
       { src: 'lab/whiteroom/print.jpg', w: 900, h: 788, label: 'The print', bg: '#151515' },
@@ -462,13 +468,13 @@ const tests: LabDesign[] = [
     // Lifted from its flat print on black; the print file needs the designer's original.
     id: 'sundown', name: 'SUNDOWN', colour: 'Black', swatch: '#1d1d1d', field: 'Mountain',
     line: 'Stay out till the light goes.',
-    story: 'The sun goes down behind a ridge of peaks and pines, red at the top of the arc and burning orange at the treeline, and ADRENL runs underneath like a trail sign. The trees and the rock are the tee\u2019s own black. On the front, only ADRENL raised in black.',
-    print: 'A red-orange sunset arc over mountains and pines, the ADRENL wordmark below',
-    status: 'test', show: true, range: 'bold',
-    shots: [{ label: 'Back', src: 'lab/sundown/back.webp' }, { label: 'Front', src: 'lab/sundown/front.webp' }],
+    story: 'The sun goes down behind a ridge of peaks and pines, red at the top of the arc and burning orange at the treeline, and ADRENL runs underneath like a trail sign. On your chest; the trees and the rock are the tee\u2019s own black. On the back, the ADRENL logo.',
+    print: 'A red-orange sunset arc over mountains and pines on the chest, the ADRENL logo on the back',
+    status: 'test', show: true, range: 'bold', lead: 'Front',
+    shots: [{ label: 'Front', src: 'lab/sundown/front.webp' }, { label: 'Back', src: 'lab/sundown/back.webp' }],
     refs: [
-      { src: 'lab/sundown/back-print.webp', w: 900, h: 691, label: 'The back print, about 40 x 31 cm', bg: '#151515' },
-      { src: 'lab/sundown/close.jpg', w: 780, h: 750, label: 'On the back' },
+      { src: 'lab/sundown/back-print.webp', w: 900, h: 691, label: 'The chest print, about 30 x 23 cm', bg: '#151515' },
+      { src: 'lab/sundown/close.jpg', w: 830, h: 750, label: 'On the chest' },
     ],
     note: MOCKUP,
   },
