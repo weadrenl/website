@@ -51,7 +51,7 @@ const LINES: { id: LabRange; name: string; blurb: string }[] = [
  * The Mountain release (founder, 2026-11-29): these on top, in this order, and the lab opens on them; every other design goes
  * to the Archive, shown quieter. Each design keeps its own line in LINES; the lab only regroups them.
  */
-export const MOUNTAIN_RELEASE = ['summit', 'whiteroom', 'ridge', 'whiteout', 'airtime', 'powder', 'icefall'];
+export const MOUNTAIN_RELEASE = ['summit', 'sundown', 'basecamp', 'whiteroom', 'ridge', 'whiteout', 'airtime', 'powder', 'icefall'];
 export const LAB_RANGES: { id: LabRange; name: string; blurb: string }[] = [
   { id: 'mountain', name: 'Mountain release', blurb: 'The next drop. Peaks, powder and the people who ride them.' },
   { id: 'archive', name: 'Archive', blurb: 'Everything we tried before this, kept for the record.' },
@@ -92,7 +92,11 @@ const batch01: LabDesign[] = DESIGNS.map((d) => ({
   status: 'site',
   show: true,
   range: 'batch01',
-  shots: d.shots.map((s) => ({ label: s.label, src: s.cut })),
+  // RIDGE in the lab (founder, 2026-11-29): only the mountain and RIDGE on the back, the site's own logo on the front. The shop
+  // keeps its photos until the tee itself changes.
+  shots: d.id === 'ridge'
+    ? [{ label: 'Back', src: 'lab/ridge/back.webp' }, { label: 'Front', src: 'lab/ridge/front.webp' }]
+    : d.shots.map((s) => ({ label: s.label, src: s.cut })),
   refs: [
     { src: d.flat, w: 1100, h: 1375, label: 'Flat lay' },
     { src: d.art.ink, w: d.art.w, h: d.art.h, label: d.print },
@@ -450,6 +454,36 @@ const tests: LabDesign[] = [
     refs: [
       { src: 'lab/summit/back-print.webp', w: 900, h: 1148, label: 'The back print, about 36 x 46 cm', bg: '#151515' },
       { src: 'lab/summit/close.jpg', w: 780, h: 750, label: 'On the back' },
+    ],
+    note: MOCKUP,
+  },
+  {
+    // 2026-11-29, the founder's own design (made by the team): a sunset arc over peaks and pines, the ADRENL wordmark in orange.
+    // Lifted from its flat print on black; the print file needs the designer's original.
+    id: 'sundown', name: 'SUNDOWN', colour: 'Black', swatch: '#1d1d1d', field: 'Mountain',
+    line: 'Stay out till the light goes.',
+    story: 'The sun goes down behind a ridge of peaks and pines, red at the top of the arc and burning orange at the treeline, and ADRENL runs underneath like a trail sign. The trees and the rock are the tee\u2019s own black. On the front, only ADRENL raised in black.',
+    print: 'A red-orange sunset arc over mountains and pines, the ADRENL wordmark below',
+    status: 'test', show: true, range: 'bold',
+    shots: [{ label: 'Back', src: 'lab/sundown/back.webp' }, { label: 'Front', src: 'lab/sundown/front.webp' }],
+    refs: [
+      { src: 'lab/sundown/back-print.webp', w: 900, h: 691, label: 'The back print, about 40 x 31 cm', bg: '#151515' },
+      { src: 'lab/sundown/close.jpg', w: 780, h: 750, label: 'On the back' },
+    ],
+    note: MOCKUP,
+  },
+  {
+    // 2026-11-29, the founder's own design (made by the team): a yellow tent among the pines, ADRENL in white with its star.
+    // Lifted from a photo of the print on a back; the print file needs the designer's original.
+    id: 'basecamp', name: 'BASECAMP', colour: 'Black', swatch: '#1d1d1d', field: 'Mountain',
+    line: 'Home is where you pitch it.',
+    story: 'A yellow tent glowing among the pines, the forest floor in greens like an old screen print, and ADRENL over it under a single star. Printed on your back. On the front, only ADRENL raised in black.',
+    print: 'A yellow tent among pines in greens, the ADRENL wordmark above',
+    status: 'test', show: true, range: 'bold',
+    shots: [{ label: 'Back', src: 'lab/basecamp/back.webp' }, { label: 'Front', src: 'lab/basecamp/front.webp' }],
+    refs: [
+      { src: 'lab/basecamp/back-print.webp', w: 900, h: 1041, label: 'The back print, about 36 x 42 cm', bg: '#151515' },
+      { src: 'lab/basecamp/close.jpg', w: 780, h: 750, label: 'On the back' },
     ],
     note: MOCKUP,
   },
