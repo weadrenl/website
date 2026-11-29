@@ -34,6 +34,8 @@ const readPicks = (): string[] => {
 
 type Filter = 'all' | LabRange;
 const isFilter = (v: string | null): v is Filter => v === 'all' || LAB_RANGES.some((r) => r.id === v);
+/** The lab opens on the Mountain release (founder, 2026-11-29); the Archive is one tap away. */
+const START: Filter = 'mountain';
 
 /**
  * The lab's first screen: every design as a card, the whole person, the same side of each, to compare at a glance. Swipe on
@@ -45,7 +47,7 @@ const isFilter = (v: string | null): v is Filter => v === 'all' || LAB_RANGES.so
  */
 export function LabShowroom({ items }: { items: ShowItem[] }) {
   const [view, setView] = useState(VIEWS[0]);
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useState<Filter>(START);
   const [at, setAt] = useState(0);
   const [full, setFull] = useState<{ id: string; n: number; auto?: boolean } | null>(null);
   const [picks, setPicks] = useState<string[]>([]);
@@ -60,7 +62,7 @@ export function LabShowroom({ items }: { items: ShowItem[] }) {
     setPicks(readPicks());
     setAnswers(readPrices());
     const q = new URLSearchParams(window.location.search).get('line');
-    const f: Filter = isFilter(q) ? q : 'all';
+    const f: Filter = isFilter(q) ? q : START;
     setFilter(f);
     const first = (f === 'all' ? items : items.filter((d) => d.range === f))[0] ?? items[0];
     if (first) setFull({ id: first.id, n: 0, auto: true });
@@ -74,7 +76,7 @@ export function LabShowroom({ items }: { items: ShowItem[] }) {
     if (strip.current) strip.current.scrollLeft = 0;
     try {
       const u = new URL(window.location.href);
-      if (f === 'all') u.searchParams.delete('line'); else u.searchParams.set('line', f);
+      if (f === START) u.searchParams.delete('line'); else u.searchParams.set('line', f);
       window.history.replaceState(window.history.state, '', u);
     } catch { /* the address just does not follow */ }
   };
@@ -105,10 +107,9 @@ export function LabShowroom({ items }: { items: ShowItem[] }) {
     setAt(Math.min(shown.length - 1, Math.max(0, Math.round(el.scrollLeft / step))));
   };
 
-  const tabs: { id: Filter; name: string; n: number }[] = [
-    { id: 'all', name: 'All', n: items.length },
-    ...LAB_RANGES.map((r) => ({ id: r.id, name: r.name, n: items.filter((d) => d.range === r.id).length })).filter((t) => t.n > 0),
-  ];
+  // No "All" any more: the release, then the archive (founder, 2026-11-29: show only the release).
+  const tabs: { id: Filter; name: string; n: number }[] = LAB_RANGES
+    .map((r) => ({ id: r.id as Filter, name: r.name, n: items.filter((d) => d.range === r.id).length })).filter((t) => t.n > 0);
 
   return (
     <section id="compare" className="lab-cmp" aria-label="All designs">
@@ -136,7 +137,7 @@ export function LabShowroom({ items }: { items: ShowItem[] }) {
           const s = d.shots.find((x) => x.label === view) ?? d.shots[0];
           const o = d.shots.find((x) => x.label !== s.label && VIEWS.includes(x.label));   // shown on hover with a mouse
           return (
-            <a key={d.id} href={`#${d.id}`} className="lab-card" onClick={(e) => { e.preventDefault(); setFull({ id: d.id, n: 0 }); labTrack('lab_open', { id: d.id, line: filter }); }}>
+            <a key={d.id} href={`#${d.id}`} className={d.range === 'archive' ? 'lab-card lab-card-archive' : 'lab-card'} onClick={(e) => { e.preventDefault(); setFull({ id: d.id, n: 0 }); labTrack('lab_open', { id: d.id, line: filter }); }}>
               <figure>
                 <Flip className="cut" src={img(s.src)} other={o && img(o.src)} tag={o?.label} alt={`${d.name}, ${s.label.toLowerCase()}, on a person`} loading={i < 3 ? 'eager' : 'lazy'} />
                 <span className={`lab-st lab-${d.status}`}>{d.badge}</span>

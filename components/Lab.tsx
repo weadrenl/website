@@ -29,10 +29,10 @@ export function Lab() {
           </p>
         </section>
 
-        <LabShowroom items={list.map((d) => ({ ...d, badge: LAB_BADGE[d.status] }))} />
+        <LabShowroom items={list.map((d) => ({ ...d, badge: d.range === 'archive' ? 'Archive' : LAB_BADGE[d.status] }))} />
 
         {LAB_RANGES.map((r) => ({ r, ds: list.filter((d) => d.range === r.id) })).filter((g) => g.ds.length > 0).map(({ r, ds }) => (
-          <section key={r.id} className="lab-group" aria-labelledby={`line-${r.id}`}>
+          <section key={r.id} className={r.id === 'archive' ? 'lab-group lab-group-archive' : 'lab-group'} aria-labelledby={`line-${r.id}`}>
             <header className="lab-group-h">
               <h2 id={`line-${r.id}`}>{r.name}<span>{ds.length}</span></h2>
               <p>{r.blurb}</p>

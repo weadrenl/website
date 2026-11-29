@@ -9,7 +9,7 @@ import { DESIGNS } from './data';
  */
 export type LabStatus = 'site' | 'test' | 'idea' | 'guest';
 /** Which line a design belongs to: big full prints, a single line on black, what is on sale now, the second batch, or a guest. */
-export type LabRange = 'bold' | 'minimal' | 'batch01' | 'batch02' | 'guest';
+export type LabRange = 'bold' | 'minimal' | 'batch01' | 'batch02' | 'guest' | 'mountain' | 'archive';
 export type LabShot = { label: string; src: string };
 /** A picture beside the story: flat lay, print plate, the design picture. `bg` puts a print made for a dark tee on a tile. */
 export type LabRef = { src: string; w: number; h: number; label: string; bg?: string };
@@ -36,8 +36,8 @@ export type LabDesign = {
   pair?: { id: string; label: string };
 };
 
-/** The lines, in the order the lab shows them (founder, 2026-11-21). */
-export const LAB_RANGES: { id: LabRange; name: string; blurb: string }[] = [
+/** The lines each design was made in, in the order they came (founder, 2026-11-21). The lab now shows LAB_RANGES below. */
+const LINES: { id: LabRange; name: string; blurb: string }[] = [
   { id: 'bold', name: 'Bold', blurb: 'Big prints, the whole back, colour that shows from across the street.' },
   { id: 'minimal', name: 'Minimal', blurb: 'One line on black. Quiet until someone looks closer.' },
   { id: 'batch01', name: 'Batch 01', blurb: 'RIDGE, GARUD and MARCOS: on sale now.' },
@@ -45,6 +45,16 @@ export const LAB_RANGES: { id: LabRange; name: string; blurb: string }[] = [
   { id: 'batch02', name: 'Batch 02', blurb: 'The hunter and the hunted. Drawn in full where you look, dark everywhere else.' },
   // Another brand's design, credited, kept as a benchmark to compare ours against (founder's call, 2026-11-22).
   { id: 'guest', name: 'Guest', blurb: 'Friends\u2019 brands, here to compare.' },
+];
+
+/**
+ * The Mountain release (founder, 2026-11-29): these on top, in this order, and the lab opens on them; every other design goes
+ * to the Archive, shown quieter. Each design keeps its own line in LINES; the lab only regroups them.
+ */
+export const MOUNTAIN_RELEASE = ['summit', 'whiteroom', 'ridge', 'whiteout', 'airtime', 'powder', 'icefall'];
+export const LAB_RANGES: { id: LabRange; name: string; blurb: string }[] = [
+  { id: 'mountain', name: 'Mountain release', blurb: 'The next drop. Peaks, powder and the people who ride them.' },
+  { id: 'archive', name: 'Archive', blurb: 'Everything we tried before this, kept for the record.' },
 ];
 
 export const LAB_STATUS: Record<LabStatus, string> = {
@@ -315,12 +325,12 @@ const tests: LabDesign[] = [
     // 2026-11-29, the founder's pick (free licence): a skier made of blowing snow, drawn in white dots.
     id: 'whiteout', name: 'WHITEOUT', colour: 'Black', swatch: '#1d1d1d', field: 'Snow',
     line: 'Become the mountain.',
-    story: 'A skier at full speed, turning into the snow he throws up. His body is a whole range of peaks with tiny skiers on its slopes, and his spray runs off into the dark behind him. Drawn in round white dots, with the edges crisp. Big and centred on the back. On the front, only ADRENL raised in black.',
-    print: 'A skier dissolving into snow and mountains, white halftone, big and centred on the back',
+    story: 'A skier at full speed, turning into the snow he throws up. His body is a whole range of peaks with tiny skiers on its slopes, and his spray runs off into the dark behind him. Drawn in round white dots, with the edges crisp. Huge, filling your back. On the front, only ADRENL raised in black.',
+    print: 'A skier dissolving into snow and mountains, white halftone, filling the back',
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/whiteout/back.webp' }, { label: 'Front', src: 'lab/whiteout/front.webp' }],
     refs: [
-      { src: 'lab/whiteout/back-print.webp', w: 900, h: 982, label: 'The back print, about 44 x 48 cm', bg: '#151515' },
+      { src: 'lab/whiteout/back-print.webp', w: 900, h: 982, label: 'The back print, about 56 x 61 cm, nearly the whole back', bg: '#151515' },
       { src: 'lab/whiteout/dots.jpg', w: 760, h: 600, label: 'Up close: round dots, never solid, so it stays soft' },
     ],
     note: MOCKUP,
@@ -427,6 +437,21 @@ const tests: LabDesign[] = [
     shots: [{ label: 'Front', src: 'lab/climb-guest/front.webp' }],
     refs: [{ src: 'lab/climb-guest/photo.jpg', w: 900, h: 900, label: 'Their photo' }],
     note: 'Design and photo by a friend’s label. On our model the print is placed on a photo, so every design here is seen the same way.',
+  },
+  {
+    // 2026-11-29, the founder's own design (made by the team): a blue-sky mountain with the ADRENL wordmark, lifted off its
+    // mockup. Its near-black rock is left to the tee's own black. The print file needs the designer's original.
+    id: 'summit', name: 'SUMMIT', colour: 'Black', swatch: '#1d1d1d', field: 'Mountain',
+    line: 'Above everything.',
+    story: 'A dark peak under a deep blue sky, snow down its ridges, and ADRENL across the top under a single star. Printed big on your back, framed like a poster, its black rock left to the tee itself. On the front, only ADRENL raised in black.',
+    print: 'A blue-sky mountain with the ADRENL wordmark, framed, big on the back',
+    status: 'test', show: true, range: 'bold',
+    shots: [{ label: 'Back', src: 'lab/summit/back.webp' }, { label: 'Front', src: 'lab/summit/front.webp' }],
+    refs: [
+      { src: 'lab/summit/back-print.webp', w: 900, h: 1148, label: 'The back print, about 36 x 46 cm', bg: '#151515' },
+      { src: 'lab/summit/close.jpg', w: 780, h: 750, label: 'On the back' },
+    ],
+    note: MOCKUP,
   },
 ];
 
@@ -546,6 +571,10 @@ const batch02: LabDesign[] = [
   },
 ];
 
-/** Grouped by line (Bold, Minimal, Batch 01), each in the order it came in. BARREL ends Bold and WAKE starts Minimal, so the
- * sea pair sits side by side under All. */
-export const LAB: LabDesign[] = LAB_RANGES.flatMap((r) => [...tests, ...batch01, ...batch02].filter((d) => d.range === r.id));
+/** Every design in the order of its line (Bold, Minimal, Batch 01, Batch 02, Guest), each in the order it came in. */
+const BY_LINE: LabDesign[] = LINES.flatMap((r) => [...tests, ...batch01, ...batch02].filter((d) => d.range === r.id));
+/** What the lab shows: the Mountain release in the founder's order, then the Archive (the rest, in line order). */
+export const LAB: LabDesign[] = [
+  ...MOUNTAIN_RELEASE.flatMap((id) => BY_LINE.filter((d) => d.id === id)).map((d): LabDesign => ({ ...d, range: 'mountain' })),
+  ...BY_LINE.filter((d) => !MOUNTAIN_RELEASE.includes(d.id)).map((d): LabDesign => ({ ...d, range: 'archive' })),
+];

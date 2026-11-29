@@ -766,6 +766,11 @@ html[data-motion='off'] .drop-route li > * { opacity: 1; transform: none; }
 .lab-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: contain; object-position: 50% 100%; transition: transform .5s var(--ease); }
 .lab-card:hover img { transform: translateY(-4px); }
 .lab-card .lab-st { position: absolute; top: 0; left: 0; }
+/* The Archive (2026-11-29): the older designs, quieter. Grey until a mouse comes near, so the Mountain release stands out. */
+.lab-card-archive figure { filter: grayscale(1) contrast(.92); opacity: .62; transition: filter .4s var(--ease), opacity .4s var(--ease); }
+.lab-card-archive:hover figure, .lab-card-archive:focus-visible figure { filter: none; opacity: 1; }
+.lab-card-archive .lab-card-name, .lab-card-archive .lab-card-line { opacity: .6; }
+.lab-group-archive .lab-shots img, .lab-group-archive .lab-refs img { filter: grayscale(1); opacity: .75; }
 /* A tee's other side on hover (components/Flip.tsx): lab cards and the design pickers, with a mouse only. On touch screens
    the second picture is display: none, so a phone never downloads it; phones turn tees with Back/Front or in the full view. */
 .flip { position: relative; display: block; }
