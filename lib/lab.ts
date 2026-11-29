@@ -326,6 +326,21 @@ const tests: LabDesign[] = [
     note: MOCKUP,
   },
   {
+    // 2026-11-29, the founder's pick: a friend's photograph (used with their OK, per the founder), framed on the chest, the
+    // powder breaking out of the frame and over the shoulder. Front only: the back is plain, so the card shows the front.
+    id: 'whiteroom', name: 'WHITE ROOM', colour: 'Black', swatch: '#1d1d1d', field: 'Snow',
+    line: 'Inside the spray.',
+    story: 'A snowboarder lays a turn into deep snow and the spray goes up like a wall. A friend\u2019s photograph, framed on your chest, and the powder does not stay in the frame: it bursts out over the corner and across your shoulder. The back is plain.',
+    print: 'A framed snowboard photograph on the chest, its powder spray bursting out of the frame',
+    status: 'test', show: true, range: 'bold',
+    shots: [{ label: 'Front', src: 'lab/whiteroom/front.webp' }],
+    refs: [
+      { src: 'lab/whiteroom/chest.jpg', w: 1000, h: 731, label: 'On the chest: the frame about 34 cm across, the spray over the shoulder' },
+      { src: 'lab/whiteroom/print.jpg', w: 900, h: 788, label: 'The print', bg: '#151515' },
+    ],
+    note: MOCKUP,
+  },
+  {
     // 2026-11-21. Working name: a surfer in the barrel of a wave, the wave wrapping round the left sleeve. WAKE's sea, bolder.
     id: 'barrel', name: 'BARREL', colour: 'Black', swatch: '#1d1d1d', field: 'Surf',
     line: 'Ride it out.',
