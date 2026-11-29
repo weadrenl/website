@@ -312,6 +312,20 @@ const tests: LabDesign[] = [
     note: MOCKUP,
   },
   {
+    // 2026-11-29, the founder's pick (free licence): a skier made of blowing snow, drawn in white dots.
+    id: 'whiteout', name: 'WHITEOUT', colour: 'Black', swatch: '#1d1d1d', field: 'Snow',
+    line: 'Become the mountain.',
+    story: 'A skier at full speed, turning into the snow he throws up. His body is a whole range of peaks with tiny skiers on its slopes, and his spray runs off into the dark behind him. Drawn in round white dots, with the edges crisp. Big and centred on the back. On the front, only ADRENL raised in black.',
+    print: 'A skier dissolving into snow and mountains, white halftone, big and centred on the back',
+    status: 'test', show: true, range: 'bold',
+    shots: [{ label: 'Back', src: 'lab/whiteout/back.webp' }, { label: 'Front', src: 'lab/whiteout/front.webp' }],
+    refs: [
+      { src: 'lab/whiteout/back-print.webp', w: 900, h: 982, label: 'The back print, about 44 x 48 cm', bg: '#151515' },
+      { src: 'lab/whiteout/dots.jpg', w: 760, h: 600, label: 'Up close: round dots, never solid, so it stays soft' },
+    ],
+    note: MOCKUP,
+  },
+  {
     // 2026-11-21. Working name: a surfer in the barrel of a wave, the wave wrapping round the left sleeve. WAKE's sea, bolder.
     id: 'barrel', name: 'BARREL', colour: 'Black', swatch: '#1d1d1d', field: 'Surf',
     line: 'Ride it out.',
