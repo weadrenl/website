@@ -458,7 +458,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/summit/back.webp' }, { label: 'Front', src: 'lab/summit/front.webp' }],
     refs: [
-      { src: 'lab/summit/back-print.webp', w: 900, h: 1148, label: 'The back print, about 36 x 46 cm', bg: '#151515' },
+      { src: 'lab/summit/back-print.webp', w: 900, h: 1148, label: 'The back print, about 40 x 51 cm', bg: '#151515' },
       { src: 'lab/summit/close.jpg', w: 780, h: 750, label: 'On the back' },
     ],
     note: MOCKUP,
@@ -473,7 +473,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold', lead: 'Front',
     shots: [{ label: 'Front', src: 'lab/sundown/front.webp' }, { label: 'Back', src: 'lab/sundown/back.webp' }],
     refs: [
-      { src: 'lab/sundown/back-print.webp', w: 900, h: 691, label: 'The chest print, about 30 x 23 cm', bg: '#151515' },
+      { src: 'lab/sundown/back-print.webp', w: 900, h: 691, label: 'The chest print, about 36 x 28 cm', bg: '#151515' },
       { src: 'lab/sundown/close.jpg', w: 830, h: 750, label: 'On the chest' },
     ],
     note: MOCKUP,
@@ -488,7 +488,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/basecamp/back.webp' }, { label: 'Front', src: 'lab/basecamp/front.webp' }],
     refs: [
-      { src: 'lab/basecamp/back-print.webp', w: 900, h: 1041, label: 'The back print, about 36 x 42 cm', bg: '#151515' },
+      { src: 'lab/basecamp/back-print.webp', w: 900, h: 1041, label: 'The back print, about 42 x 49 cm', bg: '#151515' },
       { src: 'lab/basecamp/close.jpg', w: 780, h: 750, label: 'On the back' },
     ],
     note: MOCKUP,
