@@ -298,6 +298,20 @@ const tests: LabDesign[] = [
     note: MOCKUP,
   },
   {
+    // 2026-11-29, the founder's pick: a black-and-white photo of a freestyle skier, inverted and drawn in white dots.
+    id: 'airtime', name: 'AIRTIME', colour: 'Black', swatch: '#1d1d1d', field: 'Snow',
+    line: 'Lit from the inside.',
+    story: 'A freestyle skier caught in the air, turned inside out: the photograph inverted, so the white snow becomes your black tee and the skier glows white, his speed trailing off into the dark. Drawn in round white dots, with the folds of his jacket, his helmet and his skis as crisp lines. Big and centred on the back. On the front, only ADRENL raised in black.',
+    print: 'An inverted skier in mid-air, white halftone, big and centred on the back',
+    status: 'test', show: true, range: 'bold',
+    shots: [{ label: 'Back', src: 'lab/airtime/back.webp' }, { label: 'Front', src: 'lab/airtime/front.webp' }],
+    refs: [
+      { src: 'lab/airtime/back-print.webp', w: 900, h: 1161, label: 'The back print, about 37 x 48 cm', bg: '#151515' },
+      { src: 'lab/airtime/dots.jpg', w: 760, h: 600, label: 'Up close: round dots, never solid, so it stays soft' },
+    ],
+    note: MOCKUP,
+  },
+  {
     // 2026-11-21. Working name: a surfer in the barrel of a wave, the wave wrapping round the left sleeve. WAKE's sea, bolder.
     id: 'barrel', name: 'BARREL', colour: 'Black', swatch: '#1d1d1d', field: 'Surf',
     line: 'Ride it out.',
