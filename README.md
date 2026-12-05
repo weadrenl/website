@@ -31,7 +31,9 @@ screen readers), footer, bag drawer, account sheet, "Added to your bag". `compon
 size table and sheet, offer block and the set sheet.
 
 ## Offers (`lib/offers.ts`)
-`ACTIVE_OFFER` is `'set' | 'b2g1' | 'tier' | 'none'`; one word switches it. `priceBag(lines, shipping)` is the only
+Two offers run together (round 2, 2026-12-05): the Set (`SET.price`, all three drop designs) and Buy any 2
+(`ANY_TWO_PERCENT`, 0 turns it off). The rule: full sets first, then the rest in pairs at the percentage, an odd one
+out (the cheapest) at full price; never stacked on one tee; RIDGE never discounted. `priceBag(lines, shipping)` is the only
 place a total is worked out: the bag, the checkout summary and the shop backend (`pay/src/server.mjs`, the amount sent to
 Zoho Payments) all call it, and the discount is always its own line. Tests: `npm test` (Node 23.6+).
 Changing an offer means deploying both the site and the backend (see `pay/README.md`).
@@ -42,13 +44,16 @@ Changing an offer means deploying both the site and the backend (see `pay/README
 | Drop name: "Batch 01" or "Mountain release 4" | `DROP_LABEL`, `lib/designs.ts` (the set's name, "The Batch 01 Set", is in `OFFERS.set.name`, `lib/offers.ts`) |
 | Prices SUMMIT 899, MOLTEN 1,099, ICEFALL 899 | `TEES[].price`, `lib/designs.ts`, and the backend table (`pay/scripts/add-drop-tees.mjs`) |
 | Set price 2,199 | `OFFERS.set.price`, `lib/offers.ts` |
-| Which offer runs | `ACTIVE_OFFER`, `lib/offers.ts` (tier numbers 10% and 20% are examples) |
+| Buy any 2 percentage (proposed 10) | `ANY_TWO_PERCENT`, `lib/offers.ts` |
+| Whether the bag rule is right for 4+ tees | `priceBag`, `lib/offers.ts` |
+| Keep /lab and /try hidden or delete them | `app/lab`, `app/try` (noindex, unlinked) |
+| Photos of the finished tees | `PREVIEW_IMAGES`, `lib/designs.ts` |
 | Whether the set is numbered | `SET_NUMBERED`, `lib/offers.ts` |
 | Preorder state and opening date text | `SITE.dropISO`, `dropLabel`, `dropShort`, `lib/data.ts`; open or not comes from `CHECKOUT_OPEN` in the backend |
 | Care copy | `CARE_COPY`, `lib/designs.ts` |
 | Cancelling one tee from an offer | `homeFaq` in `lib/faq.ts` and the Refunds page, `lib/legal.ts` |
 | RIDGE for sale or archive only | `forSale` on RIDGE, `lib/designs.ts` |
-| Design-preview line (off once real photos exist) | `DESIGN_PREVIEW`, `lib/designs.ts` |
+| Design-preview line (off once real photos exist) | `PREVIEW_IMAGES`, `lib/designs.ts` |
 | Back print size (28 / 32 cm proposed) | not published anywhere until locked |
 | Sleeve length, sleeve opening, hem width | not shown; add columns to `SIZE_CHART` once measured |
 | Whether /try lists the new tees | `TRY_TEES`, `components/TryRoom.tsx` (the live try-on has RIDGE, GARUD, MARCOS only) |
