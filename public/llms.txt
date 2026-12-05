@@ -20,8 +20,8 @@
 - The model photos on the site are design previews; photos of the finished tees replace them once samples exist.
 
 ## Pages
-- https://www.adrenl.com/ : the Batch 01 drop page (story, the three designs, preorder, FAQ)
-- https://www.adrenl.com/privacy : privacy policy
-- https://www.adrenl.com/terms : terms of service
-- https://www.adrenl.com/refunds : refunds and cancellation
-- https://www.adrenl.com/shipping : shipping and delivery
+- https://adrenl.com/ : the Batch 01 drop page (story, the three designs, preorder, FAQ)
+- https://adrenl.com/privacy : privacy policy
+- https://adrenl.com/terms : terms of service
+- https://adrenl.com/refunds : refunds and cancellation
+- https://adrenl.com/shipping : shipping and delivery

@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'ADRENL',
-  url: 'https://www.adrenl.com', // the address the site is served from (adrenl.com redirects here)
+  url: 'https://adrenl.com', // the address the site is served from (www.adrenl.com redirects here)
   dropISO: '2027-01-15T00:00:00+05:30',
   dropLabel: '15 January 2027',
   dropShort: '15 Jan',
