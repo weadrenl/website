@@ -79,6 +79,7 @@ export function Hero() {
           <div className="hero-actions">
             <a className="btn btn-paper" href="#shop" data-track="cta_click" data-track-props='{"cta":"hero_preorder"}'>{COPY.hero.cta}</a>
             <a className="tlink" href="#story" data-track="cta_click" data-track-props='{"cta":"hero_story"}'>{COPY.hero.link}</a>
+            <a className="tlink" href="/try" data-track="cta_click" data-track-props='{"cta":"hero_try"}'>Try the tees on, live</a>
           </div>
         </div>
       </div>

@@ -25,7 +25,7 @@ export function LegalPage({ p }: { p: Policy }) {
       <footer className="foot lg-foot">
         <div className="wrap">
           <div className="foot-cols">
-            <div><p className="eyebrow">Shop</p><p className="foot-links"><a href="/">adrenl.com</a><a href="/#shop">Preorder</a><a href="/#faq">FAQ</a></p></div>
+            <div><p className="eyebrow">Shop</p><p className="foot-links"><a href="/">adrenl.com</a><a href="/#shop">Preorder</a><a href="/#faq">FAQ</a><a href="/try">Try the tees on, live</a></p></div>
             <div><p className="eyebrow">Policies</p><PolicyLinks /></div>
             <div><p className="eyebrow">Contact</p><BusinessInfo /></div>
           </div>

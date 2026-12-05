@@ -143,7 +143,7 @@ export function Footer() {
         </div>
         <div className="foot-cols">
           <div><p className="eyebrow">The drop</p><p>{cat.open ? 'Preorder open now.' : `Opens ${SITE.dropLabel}.`}<br />{rupee(fromPrice(cat))} first run{next ? `, ${rupee(next)} after` : ''}.<br />Made in {SITE.made}.</p></div>
-          <div><p className="eyebrow">Explore</p><p className="foot-links"><a href="#story">Story</a><a href="#routes">Routes</a><a href="#build">The tee</a><a href="#faq">FAQ</a></p></div>
+          <div><p className="eyebrow">Explore</p><p className="foot-links"><a href="#story">Story</a><a href="#routes">Routes</a><a href="#build">The tee</a><a href="#faq">FAQ</a><a href="/try">Try the tees on, live</a></p></div>
           <div><p className="eyebrow">Policies</p><PolicyLinks /></div>
           <div><p className="eyebrow">Contact</p><BusinessInfo /></div>
         </div>
