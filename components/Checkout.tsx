@@ -150,7 +150,7 @@ function AddressForm({ f, set, errs }: { f: Address; set: (k: keyof Address) => 
  * saved, the address form opens straight away. A new address is saved when the order is placed.
  */
 export function Delivery({ onPaying, onSignedOut }: { onPaying: () => void; onSignedOut: () => void }) {
-  const { user, bag, cat, subtotal, units } = useStore();
+  const { user, bag, cat, totals, units } = useStore();
   const saved = user?.addresses ?? [];
   const [sel, setSel] = useState<string>(saved[0]?.id ?? 'new');
   const [f, setF] = useState<Address>({ ...EMPTY, name: user?.name ?? '' });
@@ -164,7 +164,7 @@ export function Delivery({ onPaying, onSignedOut }: { onPaying: () => void; onSi
     setErrs((x) => ({ ...x, [k]: undefined })); setErr('');
   };
   const pick = (id: string) => { setSel(id); setErrs({}); setErr(''); track('address_choice', { saved: id !== 'new' }); };
-  const total = subtotal + cat.shipping;
+  const total = totals.total;
   const isNew = sel === 'new' || !saved.some((a) => a.id === sel);
 
   const pay = async (e: FormEvent) => {
@@ -230,7 +230,7 @@ export function Delivery({ onPaying, onSignedOut }: { onPaying: () => void; onSi
       )}
 
       <div className="pay-box">
-        <div className="pay-total"><span>Total <small>{units} {units === 1 ? 'tee' : 'tees'}, shipping {cat.shipping ? rupee(cat.shipping) : 'free'}</small></span><b>{rupee(total)}</b></div>
+        <div className="pay-total"><span>Total <small>{units} {units === 1 ? 'tee' : 'tees'}{totals.discount ? `, ${totals.label} \u2212${rupee(totals.discount)}` : ''}, shipping {cat.shipping ? rupee(cat.shipping) : 'free'}</small></span><b>{rupee(total)}</b></div>
         <p className={`warn ${err ? 'show' : ''}`} role="alert">{err}</p>
         <button className="btn btn-wide" disabled={busy || !bag.length} aria-busy={busy}>{busy ? 'Creating your order…' : `Pay ${rupee(total)} securely`}</button>
         <p className="fine center">Next: Zoho Payments&apos; secure page. UPI, cards and netbanking. Prices include taxes.</p>
@@ -274,7 +274,7 @@ export function Account({ open, onClose }: { open: boolean; onClose: () => void 
             <p className="acct-who"><b>{user.name}</b><span>{fmtPhone(user.phone)}</span></p>
             {err && <p className="warn show">{err}</p>}
             {orders === null && !err && <div className="state"><span className="spin" aria-hidden="true" /></div>}
-            {orders?.length === 0 && <p className="form-p">No orders yet. <a className="tlink" href="/#shop" onClick={onClose}>Pick your route</a></p>}
+            {orders?.length === 0 && <p className="form-p">No orders yet. <a className="tlink" href="/#lineup" onClick={onClose}>See the tees</a></p>}
             {orders && orders.length > 0 && (
               <ul className="orders">
                 {orders.map((o) => (

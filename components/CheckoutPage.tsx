@@ -4,7 +4,7 @@ import { SITE } from '@/lib/data';
 import { api } from '@/lib/api';
 import { track } from '@/lib/track';
 import { useStore } from './Store';
-import { BagLines } from './Bag';
+import { BagLines, Sums } from './Bag';
 import { Delivery, Login } from './Checkout';
 import { CheckIcon } from './Engrave';
 import { Mark } from './Mark';
@@ -30,16 +30,17 @@ const Lock = () => <svg className="ico" viewBox="0 0 16 16" aria-hidden="true"><
 
 /** /checkout: sign in, delivery, then off to Zoho Payments. The order summary stays in view (folded on phones). */
 export function CheckoutPage() {
-  const { cat, user, setUser, ready, bag, units, subtotal } = useStore();
+  const { cat, user, setUser, ready, bag, units, totals, canCheckout, product } = useStore();
   const [paying, setPaying] = useState(false);
   const [note, setNote] = useState('');
   const [sumOpen, setSumOpen] = useState(false);
   const began = useRef(false), lastStep = useRef('');
-  const total = subtotal + cat.shipping;
+  const total = totals.total;
+  const waiting = bag.filter((l) => !product(l.id)?.available).map((l) => l.name);
   const step: Step = paying ? 'payment' : user ? 'delivery' : 'contact';
-  const live = ready && user !== undefined && cat.open && bag.length > 0;
+  const live = ready && user !== undefined && canCheckout;
 
-  useEffect(() => { if (live && !began.current) { began.current = true; track('begin_checkout', { units, value: subtotal }); } }, [live, units, subtotal]);
+  useEffect(() => { if (live && !began.current) { began.current = true; track('begin_checkout', { units, value: total }); } }, [live, units, total]);
   useEffect(() => { if (live && lastStep.current !== step) { lastStep.current = step; track('checkout_step', { step }); } }, [live, step]);
   // Back from the payment page (browser Back, page restored from cache): show the form again, not the spinner.
   useEffect(() => {
@@ -53,7 +54,8 @@ export function CheckoutPage() {
   let main;
   if (!ready || user === undefined) main = <div className="state"><span className="spin" aria-hidden="true" /></div>;
   else if (!cat.open) main = <div className="co-card co-msg"><h1 className="form-t">Checkout opens {SITE.dropLabel}.</h1><p className="form-p">Your bag is saved on this device until then.</p><a className="btn" href="/">Back to the shop</a></div>;
-  else if (!bag.length && !paying) main = <div className="co-card co-msg"><h1 className="form-t">Your bag is empty.</h1><p className="form-p">Pick a route first, then come back here.</p><a className="btn" href="/#shop">Pick your route</a></div>;
+  else if (!bag.length && !paying) main = <div className="co-card co-msg"><h1 className="form-t">Your bag is empty.</h1><p className="form-p">Pick a tee first, then come back here.</p><a className="btn" href="/#lineup">See the tees</a></div>;
+  else if (!canCheckout && !paying) main = <div className="co-card co-msg"><h1 className="form-t">Checkout for {[...new Set(waiting)].join(', ')} opens with the drop.</h1><p className="form-p">Your bag is saved on this device until then. Nothing is reserved or charged.</p><a className="btn" href="/">Back to the shop</a></div>;
   else if (paying) main = (
     <div className="co-card state" role="status" aria-live="polite">
       <span className="spin big" aria-hidden="true" />
@@ -94,13 +96,9 @@ export function CheckoutPage() {
             <div className={`co-sum-body ${sumOpen ? 'open' : ''}`}>
               <h2 className="co-sum-t">Order summary</h2>
               <BagLines where="checkout" />
-              <dl className="sum">
-                <div><dt>Subtotal</dt><dd>{rupee(subtotal)}</dd></div>
-                <div><dt>Shipping</dt><dd>{cat.shipping ? rupee(cat.shipping) : 'Free'}</dd></div>
-                <div className="sum-t"><dt>Total</dt><dd>{rupee(total)}</dd></div>
-              </dl>
+              <Sums />
               <ul className="co-trust">
-                <li><CheckIcon />Free shipping across India</li>
+                {!cat.shipping && <li><CheckIcon />Free shipping across India</li>}
                 <li><CheckIcon />One free size exchange within 7 days</li>
                 <li><CheckIcon />UPI, cards and netbanking on Zoho Payments</li>
               </ul>

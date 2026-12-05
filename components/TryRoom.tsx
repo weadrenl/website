@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { BUSINESS, TRYON } from '@/lib/data';
+import { BUSINESS, EARLY_DESIGNS, TRYON } from '@/lib/data';
 import { img } from '@/lib/assets';
 import { track } from '@/lib/track';
 import { useStore } from './Store';
@@ -16,8 +16,13 @@ type State = { k: 'checking' } | { k: 'open'; busy: boolean; line: number } | { 
  * it is open (`/live/health`, readable from this site) and sends people in with the tee they picked, or says when it opens.
  * The site never holds the server's key: the server lets people in without one only while it is public.
  */
+/** The tees the live try-on has garments for (backend/garments): RIDGE, GARUD and MARCOS. */
+const TRY_TEES = EARLY_DESIGNS;
+const shopHref = (id: string) => (id === 'ridge' ? '/tees/ridge' : '/#lineup');
+
 export function TryRoom() {
-  const { cat } = useStore();
+  useStore(); // starts the anonymous usage events, as on every page
+  const cat = { products: TRY_TEES };
   const [sel, setSel] = useState(0);
   const [state, setState] = useState<State>({ k: 'checking' });
   const d = cat.products[sel] ?? cat.products[0];
@@ -26,7 +31,7 @@ export function TryRoom() {
     const id = new URLSearchParams(window.location.search).get('tee');
     const i = cat.products.findIndex((x) => x.id === id);
     if (i >= 0) setSel(i);
-  }, [cat.products]);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     let live = true;
@@ -55,7 +60,7 @@ export function TryRoom() {
     <>
       <header className="lg-nav">
         <a href="/" className="brand" aria-label="ADRENL home"><Mark className="brand-mark" title="" /><span>ADRENL</span></a>
-        <a className="tlink" href={`/?tee=${d.id}#shop`}>Back to the shop</a>
+        <a className="tlink" href="/">Back to the shop</a>
       </header>
       <main id="main" className="wrap lg tr">
         <p className="eyebrow">The trial room</p>
@@ -83,7 +88,7 @@ export function TryRoom() {
           ) : state.k === 'closed' ? (
             <>
               <p className="tr-hours">{TRYON.hours ? `It opens ${TRYON.hours}.` : 'It opens at set hours while we test it. Check back here.'}</p>
-              <a className="btn btn-wide tr-alt" href={`/?tee=${d.id}#shop`} data-track="tryroom_shop" data-track-props={JSON.stringify({ id: d.id })}>See {d.name} on models in the shop</a>
+              <a className="btn btn-wide tr-alt" href={shopHref(d.id)} data-track="tryroom_shop" data-track-props={JSON.stringify({ id: d.id })}>{d.id === 'ridge' ? 'See RIDGE in the shop' : 'See the tees in the shop'}</a>
             </>
           ) : <div className="btn btn-wide tr-wait-btn" aria-hidden="true">&nbsp;</div>}
         </section>
@@ -107,11 +112,11 @@ export function TryRoom() {
       <footer className="foot lg-foot">
         <div className="wrap">
           <div className="foot-cols">
-            <div><p className="eyebrow">Shop</p><p className="foot-links"><a href="/">adrenl.com</a><a href="/#shop">Preorder</a><a href="/#faq">FAQ</a></p></div>
+            <div><p className="eyebrow">Shop</p><p className="foot-links"><a href="/">adrenl.com</a><a href="/#lineup">Preorder</a><a href="/#faq">FAQ</a></p></div>
             <div><p className="eyebrow">Policies</p><PolicyLinks /></div>
             <div><p className="eyebrow">Contact</p><BusinessInfo /></div>
           </div>
-          <div className="foot-row"><span>&copy; 2026 NINETY4 VENTURES</span><span>Adrenaline, worn.</span></div>
+          <div className="foot-row"><span>&copy; 2026 {BUSINESS.legalName}</span><span>Adrenaline, worn.</span></div>
         </div>
       </footer>
     </>

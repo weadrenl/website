@@ -1,14 +1,19 @@
-import { DESIGNS, SITE, SIZES, type Design } from './data';
+import { SIZES, TEES, teeThumb, type Tee } from './designs';
 
-/** A product as the shop backend (pay.adrenl.com, Postgres) serves it. Same shape as a Design, plus price and sizes. */
-export type Product = Omit<Design, 'id'> & { id: string; price: number; nextPrice: number | null; sizes: string[] };
+/** A product as the shop backend (pay.adrenl.com, Postgres) serves it. Only these fields are read. */
+export type BackendProduct = { id: string; name: string; price: number; sizes: string[] };
+/**
+ * A tee as the shop sells it: the site's data (lib/designs.ts) with the backend's price and sizes when the backend sells it.
+ * `available` is false while the backend does not have the tee yet: it can go in the bag, but checkout waits.
+ */
+export type Product = { id: string; name: string; colour: string; price: number; sizes: string[]; thumb: string; available: boolean; tee: Tee };
 export type Catalog = {
   /** Checkout switch: CHECKOUT_OPEN in the backend's .env. */
   open: boolean;
   /** Login accepts the fixed test code (OTP_BYPASS). */
   testMode: boolean;
   shipping: number;
-  products: Product[];
+  products: BackendProduct[];
 };
 export type Address = { name: string; line1: string; line2: string; city: string; state: string; pin: string };
 export type SavedAddress = Address & { id: string };
@@ -16,6 +21,8 @@ export type User = { name: string; phone: string; email: string | null; addresse
 export type OrderItem = { id: string; name: string; colour: string; size: string; price: number; qty: number };
 export type Order = {
   id: string; status: 'pending' | 'paid' | 'failed' | 'expired' | 'amount_mismatch'; amount: number; shipping: number; items: OrderItem[];
+  /** Rupees taken off by an offer, and its name (older orders: 0 and absent). */
+  discount?: number; offer?: string | null;
   name: string; phone: string; email: string; address: Address; created: string; paid: string | null;
   /** Pending only: 'awaiting' = not paid yet and the payment link still works (payUrl, until expires); 'confirming' = with the bank. */
   stage?: 'awaiting' | 'confirming'; payUrl?: string; expires?: string;
@@ -23,11 +30,21 @@ export type Order = {
 
 export const API = process.env.NEXT_PUBLIC_API_URL || 'https://pay.adrenl.com';
 
-/** What the site shows if the backend cannot be reached: the built-in Batch 01 data, checkout closed. */
-export const FALLBACK: Catalog = {
-  open: false, testMode: false, shipping: 0,
-  products: DESIGNS.map((d) => ({ ...d, price: SITE.price, nextPrice: SITE.nextPrice, sizes: SIZES })),
-};
+/** What the site shows if the backend cannot be reached: the site's own prices, checkout closed. */
+export const FALLBACK: Catalog = { open: false, testMode: false, shipping: 0, products: [] };
+
+/** The tees the shop sells, in lineup order. */
+export function shopProducts(c: Catalog): Product[] {
+  return TEES.filter((t) => t.forSale).map((t) => {
+    const b = c.products.find((p) => p.id === t.slug);
+    return {
+      id: t.slug, name: t.name, colour: 'Black', thumb: teeThumb(t), tee: t,
+      price: b ? Number(b.price) : t.price, sizes: b?.sizes?.length ? b.sizes : [...SIZES], available: Boolean(b),
+    };
+  });
+}
+/** Price per tee slug, as the shop charges it (for copy that quotes prices). */
+export const priceMap = (c: Catalog) => Object.fromEntries(shopProducts(c).map((p) => [p.id, p.price]));
 
 export function parseCatalog(j: unknown): Catalog | null {
   const c = j as Partial<Catalog> | null;
@@ -48,5 +65,4 @@ export async function getCatalog(): Promise<Catalog> {
   }
 }
 
-export const fromPrice = (c: Catalog) => Math.min(...c.products.map((p) => p.price));
-export const nextPrice = (c: Catalog) => c.products.find((p) => p.nextPrice)?.nextPrice ?? null;
+export const fromPrice = (c: Catalog) => Math.min(...shopProducts(c).map((p) => p.price));

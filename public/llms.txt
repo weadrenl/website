@@ -1,26 +1,33 @@
 # ADRENL
 
-> ADRENL is an Indian clothing brand making graphic tees for people who take the long way: early rides, mountain roads, coast detours. Batch 01 is three designs, sold as a preorder that opens on 15 January 2027 at Rs 799 per tee (next batch Rs 999).
+> ADRENL makes graphic tees for people who chase the feeling of adventure: climbing, riding, diving, skiing. "Take the long way." Batch 01 is three black oversized tees, SUMMIT, MOLTEN and ICEFALL: air, fire and ice. Each is sold as a preorder and made after it is ordered.
 
-## The three designs (Batch 01)
-- RIDGE: black tee, layered mountain contours printed large on the back, small ADRENL mark on the chest. Theme: high altitude, "The climb stays with you."
-- GARUD: black tee, a mythic eagle with sun rays on the back. Theme: open road, "Take the open road."
-- MARCOS: deep navy tee, a compass rose over breaking waves on the back. Theme: coast and current, "Let the route change."
+## The tees (Batch 01)
+- SUMMIT (air), "Above everything.": a snow peak under a blue sky glow with one star, the ADRENL name across the top, printed on the back. https://adrenl.com/tees/summit
+- MOLTEN (fire), "Row towards it.": an erupting volcano over a dark lake and one man rowing toward it, the fire mirrored in the water. The boldest print of the three. https://adrenl.com/tees/molten
+- ICEFALL (ice), "One more pitch.": a climber with a head torch on a wall of ice before sunrise. https://adrenl.com/tees/icefall
+- RIDGE, "The climb stays with you.": the first ADRENL design, kept for the record and not sold in this drop. https://adrenl.com/tees/ridge
 
-## Facts
-- Price: Rs 799 for Batch 01 (first run). Planned next-batch price: Rs 999. No discounts or crossed-out prices.
-- Preorder: Batch 01 opens 15 January 2027 and is made after the drop opens. Dispatch dates are confirmed before the drop.
-- Fabric: thick cotton jersey, combed, pre-shrunk and bio-washed, target 240 GSM (confirmed on the final sample).
-- Cut: relaxed and boxy with a dropped shoulder. Sizes S, M, L, XL, XXL.
-- Print: DTF, small mark on the chest and a large graphic across the back. Twin-needle hem.
-- Made in Tiruppur, India, in one small run.
-- One free size exchange within 7 days of delivery. Damaged or wrong items replaced or refunded if reported within 48 hours. Orders can be cancelled for a full refund before dispatch.
-- Ships across India only.
-- Business: ADRENL is a brand of NINETY4 VENTURES, a partnership firm in Bhilai, Chhattisgarh, India. Customer support: +91 600-009-5353.
-- The model photos on the site are design previews; photos of the finished tees replace them once samples exist.
+## The tee itself (the same for every design)
+- Black, oversized, dropped shoulder, boxy.
+- French terry, 240 GSM, 100% cotton.
+- Front: ADRENL, blind embossed, raised into the fabric with no ink, the same black as the tee. 23 cm wide, centred.
+- Back: the design's graphic in full colour, printed with DTF.
+- Sizes S, M, L, XL, 2XL. Garment chest around: 40, 42, 44, 46, 48 in. Length: 27.5, 28, 28.5, 29, 29.5 in. The size chart is on each tee's page.
+
+## Buying
+- Prices are shown on each tee's page and include taxes. No crossed-out prices and no fake discounts.
+- Preorder: each tee is made after it is ordered. The expected dispatch date is shown before payment.
+- One free size exchange within 7 days of delivery (unworn, unwashed, tags on). Damaged or wrong items replaced or refunded if reported within 48 hours. Orders can be cancelled for a full refund before dispatch.
+- Ships across India only, with tracking, usually 3 to 7 working days after dispatch.
+- Payment on Zoho Payments (UPI, cards, netbanking).
+- The pictures on the site are design previews; photos of the finished tees replace them once samples exist.
+- Business: ADRENL is run by ADRENL LLP, Bhilai, Chhattisgarh, India. Customer support: +91 600-009-5353.
 
 ## Pages
-- https://adrenl.com/ : the Batch 01 drop page (story, the three designs, preorder, FAQ)
+- https://adrenl.com/ : the drop (story, the three tees, fabric and fit, FAQ)
+- https://adrenl.com/tees/summit, https://adrenl.com/tees/molten, https://adrenl.com/tees/icefall : one page per tee
+- https://adrenl.com/try : the live trial room, open at set hours: see yourself in an ADRENL tee on your own camera (it has the first designs, RIDGE, GARUD and MARCOS, for now)
 - https://adrenl.com/privacy : privacy policy
 - https://adrenl.com/terms : terms of service
 - https://adrenl.com/refunds : refunds and cancellation

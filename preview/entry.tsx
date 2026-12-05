@@ -3,7 +3,8 @@
 import '../app/globals.css';
 import { createRoot } from 'react-dom/client';
 import Site from '@/components/Site';
-import { FALLBACK } from '@/lib/catalog';
+import { FALLBACK, priceMap } from '@/lib/catalog';
+import { homeFaq } from '@/lib/faq';
 import { setupGsap } from '@/lib/gsap';
 
 export function mount(host: HTMLElement, assets: Record<string, string>) {
@@ -19,6 +20,6 @@ export function mount(host: HTMLElement, assets: Record<string, string>) {
   const { ScrollTrigger } = setupGsap();
   ScrollTrigger.defaults({ scroller });
   const root = createRoot(inner);
-  root.render(<Site catalog={FALLBACK} />);
+  root.render(<Site catalog={FALLBACK} faq={homeFaq(priceMap(FALLBACK))} />);
   return () => { root.unmount(); scroller.remove(); };
 }

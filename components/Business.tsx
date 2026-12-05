@@ -4,7 +4,7 @@ import { BUSINESS as B, POLICIES } from '@/lib/data';
 export function BusinessInfo() {
   return (
     <address className="biz">
-      ADRENL is a brand of <b>{B.legalName}</b>.<br />
+      Run by <b>{B.legalName}</b>.<br />
       {B.street},<br />{B.city}, {B.state} {B.pin}, India<br />
       <a href={`tel:${B.tel}`}>{B.phone}</a>
     </address>

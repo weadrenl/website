@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { img } from '@/lib/assets';
 import { LAB_RANGES, sideFor } from '@/lib/lab';
+import { teeBySlug } from '@/lib/designs';
 import { rupee } from './hooks';
 import { labTrack } from '@/lib/labtrack';
 import type { ShowItem } from './LabStrip';
@@ -326,6 +327,7 @@ export function LabViewer({ items, all, focus, instant, view, picks, onPick, ans
       <p className="lv-story">{x.story}</p>
       {pairBlock(x)}
       {x.note && <p className="lab-note"><b>Note:</b> {x.note}</p>}
+      {teeBySlug(x.id) && <p className="lv-tee"><a className="btn btn-sm" href={`/tees/${x.id}`}>See the tee</a></p>}
       <div className="lv-refs">
         {x.refs.map((r) => (
           <figure key={r.src}>

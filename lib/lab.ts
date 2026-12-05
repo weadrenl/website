@@ -1,4 +1,5 @@
-import { DESIGNS } from './data';
+import { EARLY_DESIGNS } from './data';
+import { DROP_LABEL, TEES } from './designs';
 
 /**
  * The design lab (/lab): every tee we are weighing up, shown on a person, so the founder can pick what to make next.
@@ -7,7 +8,7 @@ import { DESIGNS } from './data';
  * To add a design: put its pictures in public/img/lab/<id>/ (model cut-outs 512 x 1024, transparent, like the shop's),
  * add an entry below with status 'test', and it shows up. `show: false` takes a design off the page without deleting it.
  */
-export type LabStatus = 'site' | 'test' | 'idea' | 'guest';
+export type LabStatus = 'site' | 'earlier' | 'demo' | 'test' | 'idea' | 'guest';
 /** Which line a design belongs to: big full prints, a single line on black, what is on sale now, the second batch, or a guest. */
 export type LabRange = 'bold' | 'minimal' | 'batch01' | 'batch02' | 'guest' | 'mountain' | 'archive';
 export type LabShot = { label: string; src: string };
@@ -42,7 +43,7 @@ export type LabDesign = {
 const LINES: { id: LabRange; name: string; blurb: string }[] = [
   { id: 'bold', name: 'Bold', blurb: 'Big prints, the whole back, colour that shows from across the street.' },
   { id: 'minimal', name: 'Minimal', blurb: 'One line on black. Quiet until someone looks closer.' },
-  { id: 'batch01', name: 'Batch 01', blurb: 'RIDGE, GARUD and MARCOS: on sale now.' },
+  { id: 'batch01', name: 'First designs', blurb: 'RIDGE, GARUD and MARCOS: the first three.' },
   // 2026-11-23, the founder: a new batch after the others. The hunter and the hunted, art where the eye goes, dark around it.
   { id: 'batch02', name: 'Batch 02', blurb: 'The hunter and the hunted. Drawn in full where you look, dark everywhere else.' },
   // Another brand's design, credited, kept as a benchmark to compare ours against (founder's call, 2026-11-22).
@@ -55,7 +56,7 @@ const LINES: { id: LabRange; name: string; blurb: string }[] = [
  */
 export const MOUNTAIN_RELEASE = ['summit', 'molten', 'icefall', 'ridge'];
 export const LAB_RANGES: { id: LabRange; name: string; blurb: string }[] = [
-  { id: 'mountain', name: 'Mountain release', blurb: 'The next drop. Peaks, powder and the people who ride them.' },
+  { id: 'mountain', name: DROP_LABEL, blurb: 'Air, fire and ice: SUMMIT, MOLTEN and ICEFALL. RIDGE, from the earlier batch, beside them.' },
   { id: 'archive', name: 'Archive', blurb: 'Everything we tried before this, kept for the record.' },
 ];
 
@@ -64,7 +65,9 @@ export const sideFor = (d: { lead?: 'Front' }, view: string) =>
   d.lead === 'Front' ? (view === 'Back' ? 'Front' : view === 'Front' ? 'Back' : view) : view;
 
 export const LAB_STATUS: Record<LabStatus, string> = {
-  site: 'On the site · Batch 01',
+  site: `On the site · ${DROP_LABEL}`,
+  earlier: 'Earlier batch',
+  demo: 'Early demo',
   test: 'In test',
   idea: 'Idea',
   guest: 'Guest design',
@@ -72,7 +75,9 @@ export const LAB_STATUS: Record<LabStatus, string> = {
 
 /** The short label on each card in the compare strip. */
 export const LAB_BADGE: Record<LabStatus, string> = {
-  site: 'Batch 01',
+  site: DROP_LABEL,
+  earlier: 'Earlier batch',
+  demo: 'Demo',
   test: 'New',
   idea: 'Idea',
   guest: 'Guest',
@@ -83,10 +88,12 @@ export const LAB_COPY = {
   title: 'Adrenaline, worn.',
   motto: 'Hills, land, air and sea.',
   intro: 'Every design here is shown on a person first, so we see how it really looks before we make it. Open any design and tap the heart if you would wear it: that is how we decide what to make.',
+  /** Said once on the page instead of on every card. */
+  preview: 'The pictures are previews: each print is placed on a photo, so it stays flat where real cloth would fold. Photos of the real tee come before it goes on sale.',
 };
 
 /** Batch 01 comes straight from the shop's own data, so the lab never drifts from what is on sale. */
-const batch01: LabDesign[] = DESIGNS.map((d) => ({
+const batch01: LabDesign[] = EARLY_DESIGNS.map((d) => ({
   id: d.id,
   name: d.name,
   colour: d.colour,
@@ -95,7 +102,7 @@ const batch01: LabDesign[] = DESIGNS.map((d) => ({
   line: d.line,
   story: d.story,
   print: d.print,
-  status: 'site',
+  status: d.id === 'ridge' ? 'earlier' : 'demo',
   show: true,
   range: 'batch01',
   // RIDGE in the lab (founder, 2026-11-29): only the mountain and RIDGE on the back, the site's own logo on the front. The shop
@@ -114,7 +121,8 @@ const batch01: LabDesign[] = DESIGNS.map((d) => ({
  * the design picture as sent, and the prints alone, are kept in backend/designs/<id>/.
  */
 // Public wording (the lab is shared from 2026-11-21): no laptops, model names or GPUs.
-const MOCKUP = 'A preview: the print is placed on a photo, so it stays flat where real cloth would fold. Photos of the real tee come before it goes on sale.';
+// The preview note is said once at the top of the lab (LAB_COPY.preview), so the cards carry none.
+const MOCKUP = '';
 
 const tests: LabDesign[] = [
   {
@@ -253,7 +261,6 @@ const tests: LabDesign[] = [
     shots: [{ label: 'Back', src: 'lab/icefall/back.webp' }, { label: 'Front', src: 'lab/icefall/front.webp' }],
     refs: [
       { src: 'lab/icefall/back-print.webp', w: 188, h: 572, label: 'Back print: climber and ice face', bg: '#151515' },
-      { src: 'lab/icefall/flat.jpg', w: 1024, h: 708, label: 'The design, front and back' },
     ],
     note: MOCKUP,
   },
@@ -326,7 +333,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/airtime/back.webp' }, { label: 'Front', src: 'lab/airtime/front.webp' }],
     refs: [
-      { src: 'lab/airtime/back-print.webp', w: 900, h: 1161, label: 'The back print, about 60 cm across, nearly the whole back', bg: '#151515' },
+      { src: 'lab/airtime/back-print.webp', w: 900, h: 1161, label: 'The back print, nearly the whole back', bg: '#151515' },
       { src: 'lab/airtime/dots.jpg', w: 760, h: 600, label: 'Up close: round dots, never solid, so it stays soft' },
     ],
     note: MOCKUP,
@@ -340,7 +347,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/whiteout/back.webp' }, { label: 'Front', src: 'lab/whiteout/front.webp' }],
     refs: [
-      { src: 'lab/whiteout/back-print.webp', w: 900, h: 982, label: 'The back print, about 56 x 61 cm, nearly the whole back', bg: '#151515' },
+      { src: 'lab/whiteout/back-print.webp', w: 900, h: 982, label: 'The back print, nearly the whole back', bg: '#151515' },
       { src: 'lab/whiteout/dots.jpg', w: 760, h: 600, label: 'Up close: round dots, never solid, so it stays soft' },
     ],
     note: MOCKUP,
@@ -355,7 +362,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold', lead: 'Front',
     shots: [{ label: 'Front', src: 'lab/whiteroom/front.webp' }, { label: 'Back', src: 'lab/whiteroom/back.webp' }],
     refs: [
-      { src: 'lab/whiteroom/chest.jpg', w: 1000, h: 731, label: 'On the chest: the frame about 34 cm across, the spray over the shoulder' },
+      { src: 'lab/whiteroom/chest.jpg', w: 1000, h: 731, label: 'On the chest: the frame, the spray over the shoulder' },
       { src: 'lab/whiteroom/print.jpg', w: 900, h: 788, label: 'The print', bg: '#151515' },
     ],
     note: MOCKUP,
@@ -405,7 +412,7 @@ const tests: LabDesign[] = [
     ],
     refs: [
       { src: 'lab/echo/arms-out.jpg', w: 1400, h: 962, label: 'Arms out: the wings open, sleeve to sleeve' },
-      { src: 'lab/echo/print.jpg', w: 1400, h: 814, label: 'Back print, about 60 cm across; each sleeve carries a wing' },
+      { src: 'lab/echo/print.jpg', w: 1400, h: 814, label: 'Back print; each sleeve carries a wing' },
     ],
     note: MOCKUP,
   },
@@ -454,11 +461,11 @@ const tests: LabDesign[] = [
     id: 'summit', name: 'SUMMIT', colour: 'Black', swatch: '#1d1d1d', field: 'Mountain',
     line: 'Above everything.',
     story: 'A dark peak under a deep blue sky, snow down its ridges, and ADRENL across the top under a single star. Printed big on your back with no frame: the sky only a blue glow behind the peak, fading into the tee, its black rock left to the tee itself. On the front, only ADRENL raised in black.',
-    print: 'A blue-sky mountain with the ADRENL wordmark, framed, big on the back',
+    print: 'A snow peak under a blue sky glow, the ADRENL name across the top',
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/summit/back.webp' }, { label: 'Front', src: 'lab/summit/front.webp' }],
     refs: [
-      { src: 'lab/summit/back-print.webp', w: 900, h: 1148, label: 'The back print, about 40 x 51 cm, no frame: the sky a glow that fades into the tee', bg: '#151515' },
+      { src: 'lab/summit/back-print.webp', w: 900, h: 1148, label: 'The back print, no frame: the sky a glow that fades into the tee', bg: '#151515' },
       { src: 'lab/summit/close.jpg', w: 780, h: 750, label: 'On the back' },
     ],
     note: MOCKUP,
@@ -473,7 +480,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold', lead: 'Front',
     shots: [{ label: 'Front', src: 'lab/sundown/front.webp' }, { label: 'Back', src: 'lab/sundown/back.webp' }],
     refs: [
-      { src: 'lab/sundown/back-print.webp', w: 900, h: 691, label: 'The chest print, about 36 x 28 cm', bg: '#151515' },
+      { src: 'lab/sundown/back-print.webp', w: 900, h: 691, label: 'The chest print', bg: '#151515' },
       { src: 'lab/sundown/close.jpg', w: 830, h: 750, label: 'On the chest' },
     ],
     note: MOCKUP,
@@ -488,7 +495,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/basecamp/back.webp' }, { label: 'Front', src: 'lab/basecamp/front.webp' }],
     refs: [
-      { src: 'lab/basecamp/back-print.webp', w: 900, h: 1041, label: 'The back print, about 42 x 49 cm', bg: '#151515' },
+      { src: 'lab/basecamp/back-print.webp', w: 900, h: 1041, label: 'The back print', bg: '#151515' },
       { src: 'lab/basecamp/close.jpg', w: 780, h: 750, label: 'On the back' },
     ],
     note: MOCKUP,
@@ -503,7 +510,7 @@ const tests: LabDesign[] = [
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/molten/back.webp' }, { label: 'Front', src: 'lab/molten/front.webp' }],
     refs: [
-      { src: 'lab/molten/back-print.webp', w: 856, h: 1200, label: 'The back print, about 44 x 62 cm', bg: '#151515' },
+      { src: 'lab/molten/back-print.webp', w: 856, h: 1200, label: 'The back print', bg: '#151515' },
       { src: 'lab/molten/close.jpg', w: 780, h: 750, label: 'On the back' },
     ],
     note: MOCKUP,
@@ -626,8 +633,15 @@ const batch02: LabDesign[] = [
   },
 ];
 
+/** The tees on the site take their motto and story from lib/designs.ts, so the lab and the shop say the same thing. */
+const fromShop = (d: LabDesign): LabDesign => {
+  const t = TEES.find((x) => x.slug === d.id);
+  if (!t) return d;
+  return { ...d, line: t.hook, story: [...t.story, t.frontLine].join(' '), status: t.status === 'drop' ? 'site' : d.status };
+};
+
 /** Every design in the order of its line (Bold, Minimal, Batch 01, Batch 02, Guest), each in the order it came in. */
-const BY_LINE: LabDesign[] = LINES.flatMap((r) => [...tests, ...batch01, ...batch02].filter((d) => d.range === r.id));
+const BY_LINE: LabDesign[] = LINES.flatMap((r) => [...tests, ...batch01, ...batch02].filter((d) => d.range === r.id)).map(fromShop);
 /** What the lab shows: the Mountain release in the founder's order, then the Archive (the rest, in line order). */
 export const LAB: LabDesign[] = [
   ...MOUNTAIN_RELEASE.flatMap((id) => BY_LINE.filter((d) => d.id === id)).map((d): LabDesign => ({ ...d, range: 'mountain' })),

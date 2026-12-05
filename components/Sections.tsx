@@ -1,15 +1,18 @@
 'use client';
 import { useState } from 'react';
-import { COPY, FAQ, QUOTES, SITE } from '@/lib/data';
-import { fromPrice, nextPrice } from '@/lib/catalog';
+import { COPY, QUOTES, SITE } from '@/lib/data';
+import { CARE_COPY, DROP, DROP_LABEL, TEE_FACTS } from '@/lib/designs';
+import { fromPrice } from '@/lib/catalog';
+import type { Faq as FaqT } from '@/lib/faq';
 import { useStore } from './Store';
 import { track } from '@/lib/track';
-import { Mark } from './Mark';
-import { BusinessInfo, PolicyLinks } from './Business';
 import { Contours, RoutePath, TeeDrawing } from './Engrave';
+import { SizeSheet } from './Tees';
 import { pad, rupee, useCountdown } from './hooks';
 
+/** One fabric and fit block for every tee in the drop; the details per tee live on each tee's page. */
 export function Build() {
+  const [guide, setGuide] = useState(false);
   return (
     <section className="build" id="build" aria-labelledby="build-t">
       <div className="wrap build-grid">
@@ -24,38 +27,56 @@ export function Build() {
               <li key={x.h} data-reveal><span className="fact-n">{pad(i + 1)}</span><b>{x.h}</b><p>{x.p}</p></li>
             ))}
           </ul>
+          <dl className="tp-facts build-facts">
+            <div><dt>Fabric</dt><dd>{TEE_FACTS.fabric}</dd></div>
+            <div><dt>Fit</dt><dd>{TEE_FACTS.fit} <button type="button" className="tlink" onClick={() => { setGuide(true); track('fit_guide', { from: 'home' }); }}>Size guide</button></dd></div>
+            <div><dt>Front</dt><dd>{TEE_FACTS.front}</dd></div>
+            <div><dt>Care</dt><dd>{CARE_COPY}</dd></div>
+          </dl>
+          <p className="build-links">{DROP.map((t) => <a key={t.slug} className="tlink" href={`/tees/${t.slug}`}>{t.name}</a>)}</p>
         </div>
         <div className="build-draw" data-draw><TeeDrawing /></div>
       </div>
+      <SizeSheet open={guide} onClose={() => setGuide(false)} />
     </section>
   );
 }
 
-function icsHref(price: number) {
+/** An .ics file for the drop date, made in the browser. */
+function icsHref() {
   const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const day = SITE.dropISO.slice(0, 10).replace(/-/g, '');
+  const next = new Date(new Date(SITE.dropISO).getTime() + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
   const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ADRENL//Batch 01//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-    'UID:batch-01-drop@adrenl.com', `DTSTAMP:${now}`, 'DTSTART;VALUE=DATE:20261031', 'DTEND;VALUE=DATE:20261101',
-    'SUMMARY:ADRENL Batch 01 opens', `DESCRIPTION:Preorder opens at ${SITE.url}. First-run price Rs ${price}.`, `URL:${SITE.url}`,
-    'BEGIN:VALARM', 'TRIGGER:-PT12H', 'ACTION:DISPLAY', 'DESCRIPTION:ADRENL Batch 01 opens tomorrow', 'END:VALARM',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ADRENL//Drop//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:drop@adrenl.com', `DTSTAMP:${now}`, `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${next}`,
+    `SUMMARY:ADRENL ${DROP_LABEL} opens`, `DESCRIPTION:Preorder opens at ${SITE.url}.`, `URL:${SITE.url}`,
+    'BEGIN:VALARM', 'TRIGGER:-PT12H', 'ACTION:DISPLAY', `DESCRIPTION:ADRENL ${DROP_LABEL} opens tomorrow`, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n');
   return URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
 }
 
+/** Where the drop stands. One source: the shop backend's open switch, so the hero pill and this section always agree. */
 export function Drop() {
   const { cat } = useStore();
-  const price = fromPrice(cat), next = nextPrice(cat);
   const t = useCountdown(SITE.dropISO);
+  const open = cat.open || Boolean(t?.done);
   const cells: [number | null, string][] = [[t?.d ?? null, 'Days'], [t?.h ?? null, 'Hours'], [t?.m ?? null, 'Minutes'], [t?.s ?? null, 'Seconds']];
-  const steps = [
-    { t: 'Now', h: 'Design preview', p: 'Three routes drawn. Samples next.' },
-    { t: SITE.dropLabel, h: 'Batch 01 opens', p: `${rupee(price)}, first-run price.` },
-    ...(next ? [{ t: 'After Batch 01', h: 'Next batch', p: `${rupee(next)}.` }] : []),
-  ];
+  const steps = open
+    ? [
+      { t: 'Now', h: 'Preorder open', p: `From ${rupee(fromPrice(cat))} a tee. Made after you order.` },
+      { t: 'Before you pay', h: 'Dispatch date', p: 'The expected dispatch date is shown at checkout.' },
+      { t: 'After dispatch', h: 'Delivery', p: '3 to 7 working days, with tracking.' },
+    ]
+    : [
+      { t: 'Now', h: 'Design preview', p: 'Three tees drawn. Samples next.' },
+      { t: SITE.dropLabel, h: `${DROP_LABEL} opens`, p: `From ${rupee(fromPrice(cat))} a tee.` },
+      { t: 'After you order', h: 'Made for you', p: 'The expected dispatch date is shown before you pay.' },
+    ];
   const addToCalendar = () => {
     const a = document.createElement('a');
-    a.href = icsHref(price); a.download = 'adrenl-batch-01.ics';
+    a.href = icsHref(); a.download = 'adrenl-drop.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
@@ -65,9 +86,9 @@ export function Drop() {
       <div className="wrap">
         <header className="sh">
           <p className="eyebrow">{COPY.drop.eyebrow}</p>
-          <h2 id="drop-t">{COPY.drop.title} <em>{COPY.drop.titleEm}</em></h2>
+          <h2 id="drop-t">{open ? <>{DROP_LABEL} <em>preorder is open.</em></> : <>{DROP_LABEL} opens <em>{SITE.dropLabel.replace(/ \d{4}$/, '')}.</em></>}</h2>
         </header>
-        {t?.done || cat.open ? <p className="count-live">Preorder is open.</p> : (
+        {!open && (
           <div className="count" role="timer" aria-label={`Time until ${SITE.dropLabel}`}>
             {cells.map(([v, l]) => <div key={l}><b>{v === null ? '--' : pad(v)}</b><span>{l}</span></div>)}
           </div>
@@ -75,14 +96,14 @@ export function Drop() {
         <div className="drop-route" data-route>
           <RoutePath />
           <ol>
-            {steps.map((s, i) => <li key={s.h} className={i === 1 ? 'is-hot' : ''}><i /><span>{s.t}</span><b>{s.h}</b><p>{s.p}</p></li>)}
+            {steps.map((s, i) => <li key={s.h} className={i === (open ? 0 : 1) ? 'is-hot' : ''}><i /><span>{s.t}</span><b>{s.h}</b><p>{s.p}</p></li>)}
           </ol>
         </div>
         <div className="drop-foot">
-          <p>{COPY.drop.note}</p>
+          {!open && <p>{COPY.drop.note}</p>}
           <div className="drop-actions">
-            <button className="btn btn-paper" onClick={addToCalendar} data-track="calendar_add">Add to calendar</button>
-            <a className="tlink" href="#shop">Pick your route</a>
+            {!open && <button className="btn btn-paper" onClick={addToCalendar} data-track="calendar_add">Add to calendar</button>}
+            <a className="tlink" href="#lineup">See the tees</a>
           </div>
         </div>
       </div>
@@ -106,7 +127,7 @@ export function Voices() {
   );
 }
 
-export function Faq() {
+export function Faq({ faq }: { faq: FaqT[] }) {
   const { cat } = useStore();
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -115,10 +136,10 @@ export function Faq() {
         <header className="sh">
           <p className="eyebrow">Good to know</p>
           <h2 id="faq-t">Straight answers.</h2>
-          <p className="sub">What we know for sure about Batch 01, and what we are still confirming.</p>
+          <p className="sub">What we know for sure about {DROP_LABEL}, and what we are still confirming.</p>
         </header>
         <div className="faq-list">
-          {FAQ.map((x, i) => (
+          {faq.map((x, i) => (
             <div key={x.q} className={`faq-item ${open === i ? 'open' : ''}`}>
               <h3><button aria-expanded={open === i} aria-controls={`faq-${i}`} id={`faq-b-${i}`} onClick={() => { setOpen(open === i ? null : i); if (open !== i) track('faq_open', { q: i }); }}><span>{x.q}</span><i aria-hidden="true" /></button></h3>
               <div className="faq-a" id={`faq-${i}`} role="region" aria-labelledby={`faq-b-${i}`}><div><p>{(cat.open && x.aOpen) || x.a}</p></div></div>
@@ -127,29 +148,5 @@ export function Faq() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function Footer() {
-  const { cat } = useStore();
-  const next = nextPrice(cat);
-  return (
-    <footer className="foot">
-      <Contours className="foot-topo" seed={9} rings={14} />
-      <div className="wrap">
-        <div className="foot-top">
-          <h2 className="foot-title">{COPY.foot.title}<br /><em>{COPY.foot.titleEm}</em></h2>
-          <a className="btn btn-paper" href="#shop">Pick your route</a>
-        </div>
-        <div className="foot-cols">
-          <div><p className="eyebrow">The drop</p><p>{cat.open ? 'Preorder open now.' : `Opens ${SITE.dropLabel}.`}<br />{rupee(fromPrice(cat))} first run{next ? `, ${rupee(next)} after` : ''}.<br />Made in {SITE.made}.</p></div>
-          <div><p className="eyebrow">Explore</p><p className="foot-links"><a href="#story">Story</a><a href="#routes">Routes</a><a href="#build">The tee</a><a href="#faq">FAQ</a><a href="/try">Try the tees on, live</a></p></div>
-          <div><p className="eyebrow">Policies</p><PolicyLinks /></div>
-          <div><p className="eyebrow">Contact</p><BusinessInfo /></div>
-        </div>
-        <div className="foot-brand" aria-hidden="true"><Mark className="foot-mark" /><span className="foot-word">ADRENL</span></div>
-        <div className="foot-row"><span>&copy; 2026 NINETY4 VENTURES</span><span>Adrenaline, worn.</span><a href="#top">Back to top</a></div>
-      </div>
-    </footer>
   );
 }

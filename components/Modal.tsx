@@ -3,7 +3,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 
 declare global { interface Window { __lenis?: { stop: () => void; start: () => void } } }
 
-export function Modal({ open, onClose, label, side = false, wide = false, children }: { open: boolean; onClose: () => void; label: string; side?: boolean; wide?: boolean; children: ReactNode }) {
+export function Modal({ open, onClose, label, side = false, wide = false, sheet = false, children }: { open: boolean; onClose: () => void; label: string; side?: boolean; wide?: boolean; /** A bottom sheet on phones, a centred panel on wider screens. */ sheet?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -35,7 +35,7 @@ export function Modal({ open, onClose, label, side = false, wide = false, childr
   return (
     // data-lenis-prevent: Lenis is stopped while a modal is open and would otherwise cancel every touch and wheel
     // scroll inside it, leaving long panels (the delivery form) stuck.
-    <div className={`modal ${side ? 'is-side' : ''} ${wide ? 'is-wide' : ''} ${open ? 'is-open' : ''}`} data-lenis-prevent aria-hidden={!open} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className={`modal ${side ? 'is-side' : ''} ${wide ? 'is-wide' : ''} ${sheet ? 'is-sheet' : ''} ${open ? 'is-open' : ''}`} data-lenis-prevent aria-hidden={!open} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="modal-panel" role="dialog" aria-modal="true" aria-label={label} ref={ref}>
         {open && children}
       </div>

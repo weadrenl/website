@@ -1,7 +1,8 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useReportWebVitals } from 'next/web-vitals';
-import { API, parseCatalog, type Catalog, type Product, type User } from '@/lib/catalog';
+import { API, parseCatalog, shopProducts, type Catalog, type Product, type User } from '@/lib/catalog';
+import { priceBag, type Totals } from '@/lib/offers';
 import { api } from '@/lib/api';
 import { startTracking, track } from '@/lib/track';
 
@@ -11,6 +12,8 @@ export const MAX_UNITS = 10; // per order, same limit as the backend
 
 type Store = {
   cat: Catalog;
+  /** The tees on sale, in lineup order, at the price checkout charges. */
+  items: Product[];
   product: (id: string) => Product | undefined;
   /** undefined while we are still asking the backend, null when signed out. */
   user: User | null | undefined;
@@ -20,8 +23,14 @@ type Store = {
   bag: BagItem[];
   units: number;
   subtotal: number;
+  /** Subtotal, offer discount, shipping and total: the same function the backend uses for the payment amount. */
+  totals: Totals;
+  /** Checkout is open and the backend sells every tee in the bag. */
+  canCheckout: boolean;
   /** Adds qty of a design in a size; returns how many actually went in (the bag holds MAX_UNITS). */
   addItem: (p: Product, size: string, qty?: number) => number;
+  /** Adds one of each, all or nothing (the set). Returns false when the bag has no room for all of them. */
+  addMany: (picks: { p: Product; size: string }[]) => boolean;
   setQty: (key: string, qty: number) => void;
   removeItem: (key: string) => void;
   clearBag: () => void;
@@ -81,16 +90,18 @@ export function StoreProvider({ initial, children }: { initial: Catalog; childre
     return () => removeEventListener('storage', sync);
   }, []);
 
+  const items = useMemo(() => shopProducts(cat), [cat]);
+
   // Keep the bag honest: drop what is no longer sold and use today's price.
   useEffect(() => {
     setBag((b) => {
       const next = b.flatMap((it) => {
-        const p = cat.products.find((x) => x.id === it.id);
+        const p = items.find((x) => x.id === it.id);
         return p && p.sizes.includes(it.size) ? [{ ...it, name: p.name, colour: p.colour, price: p.price }] : [];
       });
       return JSON.stringify(next) === JSON.stringify(b) ? b : next;
     });
-  }, [cat]);
+  }, [items]);
 
   const update = useCallback((f: (b: BagItem[]) => BagItem[]) => setBag((b) => { const n = f(b); saveBag(n); return n; }), []);
 
@@ -107,20 +118,35 @@ export function StoreProvider({ initial, children }: { initial: Catalog; childre
     return room;
   }, [bag, update]);
 
+  const addMany = useCallback((picks: { p: Product; size: string }[]) => {
+    const inBag = Math.max(count(bag), count(savedBag() ?? []));
+    if (inBag + picks.length > MAX_UNITS) return false;
+    update((b) => picks.reduce((acc, { p, size }) => {
+      const key = keyOf(p.id, size), at = acc.find((x) => x.key === key);
+      return at ? acc.map((x) => (x.key === key ? { ...x, qty: x.qty + 1 } : x))
+        : [...acc, { key, id: p.id, name: p.name, colour: p.colour, size, price: p.price, qty: 1 }];
+    }, b));
+    return true;
+  }, [bag, update]);
+
   const setQty = useCallback((key: string, qty: number) => update((b) => {
     const others = count(b.filter((x) => x.key !== key));
     const q = Math.max(0, Math.min(Math.floor(qty), MAX_UNITS - others));
     return q ? b.map((x) => (x.key === key ? { ...x, qty: q } : x)) : b.filter((x) => x.key !== key);
   }), [update]);
 
-  const value = useMemo<Store>(() => ({
-    cat, user, setUser, ready, bag,
-    units: count(bag), subtotal: bag.reduce((s, i) => s + i.price * i.qty, 0),
-    product: (id) => cat.products.find((p) => p.id === id),
-    addItem, setQty,
-    removeItem: (key) => update((b) => b.filter((x) => x.key !== key)),
-    clearBag: () => update(() => []),
-  }), [cat, user, ready, bag, addItem, setQty, update]);
+  const value = useMemo<Store>(() => {
+    const totals = priceBag(bag, cat.shipping);
+    return {
+      cat, items, user, setUser, ready, bag,
+      units: count(bag), subtotal: totals.subtotal, totals,
+      canCheckout: cat.open && bag.length > 0 && bag.every((l) => items.find((p) => p.id === l.id)?.available),
+      product: (id) => items.find((p) => p.id === id),
+      addItem, addMany, setQty,
+      removeItem: (key) => update((b) => b.filter((x) => x.key !== key)),
+      clearBag: () => update(() => []),
+    };
+  }, [cat, items, user, ready, bag, addItem, addMany, setQty, update]);
 
   return <Ctx.Provider value={value}><Vitals />{children}</Ctx.Provider>;
 }

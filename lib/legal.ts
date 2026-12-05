@@ -6,16 +6,16 @@ import { BUSINESS as B, SITE } from './data';
  */
 export type Policy = { slug: string; title: string; description: string; intro: string; sections: { h: string; p: string[] }[] };
 
-export const UPDATED = '24 October 2026';
+export const UPDATED = '5 December 2026';
 const addr = `${B.street}, ${B.city}, ${B.district} district, ${B.state} ${B.pin}, India`;
 const contact = `Call or WhatsApp ${B.phone}, or write to ${B.legalName}, ${addr}.`;
-const who = `${SITE.url.replace('https://', '')} is run by ${B.legalName}, a partnership firm registered in India. ADRENL is its brand. Where these pages say "we" or "us", they mean ${B.legalName}.`;
+const who = `${SITE.url.replace('https://', '')} is run by ${B.legalName}, a ${B.type} registered in India. ADRENL is its brand. Where these pages say "we" or "us", they mean ${B.legalName}.`;
 
 export const LEGAL: Policy[] = [
   {
     slug: 'privacy',
     title: 'Privacy policy',
-    description: 'What ADRENL (NINETY4 VENTURES) collects, why, who it is shared with, and your rights.',
+    description: `What ADRENL (${B.legalName}) collects, why, who it is shared with, and your rights.`,
     intro: 'We collect only what we need to make, send and support your order. We do not sell your data.',
     sections: [
       { h: 'Who we are', p: [who] },
@@ -47,7 +47,7 @@ export const LEGAL: Policy[] = [
   {
     slug: 'terms',
     title: 'Terms of service',
-    description: 'The terms for using adrenl.com and buying from ADRENL (NINETY4 VENTURES).',
+    description: `The terms for using adrenl.com and buying from ADRENL (${B.legalName}).`,
     intro: 'By using this site or placing an order, you agree to these terms.',
     sections: [
       { h: 'Who we are', p: [who] },
@@ -68,7 +68,7 @@ export const LEGAL: Policy[] = [
         'Delivery is covered by our shipping and delivery policy. Cancellations, exchanges and refunds are covered by our refunds and cancellation policy. Both are part of these terms.',
       ] },
       { h: 'Our designs', p: [
-        `The ADRENL name and mark, the RIDGE, GARUD and MARCOS graphics, and the text, photos and video on this site belong to ${B.legalName} or are used with permission. Please do not copy or reuse them without written permission.`,
+        `The ADRENL name and mark, the graphics on our tees and in our design lab, and the text, photos and video on this site belong to ${B.legalName} or are used with permission. Please do not copy or reuse them without written permission.`,
       ] },
       { h: 'Using the site', p: ['Please use the site lawfully and do not try to disrupt it or access what is not meant for you.'] },
       { h: 'Liability', p: [
@@ -87,6 +87,7 @@ export const LEGAL: Policy[] = [
       { h: 'Cancelling an order', p: [
         'You can cancel any time before your order is dispatched and get a full refund. Once it has been dispatched it cannot be cancelled, but the exchange and damage rules below still apply.',
         'If we cancel your order (for example, if an item cannot be made or a price was wrong), you get a full refund.',
+        'If you cancel one tee from an order that had an offer (a set, a free tee or a multi-tee discount), the offer is worked out again on the tees you keep, and we tell you the new total before the refund.',
       ] },
       { h: 'Size exchange', p: [
         'One free size exchange per item within 7 days of delivery. The tee must be unworn and unwashed, with its tags and packaging. If the new size is not available, we refund you instead.',

@@ -97,7 +97,7 @@ export function OrderView() {
         <div className="ord-next">
           <h2>What happens next</h2>
           <ol>
-            <li><b>Made for you.</b> Batch 01 is cut, sewn and printed in Tiruppur after the drop.</li>
+            <li><b>Made for you.</b> Your tees are made after you order. We tell you if the expected dispatch date changes.</li>
             <li><b>Dispatch.</b> Tracking comes to your phone and email once it ships.</li>
             <li><b>Wrong size?</b> One free exchange within 7 days of delivery.</li>
           </ol>
@@ -132,8 +132,9 @@ function Summary({ o }: { o: Order }) {
   const a = o.address;
   return (
     <div className="ord-sum">
-      <ul>{o.items.map((i, n) => <li key={n}><span><b>{i.name}</b> {i.colour}, size {i.size}{i.qty > 1 ? ` × ${i.qty}` : ''}</span><span>{rupee(i.price * i.qty)}</span></li>)}</ul>
+      <ul>{o.items.map((i, n) => <li key={n}><span><b>{i.name}</b> {i.colour}, size {i.size === 'XXL' ? '2XL' : i.size}{i.qty > 1 ? ` × ${i.qty}` : ''}</span><span>{rupee(i.price * i.qty)}</span></li>)}</ul>
       <dl>
+        {(o.discount ?? 0) > 0 && <div className="sum-off"><dt>{o.offer || 'Offer'}</dt><dd>&minus;{rupee(o.discount!)}</dd></div>}
         <div><dt>Shipping</dt><dd>{o.shipping ? rupee(o.shipping) : 'Free'}</dd></div>
         <div className="sum-t"><dt>Total</dt><dd>{rupee(o.amount)}</dd></div>
       </dl>

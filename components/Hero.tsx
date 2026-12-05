@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { COPY, HERO_FILMS, type Film as FilmT } from '@/lib/data';
+import { COPY, HERO_FILMS, SITE, type Film as FilmT } from '@/lib/data';
+import { DROP_LABEL } from '@/lib/designs';
 import { useStore } from './Store';
 import { Dawn } from './Dawn';
 import { RidgeEdge } from './Engrave';
@@ -54,7 +55,6 @@ export function Hero() {
   const [film, setFilm] = useState<number | null>(null);
   useEffect(() => { if (hasFilms) setFilm(filmIndex()); }, [hasFilms]);
   const f = film === null ? null : HERO_FILMS[film];
-  const d = f ? cat.products.find((p) => p.id === f.id) : null;
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-t">
@@ -69,7 +69,7 @@ export function Hero() {
         <i className="hero-shade" aria-hidden="true" />
       </div>
       <div className="wrap hero-inner">
-        <p className="eyebrow hero-eyebrow" data-hero>{cat.open ? COPY.live.hero : COPY.hero.eyebrow}</p>
+        <p className="eyebrow hero-eyebrow" data-hero>{DROP_LABEL} · {cat.open ? COPY.live.badge : `Opens ${SITE.dropLabel.replace(/ \d{4}$/, '')}`}</p>
         <h1 id="hero-t" className="hero-title">
           <span className="line"><Chars text="Take the" /></span>
           <span className="line"><em><Chars text="long" /></em> <Chars text="way." /></span>
@@ -77,17 +77,12 @@ export function Hero() {
         <div className="hero-row" data-rise>
           <p className="hero-lead">{COPY.hero.lead}</p>
           <div className="hero-actions">
-            <a className="btn btn-paper" href="#shop" data-track="cta_click" data-track-props='{"cta":"hero_preorder"}'>{COPY.hero.cta}</a>
+            <a className="btn btn-paper" href="#lineup" data-track="cta_click" data-track-props='{"cta":"hero_tees"}'>See the tees</a>
             <a className="tlink" href="#story" data-track="cta_click" data-track-props='{"cta":"hero_story"}'>{COPY.hero.link}</a>
-            <a className="tlink" href="/try" data-track="cta_click" data-track-props='{"cta":"hero_try"}'>Try the tees on, live</a>
+            <a className="tlink" href="/try" data-track="cta_click" data-track-props='{"cta":"hero_try"}'>Try ADRENL on, live</a>
           </div>
         </div>
       </div>
-      {d && (
-        <a className="hero-tag" href="#routes">
-          <span>{d.roman}<i className="sep">·</i>{d.field}</span><b>{d.name}</b>
-        </a>
-      )}
       <RidgeEdge className="hero-edge" />
     </section>
   );

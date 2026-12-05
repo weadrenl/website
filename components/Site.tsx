@@ -1,55 +1,29 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { setupGsap } from '@/lib/gsap';
 import { COPY, SITE } from '@/lib/data';
+import { DROP_LABEL, teeBySlug } from '@/lib/designs';
 import { fromPrice, type Catalog } from '@/lib/catalog';
-import { Mark } from './Mark';
+import type { Faq as FaqT } from '@/lib/faq';
 import { Hero } from './Hero';
 import { Story } from './Story';
-import { Routes } from './Routes';
-import { Shop, type Added } from './Shop';
-import { Account } from './Checkout';
-import { AddedSheet, BagDrawer } from './Bag';
+import { Lineup } from './Lineup';
 import { StoreProvider, useStore } from './Store';
-import { track } from '@/lib/track';
-import { Build, Drop, Voices, Faq, Footer } from './Sections';
+import { ChromeProvider, Footer, NavBar, useChrome } from './Chrome';
+import { Build, Drop, Voices, Faq } from './Sections';
 import { rupee } from './hooks';
+import { track } from '@/lib/track';
 
-const LINKS: [string, string][] = [['#story', 'Story'], ['#routes', 'Routes'], ['#build', 'The tee'], ['#faq', 'FAQ']];
-
-export default function Site({ catalog }: { catalog: Catalog }) {
-  return <StoreProvider initial={catalog}><Page /></StoreProvider>;
+export default function Site({ catalog, faq }: { catalog: Catalog; faq: FaqT[] }) {
+  return <StoreProvider initial={catalog}><ChromeProvider><Page faq={faq} /></ChromeProvider></StoreProvider>;
 }
 
-function Page() {
+function Page({ faq }: { faq: FaqT[] }) {
   const root = useRef<HTMLDivElement>(null);
-  const { cat, units, subtotal, user } = useStore();
-  const [sel, setSel] = useState(0);
-  const [drawer, setDrawer] = useState(false);
-  const [account, setAccount] = useState(false);
-  const [added, setAdded] = useState<Added | null>(null);
-  const [bump, setBump] = useState(false);
-  const [menu, setMenu] = useState(false);
+  const { cat, units, totals, canCheckout } = useStore();
+  const { openBag, added } = useChrome();
   const [loaded, setLoaded] = useState(false);
-
-  const scrollTo = useCallback((id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const l = window.__lenis as unknown as { scrollTo?: (t: Element, o?: object) => void } | undefined;
-    if (l?.scrollTo) l.scrollTo(el, { duration: 1.4 }); else el.scrollIntoView({ behavior: 'smooth' });
-  }, []);
-  const choose = useCallback((i: number) => { setSel(i); scrollTo('shop'); }, [scrollTo]);
-  const chooseRoute = useCallback((i: number) => { choose(i); track('select_design', { id: cat.products[i]?.id, from: 'routes' }); }, [choose, cat.products]);
-
-  const onAdded = useCallback((a: Added) => {
-    setAdded(a); setBump(true);
-    setTimeout(() => setBump(false), 600);
-  }, []);
-  const closeAdded = useCallback(() => setAdded(null), []);
-  const openBag = useCallback(() => { setAdded(null); setDrawer(true); }, []);
-  // From the bag's suggestions: show that design in the shop.
-  const pickFromBag = useCallback((i: number) => { setSel(i); track('select_design', { id: cat.products[i]?.id, from: 'bag' }); setTimeout(() => scrollTo('shop'), 350); }, [cat.products, scrollTo]);
 
   // How far down the page each visit gets (once per section).
   useEffect(() => {
@@ -66,24 +40,24 @@ function Page() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (q.get('bag') !== 'open') return;
-    setDrawer(true);
+    openBag();
     history.replaceState(null, '', window.location.pathname + window.location.hash);
   }, []);
 
-  // A link to one tee (/?tee=garud#shop, from the trial room's Buy or /try): show that tee in the shop.
+  // Older links to one tee (/?tee=ridge#shop, from the trial room or Instagram): that tee's own page now, or the lineup.
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const id = q.get('tee'), i = cat.products.findIndex((x) => x.id === id);
-    if (i < 0) return;
-    setSel(i);
-    track('select_design', { id, from: q.get('utm_source') === 'tryon' ? 'tryon' : 'link' });
-    setTimeout(() => scrollTo('shop'), 400);
-  }, [cat.products, scrollTo]);
+    const id = new URLSearchParams(window.location.search).get('tee');
+    if (!id) return;
+    const u = new URL(window.location.href);
+    u.searchParams.delete('tee');
+    if (teeBySlug(id)) window.location.replace(`/tees/${id}${u.search}`);
+    else document.getElementById('lineup')?.scrollIntoView();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Nav and phone buy bar react to where the reader is: light over the hero, solid after, bar hidden in the shop.
+  // Nav and phone buy bar react to where the reader is: light over the hero, solid after, bar hidden over the lineup.
   useEffect(() => {
     const nav = document.querySelector('.nav'), bar = document.querySelector('.buybar');
-    const hero = document.getElementById('top'), shop = document.getElementById('shop');
+    const hero = document.getElementById('top'), shop = document.getElementById('lineup');
     const update = () => {
       const y = window.scrollY, h = hero?.offsetHeight ?? 0;
       nav?.classList.toggle('on-dark', y < h - 70);
@@ -117,7 +91,7 @@ function Page() {
       if (!a) return;
       const id = a.getAttribute('href')!.slice(1);
       const t = id ? document.getElementById(id) : document.body;
-      if (t) { e.preventDefault(); setMenu(false); lenis.scrollTo(id === 'top' ? 0 : t, { duration: 1.5 }); }
+      if (t) { e.preventDefault(); lenis.scrollTo(id === 'top' ? 0 : t, { duration: 1.5 }); }
     };
     document.addEventListener('click', onClick);
     // Re-measure scroll positions when the page height changes (late images, fonts).
@@ -180,57 +154,33 @@ function Page() {
 
   return (
     <div ref={root} className={`site ${loaded ? 'is-loaded' : ''}`}>
-      <header className={`nav on-dark ${menu ? 'is-open' : ''}`}>
-        <a href="#top" className="brand" aria-label="ADRENL, back to top"><Mark className="brand-mark" title="" /><span>ADRENL</span></a>
-        <nav className="nav-links" aria-label="Main">{LINKS.map(([h, t]) => <a key={h} href={h} data-track="nav_click" data-track-props={JSON.stringify({ to: h })}>{t}</a>)}</nav>
-        <div className="nav-right">
-          <a className="btn btn-sm nav-cta" href="#shop" data-track="cta_click" data-track-props='{"cta":"nav_preorder"}'>Preorder</a>
-          <button className="acct-btn" onClick={() => setAccount(true)} data-track="account_open">{user ? 'Orders' : 'Sign in'}</button>
-          <button className={`bag-btn ${bump ? 'bump' : ''}`} onClick={openBag} aria-label={`Bag, ${units} ${units === 1 ? 'tee' : 'tees'}`}>
-            Bag{units > 0 && <span className="bag-n" aria-hidden="true">{units}</span>}
-          </button>
-          <button className="menu-btn" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu((m) => !m)}>{menu ? 'Close' : 'Menu'}</button>
-        </div>
-      </header>
-      <div id="menu" className={`menu ${menu ? 'is-open' : ''}`} aria-hidden={!menu}>
-        <nav aria-label="Main, mobile">
-          {LINKS.map(([h, t]) => <a key={h} href={h} tabIndex={menu ? 0 : -1}>{t}</a>)}
-          <a href="#shop" tabIndex={menu ? 0 : -1}><em>Preorder</em></a>
-          <button tabIndex={menu ? 0 : -1} onClick={() => { setMenu(false); setAccount(true); }}>{user ? 'Your orders' : 'Sign in'}</button>
-        </nav>
-        <p className="eyebrow">Batch 01 <i className="sep">·</i> {cat.open ? COPY.live.badge : `Opens ${SITE.dropLabel}`}</p>
-      </div>
-
+      <NavBar home />
       <main id="main">
         <Hero />
         <Story />
-        <Routes onChoose={chooseRoute} />
-        <Shop sel={sel} setSel={setSel} onAdded={onAdded} onOpenBag={openBag} />
+        <Lineup />
         <Build />
         <Drop />
         <Voices />
-        <Faq />
+        <Faq faq={faq} />
       </main>
-      <Footer />
+      <Footer home />
 
-      <div className={`buybar ${added ? 'is-hidden' : ''}`} aria-hidden="false">
+      <div className={`buybar ${added ? 'is-hidden' : ''}`}>
         {units > 0 ? (
           <>
-            <button className="buybar-bag" onClick={openBag}><b>{rupee(subtotal)}</b><span>{units} {units === 1 ? 'tee' : 'tees'} in your bag <i className="sep">·</i> View</span></button>
-            {cat.open
+            <button className="buybar-bag" onClick={openBag}><b>{rupee(totals.total)}</b><span>{units} {units === 1 ? 'tee' : 'tees'} in your bag <i className="sep">·</i> View</span></button>
+            {canCheckout
               ? <a className="btn btn-sm" href="/checkout" data-track="checkout_click" data-track-props='{"from":"buybar"}'>Checkout</a>
               : <button className="btn btn-sm" onClick={openBag}>View bag</button>}
           </>
         ) : (
           <>
-            <p><b>{rupee(fromPrice(cat))}</b><span>Batch 01 <i className="sep">·</i> {cat.open ? COPY.live.badge : `Opens ${SITE.dropShort}`}</span></p>
-            <a className="btn btn-sm" href="#shop" data-track="cta_click" data-track-props='{"cta":"buybar_preorder"}'>Preorder</a>
+            <p><b>From {rupee(fromPrice(cat))}</b><span>{DROP_LABEL} <i className="sep">·</i> {cat.open ? COPY.live.badge : `Opens ${SITE.dropShort}`}</span></p>
+            <a className="btn btn-sm" href="#lineup" data-track="cta_click" data-track-props='{"cta":"buybar_tees"}'>See the tees</a>
           </>
         )}
       </div>
-      <AddedSheet added={added} onClose={closeAdded} onView={openBag} />
-      <BagDrawer open={drawer} onClose={() => setDrawer(false)} onPick={pickFromBag} />
-      <Account open={account} onClose={() => setAccount(false)} />
     </div>
   );
 }

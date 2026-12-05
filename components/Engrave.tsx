@@ -106,13 +106,12 @@ export function TeeDrawing({ className = '' }: { className?: string }) {
       <path d="M132 42Q200 20 268 42" className="td-line td-thin" pathLength={1} />
       <path d="M48 70L80 172M352 70L320 172" className="td-line td-thin" pathLength={1} />
       <path d="M80 392H320" className="td-line td-thin" pathLength={1} />
-      <path d="M258 140l9 18h-18z" className="td-mark" />
-      <path d="M200 58V4" className="td-lead" pathLength={1} />{label(200, -4, 'Rib collar', 'middle')}
+      <rect x="152" y="104" width="96" height="10" rx="1" className="td-mark" />
+      <path d="M200 58V4" className="td-lead" pathLength={1} />{label(200, -4, 'Collar', 'middle')}
       <path d="M46 74H-34" className="td-lead" pathLength={1} />{label(-40, 78, 'Dropped shoulder', 'end')}
-      <path d="M268 150H412" className="td-lead" pathLength={1} />{label(418, 154, 'Chest mark')}
-      <path d="M200 296V330" className="td-lead" pathLength={1} />{label(200, 346, 'Route on the back', 'middle')}
-      <path d="M4 200H-34" className="td-lead" pathLength={1} />{label(-40, 204, 'Wide sleeve', 'end')}
-      <path d="M320 397H412" className="td-lead" pathLength={1} />{label(418, 401, 'Double-stitched hem')}
+      <path d="M250 109H412" className="td-lead" pathLength={1} />{label(418, 113, 'Blind emboss, 23 cm')}
+      <path d="M200 296V330" className="td-lead" pathLength={1} />{label(200, 346, 'Graphic on the back', 'middle')}
+      <path d="M320 260H412" className="td-lead" pathLength={1} />{label(418, 264, '240 GSM French terry')}
     </svg>
   );
 }

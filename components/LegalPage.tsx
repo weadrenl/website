@@ -2,6 +2,7 @@ import type { Policy } from '@/lib/legal';
 import { UPDATED } from '@/lib/legal';
 import { Mark } from './Mark';
 import { BusinessInfo, PolicyLinks } from './Business';
+import { BUSINESS } from '@/lib/data';
 
 /** A policy page: plain paper, the brand at the top, the business details at the bottom. No motion. */
 export function LegalPage({ p }: { p: Policy }) {
@@ -25,11 +26,11 @@ export function LegalPage({ p }: { p: Policy }) {
       <footer className="foot lg-foot">
         <div className="wrap">
           <div className="foot-cols">
-            <div><p className="eyebrow">Shop</p><p className="foot-links"><a href="/">adrenl.com</a><a href="/#shop">Preorder</a><a href="/#faq">FAQ</a><a href="/try">Try the tees on, live</a></p></div>
+            <div><p className="eyebrow">Shop</p><p className="foot-links"><a href="/">adrenl.com</a><a href="/#lineup">The tees</a><a href="/#faq">FAQ</a><a href="/try">Try ADRENL on, live</a></p></div>
             <div><p className="eyebrow">Policies</p><PolicyLinks /></div>
             <div><p className="eyebrow">Contact</p><BusinessInfo /></div>
           </div>
-          <div className="foot-row"><span>&copy; 2026 NINETY4 VENTURES</span><span>Adrenaline, worn.</span></div>
+          <div className="foot-row"><span>&copy; 2026 {BUSINESS.legalName}</span><span>Adrenaline, worn.</span></div>
         </div>
       </footer>
     </>

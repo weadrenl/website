@@ -1,6 +1,8 @@
 import { LAB, LAB_BADGE, LAB_COPY, LAB_RANGES, LAB_STATUS, type LabDesign } from '@/lib/lab';
 import { img } from '@/lib/assets';
+import { teeBySlug } from '@/lib/designs';
 import { Mark } from './Mark';
+import { BUSINESS } from '@/lib/data';
 import { LabShowroom } from './LabStrip';
 
 /**
@@ -15,15 +17,16 @@ export function Lab() {
     <>
       <header className="lg-nav">
         <a href="/" className="brand" aria-label="ADRENL home"><Mark className="brand-mark" title="" /><span>ADRENL</span></a>
-        <a className="tlink" href="/#shop">Back to the shop</a>
+        <a className="tlink" href="/#lineup">Back to the shop</a>
       </header>
       <main id="main" className="wrap lab">
         <section className="lab-top">
           <p className="eyebrow">{LAB_COPY.eyebrow}</p>
           <h1>{LAB_COPY.title}<em>{LAB_COPY.motto}</em></h1>
           <p className="lab-intro">{LAB_COPY.intro}</p>
+          <p className="lab-intro lab-preview">{LAB_COPY.preview}</p>
           <p className="lab-count">
-            {list.length} {list.length === 1 ? 'design' : 'designs'} · {count('site')} on the site · {count('test')} in test
+            {list.length} {list.length === 1 ? 'design' : 'designs'} · {count('site')} on the site{count('earlier') > 0 && ` · ${count('earlier')} earlier`}{count('demo') > 0 && ` · ${count('demo')} early demos`} · {count('test')} in test
             {count('idea') > 0 && ` · ${count('idea')} ideas`}
             {count('guest') > 0 && ` · ${count('guest')} guest`}
           </p>
@@ -61,6 +64,7 @@ export function Lab() {
                 <p>{d.story}</p>
                 {pair && <p className="lab-pair"><b>{d.pair!.label}:</b> <a className="tlink" href={`#${pair.id}`}>compare with {pair.name}</a></p>}
                 {d.note && <p className="lab-note"><b>Note:</b> {d.note}</p>}
+                {teeBySlug(d.id) && <p><a className="btn btn-sm" href={`/tees/${d.id}`}>See the tee</a></p>}
                 <div className="lab-refs">
                   {d.refs.map((r) => (
                     <figure key={r.src} className={r.w > r.h * 1.8 ? 'lab-art' : undefined}>
@@ -77,7 +81,7 @@ export function Lab() {
           </section>
         ))}
       </main>
-      <footer className="wrap"><div className="lab-foot"><span>&copy; 2026 NINETY4 VENTURES</span><span>Adrenaline, worn.</span></div></footer>
+      <footer className="wrap"><div className="lab-foot"><span>&copy; 2026 {BUSINESS.legalName}</span><span>Adrenaline, worn.</span></div></footer>
     </>
   );
 }

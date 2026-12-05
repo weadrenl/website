@@ -35,11 +35,11 @@ p{font-size:22px;line-height:1.4;color:#514c44;margin:0;max-width:520px}
   <h1>Take the<br><em>long way.</em></h1>
   <p>Tees for the ride before sunrise, the climb after the turn and the detour you never planned.</p>
 </div>
-<div class="meta"><b>₹799</b> First-run price &nbsp;·&nbsp; Batch 01 opens 15 January 2027</div>
+<div class="meta"><b>Air. Fire. Ice.</b> &nbsp;Batch 01 &nbsp;·&nbsp; SUMMIT, MOLTEN, ICEFALL</div>
 <div class="stage">
-  <img class="b" src="${u('img/garud-back-model.png')}">
-  <img class="a" src="${u('img/ridge-front-model.png')}">
-  <img class="c" src="${u('img/marcos-side-model.png')}">
+  <img class="b" src="${u('img/lab/molten/back.webp')}">
+  <img class="a" src="${u('img/lab/summit/back.webp')}">
+  <img class="c" src="${u('img/lab/icefall/back.webp')}">
 </div>
 </body></html>`;
 

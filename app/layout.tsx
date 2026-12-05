@@ -2,23 +2,24 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { BUSINESS, HERO_FILMS, SITE } from '@/lib/data';
 
-const title = 'ADRENL | Graphic tees for the long way. Batch 01 from Rs 799';
-const description = 'ADRENL Batch 01: three heavyweight graphic tees - RIDGE, GARUD and MARCOS - made for people who take the long route. Batch 01 from Rs 799, preorder open now.';
+const title = 'ADRENL | Graphic tees for the long way';
+const description = 'ADRENL makes black oversized graphic tees in 240 GSM French terry, with a big print on the back and a blind-embossed front. SUMMIT, MOLTEN and ICEFALL.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title,
   description,
   alternates: { canonical: '/' },
-  keywords: ['ADRENL', 'graphic t-shirts India', 'heavyweight t-shirt', 'oversized tee', 'travel t-shirt', 'RIDGE tee', 'GARUD tee', 'MARCOS tee'],
-  openGraph: { type: 'website', url: SITE.url, siteName: 'ADRENL', title, description, locale: 'en_IN', images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'ADRENL Batch 01: RIDGE, GARUD and MARCOS tees' }] },
+  keywords: ['ADRENL', 'graphic t-shirts India', 'oversized tee', 'French terry tee', '240 GSM t-shirt', 'SUMMIT tee', 'MOLTEN tee', 'ICEFALL tee'],
+  openGraph: { type: 'website', url: SITE.url, siteName: 'ADRENL', title, description, locale: 'en_IN', images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'ADRENL, graphic tees for the long way' }] },
   twitter: { card: 'summary_large_image', title, description, images: ['/og.jpg'] },
   robots: { index: true, follow: true },
   icons: { icon: '/logo.svg' },
 };
-export const viewport: Viewport = { themeColor: '#0d0e10', width: 'device-width', initialScale: 1 };
+// viewport-fit=cover lets fixed bars at the bottom keep clear of the iPhone home bar with env(safe-area-inset-bottom).
+export const viewport: Viewport = { themeColor: '#0d0e10', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
-// Brand-level structured data. Products, offers and the FAQ are added by app/page.tsx from the live catalogue.
+// Brand-level structured data. Each tee's Product and offer is on its own page (app/tees/[slug]); the FAQ is on the home page.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
