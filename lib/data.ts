@@ -1,9 +1,9 @@
 export const SITE = {
   name: 'ADRENL',
   url: 'https://www.adrenl.com', // the address the site is served from (adrenl.com redirects here)
-  dropISO: '2026-10-31T00:00:00+05:30',
-  dropLabel: '31 October 2026',
-  dropShort: '31 Oct',
+  dropISO: '2027-01-15T00:00:00+05:30',
+  dropLabel: '15 January 2027',
+  dropShort: '15 Jan',
   price: 799,
   nextPrice: 999,
   currency: 'INR',
@@ -66,7 +66,7 @@ export const HERO_FILMS: Film[] = [
 /** Brand copy. Voice first; exact specs live in DETAILS and the FAQ. */
 export const COPY = {
   hero: {
-    eyebrow: 'Batch 01 · Opens 31 October',
+    eyebrow: 'Batch 01 · Opens 15 January',
     lead: 'Tees for the ride before sunrise, the climb after the turn and the detour you never planned.',
     cta: 'Preorder Batch 01',
     link: 'Why we exist',
@@ -83,7 +83,7 @@ export const COPY = {
     cta: 'Take this route',
   },
   shop: {
-    eyebrow: 'Preorder · Opens 31 October 2026',
+    eyebrow: 'Preorder · Opens 15 January 2027',
     title: 'Pick your route.',
   },
   /** Lines that change once checkout opens (CHECKOUT_OPEN=true in the shop backend). */
@@ -108,7 +108,7 @@ export const COPY = {
   drop: {
     eyebrow: 'The drop',
     title: 'Batch 01 opens',
-    titleEm: '31 October.',
+    titleEm: '15 January.',
     note: 'Put the date in your calendar so it does not sneak past you.',
   },
   foot: {
@@ -196,7 +196,7 @@ export const FAQ: { q: string; a: string; aOpen?: string }[] = [
   { q: 'What if the size is wrong?', a: 'One free size exchange within 7 days of delivery. Exchange details are confirmed before the drop.' },
   { q: 'Are those the real tees?', a: 'Not yet. The pictures are design previews that show the intended fit, colours and graphics. Photos of the finished tees replace them once the sample is made.' },
   { q: 'How thick is the fabric?', a: 'The target is 240 GSM, which is on the heavy side for a tee. We confirm the number on the final sample and publish it here.' },
-  { q: 'How do I pay?', a: 'Checkout opens with the drop on 31 October 2026. Payment options are confirmed then. This preview takes no orders and no money.',
+  { q: 'How do I pay?', a: 'Checkout opens with the drop on 15 January 2027. Payment options are confirmed then. This preview takes no orders and no money.',
     aOpen: 'Add your tees to the bag, sign in with your mobile number and add a delivery address. You then pay on Zoho Payments\' secure page with UPI, a card or another listed option. Your order shows up under Your orders the moment the payment is confirmed.' },
 ];
 

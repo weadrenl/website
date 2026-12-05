@@ -35,7 +35,7 @@ p{font-size:22px;line-height:1.4;color:#514c44;margin:0;max-width:520px}
   <h1>Take the<br><em>long way.</em></h1>
   <p>Tees for the ride before sunrise, the climb after the turn and the detour you never planned.</p>
 </div>
-<div class="meta"><b>₹799</b> First-run price &nbsp;·&nbsp; Batch 01 opens 31 October 2026</div>
+<div class="meta"><b>₹799</b> First-run price &nbsp;·&nbsp; Batch 01 opens 15 January 2027</div>
 <div class="stage">
   <img class="b" src="${u('img/garud-back-model.png')}">
   <img class="a" src="${u('img/ridge-front-model.png')}">
