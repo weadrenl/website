@@ -34,6 +34,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
+        {/* Google tag (gtag.js) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-0TNBGC4C8P" />
+        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0TNBGC4C8P');" }} />
         <script dangerouslySetInnerHTML={{ __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');" + `(function(n,k,d){if(!n)return;var i;try{var l=localStorage.getItem(k);i=l===null||isNaN(+l)?Math.floor(Math.random()*n):(+l+1)%n;localStorage.setItem(k,i)}catch(e){i=0}d.dataset.film=i})(${HERO_FILMS.length},'adrenl-film',document.documentElement)` }} />
         <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/schibsted.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
