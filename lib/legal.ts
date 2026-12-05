@@ -87,7 +87,7 @@ export const LEGAL: Policy[] = [
       { h: 'Cancelling an order', p: [
         'You can cancel any time before your order is dispatched and get a full refund. Once it has been dispatched it cannot be cancelled, but the exchange and damage rules below still apply.',
         'If we cancel your order (for example, if an item cannot be made or a price was wrong), you get a full refund.',
-        'If you cancel one tee from an order that had an offer (a set, a free tee or a multi-tee discount), the offer is worked out again on the tees you keep, and we tell you the new total before the refund.',
+        'Cancel one tee from an offer and the offer is worked out again on the tees you keep, before the refund.',
       ] },
       { h: 'Size exchange', p: [
         'One free size exchange per item within 7 days of delivery. The tee must be unworn and unwashed, with its tags and packaging. If the new size is not available, we refund you instead.',

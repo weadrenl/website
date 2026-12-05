@@ -41,7 +41,7 @@ export const TRYON = {
 };
 
 export const POLICIES: [string, string][] = [
-  ['/privacy', 'Privacy policy'], ['/terms', 'Terms of service'], ['/refunds', 'Refunds and cancellation'], ['/shipping', 'Shipping and delivery'],
+  ['/shipping', 'Shipping'], ['/refunds', 'Refunds'], ['/privacy', 'Privacy'], ['/terms', 'Terms'],
 ];
 
 /**
@@ -64,42 +64,12 @@ export const HERO_FILMS: Film[] = [
   film('marcos', 2, 'Mike Art on Pexels'),
 ];
 
-/** Brand copy. Voice first; the tees themselves live in lib/designs.ts. */
+/** Brand copy: the owner's copy deck (2026-12-05, round 2). Nothing else is written on the shop pages. */
 export const COPY = {
-  hero: {
-    lead: 'Tees for the ride before sunrise, the climb after the turn and the detour you never planned.',
-    link: 'Why we exist',
-  },
-  story: {
-    eyebrow: 'Why ADRENL',
-    lines: ['Cold starts.', 'Wrong turns.', 'One more hill.'],
-    body: 'Some people chase the finish. We are here for everything before it: the alarm you hated, the tarmac that turned to gravel, the friend who said one more. ADRENL is what you pull on when the plan changes and you go anyway.',
-    sign: 'Adrenaline, worn.',
-  },
-  /** Lines that change once checkout opens (CHECKOUT_OPEN=true in the shop backend). */
-  live: {
-    badge: 'Preorder open',
-    trust: 'Secure UPI and card payment',
-  },
-  build: {
-    eyebrow: 'The tee',
-    title: 'Built to be worn out.',
-    sub: 'One blank for every tee in the drop. Only the back changes.',
-    facts: [
-      { h: '240 GSM French terry', p: 'Heavy, soft inside.' },
-      { h: 'Oversized', p: 'With a dropped shoulder.' },
-      { h: 'Emboss and print', p: 'Blind emboss on the front. Big graphic on the back.' },
-      { h: 'One free size exchange', p: 'Within 7 days of delivery, unworn and unwashed, tags on.' },
-    ],
-  },
-  drop: {
-    eyebrow: 'The drop',
-    note: 'Put the date in your calendar so it does not sneak past you.',
-  },
-  foot: {
-    title: 'Still here?',
-    titleEm: 'Take the long way.',
-  },
+  story: { lines: ['Cold starts.', 'Wrong turns.', 'One more hill.'] },
+  live: { badge: 'Preorder open' },
+  /** The drop strip under the offers: three icon items, no paragraphs. */
+  strip: ['Preorder open', 'Made after you order', 'Ships in 3 to 7 working days'],
 };
 
 /**

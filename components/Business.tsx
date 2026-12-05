@@ -1,12 +1,11 @@
 import { BUSINESS as B, POLICIES } from '@/lib/data';
 
-/** Who runs ADRENL and how to reach them. Shown in the footer of every page (payment providers check for it). */
+/** How to reach ADRENL, and the registered address on one line. Shown in the footer of every page (payment providers check for it). */
 export function BusinessInfo() {
   return (
     <address className="biz">
-      Run by <b>{B.legalName}</b>.<br />
-      {B.street},<br />{B.city}, {B.state} {B.pin}, India<br />
-      <a href={`tel:${B.tel}`}>{B.phone}</a>
+      <a href={`tel:${B.tel}`}>+91 {B.phone}</a><br />
+      {B.legalName}, {B.street}, {B.city}, {B.state} {B.pin}
     </address>
   );
 }

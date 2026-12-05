@@ -1,15 +1,13 @@
 'use client';
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
-import { BUSINESS, COPY, SITE } from '@/lib/data';
-import { DROP_LABEL } from '@/lib/designs';
-import { fromPrice } from '@/lib/catalog';
+import { BUSINESS } from '@/lib/data';
+import { DROP } from '@/lib/designs';
 import { useStore } from './Store';
 import { Account } from './Checkout';
 import { AddedSheet, BagDrawer, type Added } from './Bag';
 import { Mark } from './Mark';
 import { BusinessInfo, PolicyLinks } from './Business';
 import { Contours } from './Engrave';
-import { rupee } from './hooks';
 
 type Chrome = { openBag: () => void; openAccount: () => void; showAdded: (a: Added) => void; bump: boolean; added: Added | null };
 const Ctx = createContext<Chrome | null>(null);
@@ -39,10 +37,7 @@ export function ChromeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/**
- * The header on every shop page: logo, Lab, Try on, account, Bag. Nothing hidden behind a menu: on a phone the account link
- * moves to the footer and the bag, and the rest stays in view.
- */
+/** The header on every shop page: logo left, Sign in and Bag right. Nothing else, and all three fit at 360 px. */
 export function NavBar({ home = false }: { home?: boolean }) {
   const { units, user } = useStore();
   const { openBag, openAccount, bump } = useChrome();
@@ -50,8 +45,6 @@ export function NavBar({ home = false }: { home?: boolean }) {
     <header className={`nav ${home ? 'on-dark' : 'is-scrolled is-page'}`}>
       <a href={home ? '#top' : '/'} className="brand" aria-label={home ? 'ADRENL, back to top' : 'ADRENL home'}><Mark className="brand-mark" title="" /><span>ADRENL</span></a>
       <div className="nav-right">
-        <a className="nav-a" href="/lab" data-track="nav_click" data-track-props='{"to":"lab"}'>Lab</a>
-        <a className="nav-a" href="/try" data-track="nav_click" data-track-props='{"to":"try"}'>Try on</a>
         <button className="acct-btn" onClick={openAccount} data-track="account_open">{user ? 'Orders' : 'Sign in'}</button>
         <button className={`bag-btn ${bump ? 'bump' : ''}`} onClick={openBag} aria-label={`Bag, ${units} ${units === 1 ? 'tee' : 'tees'}`}>
           Bag{units > 0 && <span className="bag-n" aria-hidden="true">{units}</span>}
@@ -63,27 +56,19 @@ export function NavBar({ home = false }: { home?: boolean }) {
   );
 }
 
-/** The night footer on every shop page. `home` keeps its links on the page. */
-export function Footer({ home = false }: { home?: boolean }) {
-  const { cat, user } = useStore();
-  const { openAccount } = useChrome();
-  const h = (id: string) => (home ? `#${id}` : `/#${id}`);
+/** The night footer on every shop page: Shop, Help, Contact. */
+export function Footer() {
   return (
     <footer className="foot">
       <Contours className="foot-topo" seed={9} rings={14} />
       <div className="wrap">
-        <div className="foot-top">
-          <h2 className="foot-title">{COPY.foot.title}<br /><em>{COPY.foot.titleEm}</em></h2>
-          <a className="btn btn-paper" href={h('lineup')}>See the tees</a>
-        </div>
         <div className="foot-cols">
-          <div><p className="eyebrow">The drop</p><p>{DROP_LABEL}: {cat.open ? `${COPY.live.badge.toLowerCase()}.` : `opens ${SITE.dropLabel}.`}<br />From {rupee(fromPrice(cat))} a tee.</p></div>
-          <div><p className="eyebrow">Explore</p><p className="foot-links"><a href={h('lineup')}>The tees</a><a href={h('build')}>Fabric and fit</a><a href={h('faq')}>FAQ</a><a href="/lab">Design lab</a><a href="/try">Try ADRENL on, live</a><button className="foot-acct" onClick={openAccount}>{user ? 'Your orders' : 'Sign in'}</button></p></div>
-          <div><p className="eyebrow">Policies</p><PolicyLinks /></div>
+          <div><p className="eyebrow">Shop</p><p className="foot-links">{DROP.map((t) => <a key={t.slug} href={`/tees/${t.slug}`}>{t.name[0] + t.name.slice(1).toLowerCase()}</a>)}</p></div>
+          <div><p className="eyebrow">Help</p><PolicyLinks /></div>
           <div><p className="eyebrow">Contact</p><BusinessInfo /></div>
         </div>
         <div className="foot-brand" aria-hidden="true"><Mark className="foot-mark" /><span className="foot-word">ADRENL</span></div>
-        <div className="foot-row"><span>&copy; 2026 {BUSINESS.legalName}</span><span>Adrenaline, worn.</span><a href={home ? '#top' : '#main'}>Back to top</a></div>
+        <div className="foot-row"><span>&copy; 2026 {BUSINESS.legalName}</span></div>
       </div>
     </footer>
   );

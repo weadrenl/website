@@ -1,106 +1,97 @@
 /**
- * Offers: one switch, one pure pricing function.
- *
- * The site (bag, checkout summary) and the shop backend (pay/src/server.mjs, the amount sent to Zoho Payments) both import
- * this file, so the total a customer sees is the total they pay. After changing anything here, deploy both: the site (git push)
- * and the backend (npm run build in pay/, then copy dist/server.mjs, see pay/README.md).
+ * Offers: one pure pricing function, shared by the site (bag, checkout) and the shop backend (pay/src/server.mjs, the
+ * amount sent to Zoho Payments), so the total a customer sees is the total they pay. After changing anything here, deploy
+ * both: the site (git push) and the backend (npm run build in pay/, then copy dist/server.mjs, see pay/README.md).
  *
  * No imports, no browser or Node APIs: it must run in Next, in Node's test runner and in the backend bundle as it is.
- * Tests: `node --test lib/offers.test.ts` (Node 23.6 or later).
+ * Tests: `npm test` (Node 23.6 or later).
+ *
+ * The rule (owner's brief, 2026-12-05). Offers never stack on one tee, and the customer gets the best price:
+ *   1. every complete set of the three drop designs pays SET.price;
+ *   2. the tees left over go in pairs, 10% off each pair (any designs, any sizes);
+ *   3. with an odd number left, the cheapest one pays full price (that leaves the customer the bigger saving).
+ * Tees outside the drop (RIDGE) are never discounted.
  */
 
-export type OfferId = 'set' | 'b2g1' | 'tier' | 'none';
+/** All three drop designs in one order for one price. 0 turns it off. */
+export const SET = { name: 'The Batch 01 Set', short: 'Set', designs: ['summit', 'molten', 'icefall'] as readonly string[], price: 2199 };
 
-/** TODO(owner): which offer runs. "set" is the recommended default. */
-export const ACTIVE_OFFER: OfferId = 'set';
-
-/** TODO(owner): whether the set comes with a numbered label. Never promised on the site while false. */
-export const SET_NUMBERED = false;
-
-export const OFFERS = {
-  /** Option A: all three drop tees in one order for one price. TODO(owner): the set price. */
-  set: { name: 'The Batch 01 Set', designs: ['summit', 'molten', 'icefall'], price: 2199 },
-  /** Option B: in every three eligible tees, the cheapest is free. */
-  b2g1: { name: 'Buy 2, get 1 free' },
-  /** Option C: a percentage off the whole bag of eligible tees. EXAMPLE numbers, TODO(owner). */
-  tier: { name: 'Any two or any three', tiers: [{ min: 3, pct: 20 }, { min: 2, pct: 10 }] },
-} as const;
+/** TODO(owner): the "Buy any 2" percentage. Proposed 10. 0 turns it off. */
+export const ANY_TWO_PERCENT = 10;
+export const ANY_TWO = { name: 'Buy any 2', short: 'Buy any 2' };
 
 /** Tees an offer can apply to: the three in the drop. */
-export const OFFER_TEES: readonly string[] = OFFERS.set.designs;
+export const OFFER_TEES: readonly string[] = SET.designs;
 
 export type PriceLine = { id: string; name?: string; size: string; price: number; qty: number };
+export type Saving = { label: string; amount: number };
 export type Totals = {
   subtotal: number;
-  /** Rupees off, 0 or more. Shown as its own line, never folded into a tee's price. */
+  /** Rupees off in all, 0 or more. Each offer also shows as its own line (`savings`). */
   discount: number;
   shipping: number;
   total: number;
-  /** The offer that applied, or null. */
-  offer: OfferId | null;
-  /** The discount line's label, e.g. "The Batch 01 Set". */
+  /** One line per offer that applied, e.g. [{ label: 'Set', amount: 698 }, { label: 'Buy any 2', amount: 180 }]. */
+  savings: Saving[];
+  /** The offers that applied, joined, for the order record ("Set + Buy any 2"). '' when none. */
   label: string;
-  /** How many full sets are in the bag (set offer only). */
   sets: number;
-  /** A plain hint for the bag, e.g. "Add 1 more and the cheapest is free." Empty when there is nothing to add. */
+  pairs: number;
+  /** One plain hint for the bag, or ''. */
   nudge: string;
 };
 
-const rupees = (n: number) => Math.max(0, Math.round(n));
+const qtyOf = (l: PriceLine) => Math.max(0, Math.floor(Number(l.qty) || 0));
 
-/** Each tee unit as its own price, highest first (ties broken by id so the result never depends on bag order). */
-function units(lines: PriceLine[]) {
-  const out: { id: string; price: number }[] = [];
-  for (const l of lines) for (let i = 0; i < Math.max(0, Math.floor(l.qty)); i++) out.push({ id: l.id, price: l.price });
-  return out.sort((a, b) => b.price - a.price || a.id.localeCompare(b.id));
-}
+/** The bag's totals. Pure: the same lines always give the same result, whatever their order or sizes. */
+export function priceBag(lines: PriceLine[], shipping = 0): Totals {
+  const subtotal = lines.reduce((s, l) => s + l.price * qtyOf(l), 0);
+  // Every eligible tee as its own unit.
+  let units: { id: string; price: number }[] = [];
+  for (const l of lines) if (OFFER_TEES.includes(l.id)) for (let i = 0; i < qtyOf(l); i++) units.push({ id: l.id, price: l.price });
 
-/**
- * The bag's totals under an offer. Pure: the same lines always give the same result, whatever their order or sizes.
- * Sizes never change a price, so an exchange (same tee, another size) never changes what was paid.
- */
-export function priceBag(lines: PriceLine[], shipping = 0, offer: OfferId = ACTIVE_OFFER): Totals {
-  const subtotal = lines.reduce((s, l) => s + l.price * Math.max(0, Math.floor(l.qty)), 0);
-  const eligible = lines.filter((l) => OFFER_TEES.includes(l.id));
-  const base: Totals = { subtotal, discount: 0, shipping, total: subtotal + shipping, offer: null, label: '', sets: 0, nudge: '' };
-  if (offer === 'none' || !eligible.length) return base;
-  let discount = 0, label: string = OFFERS[offer].name, sets = 0, nudge = '';
+  const savings: Saving[] = [];
+  let sets = 0, pairs = 0;
 
-  if (offer === 'set') {
-    const want = OFFERS.set.designs;
-    const qty = (id: string) => eligible.filter((l) => l.id === id).reduce((n, l) => n + Math.max(0, Math.floor(l.qty)), 0);
-    // A design's price in this bag: its lowest line price (all lines of one design share a price in practice).
-    const price = (id: string) => Math.min(...eligible.filter((l) => l.id === id).map((l) => l.price));
-    sets = Math.min(...want.map(qty));
-    if (sets > 0) {
-      const separate = want.reduce((s, id) => s + price(id), 0);
-      discount = sets * Math.max(0, separate - OFFERS.set.price);
+  // 1. Sets: while all three designs are left, take the cheapest unit of each out as one set.
+  if (SET.price > 0) {
+    let setOff = 0;
+    for (;;) {
+      const pick = SET.designs.map((id) => units.filter((u) => u.id === id).sort((a, b) => a.price - b.price)[0]);
+      if (pick.some((u) => !u)) break;
+      const separate = pick.reduce((s, u) => s + u!.price, 0);
+      if (separate <= SET.price) break;
+      setOff += separate - SET.price;
+      sets++;
+      for (const u of pick) units.splice(units.indexOf(u!), 1);
     }
-    const missing = want.filter((id) => qty(id) === 0);
-    if (sets === 0 && missing.length === 1) {
-      const name = missing[0].toUpperCase();
-      nudge = `Add ${name} and the three come at the set price.`;
-    }
-  } else if (offer === 'b2g1') {
-    const u = units(eligible);
-    // Every third tee, counted from the dearest, is free: in each group of three the cheapest costs nothing.
-    for (let i = 2; i < u.length; i += 3) discount += u[i].price;
-    if (u.length % 3 === 2) nudge = 'Add 1 more and the cheapest is free.';
-  } else if (offer === 'tier') {
-    const n = units(eligible).length;
-    const eligibleTotal = eligible.reduce((s, l) => s + l.price * Math.max(0, Math.floor(l.qty)), 0);
-    const tier = OFFERS.tier.tiers.find((t) => n >= t.min);
-    if (tier) discount = (eligibleTotal * tier.pct) / 100;
-    const next = [...OFFERS.tier.tiers].reverse().find((t) => t.min > n);
-    if (next) nudge = `Add ${next.min - n} more for ${next.pct}% off.`;
+    if (setOff > 0) savings.push({ label: SET.short, amount: Math.round(setOff) });
   }
 
-  discount = Math.min(rupees(discount), subtotal);
-  return { ...base, discount, total: subtotal - discount + shipping, offer: discount > 0 ? offer : null, label: discount > 0 ? label : '', sets, nudge };
+  // 2 and 3. Pairs from the dearest down; an odd one out is the cheapest.
+  if (ANY_TWO_PERCENT > 0) {
+    units = [...units].sort((a, b) => b.price - a.price || a.id.localeCompare(b.id));
+    let pairOff = 0;
+    for (let i = 0; i + 1 < units.length; i += 2) {
+      pairOff += Math.round(((units[i].price + units[i + 1].price) * ANY_TWO_PERCENT) / 100);
+      pairs++;
+    }
+    if (pairOff > 0) savings.push({ label: ANY_TWO.short, amount: pairOff });
+  }
+
+  const discount = Math.min(subtotal, savings.reduce((s, x) => s + x.amount, 0));
+  const left = new Set(units.map((u) => u.id));
+  let nudge = '';
+  if (ANY_TWO_PERCENT > 0 && units.length % 2 === 1 && units.length > 0) nudge = `Add 1 more to save ${ANY_TWO_PERCENT}%`;
+  if (SET.price > 0 && left.size === SET.designs.length - 1) nudge = 'Add 1 more design for the Set price';
+  return {
+    subtotal, discount, shipping, total: subtotal - discount + shipping, savings,
+    label: savings.map((s) => s.label).join(' + '), sets, pairs, nudge,
+  };
 }
 
-/** What the set saves at these prices (for the "Get the set" card). */
+/** What the set saves at these prices (the Set tile). */
 export function setSaving(prices: Record<string, number>) {
-  const separate = OFFERS.set.designs.reduce((s, id) => s + (prices[id] ?? 0), 0);
-  return { separate, price: OFFERS.set.price, saving: Math.max(0, separate - OFFERS.set.price) };
+  const separate = SET.designs.reduce((s, id) => s + (prices[id] ?? 0), 0);
+  return { separate, price: SET.price, saving: Math.max(0, separate - SET.price) };
 }

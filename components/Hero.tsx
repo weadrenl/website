@@ -75,12 +75,7 @@ export function Hero() {
           <span className="line"><em><Chars text="long" /></em> <Chars text="way." /></span>
         </h1>
         <div className="hero-row" data-rise>
-          <p className="hero-lead">{COPY.hero.lead}</p>
-          <div className="hero-actions">
-            <a className="btn btn-paper" href="#lineup" data-track="cta_click" data-track-props='{"cta":"hero_tees"}'>See the tees</a>
-            <a className="tlink" href="#story" data-track="cta_click" data-track-props='{"cta":"hero_story"}'>{COPY.hero.link}</a>
-            <a className="tlink" href="/try" data-track="cta_click" data-track-props='{"cta":"hero_try"}'>Try ADRENL on, live</a>
-          </div>
+          <a className="btn btn-paper" href="#lineup" data-track="cta_click" data-track-props='{"cta":"hero_tees"}'>See the tees</a>
         </div>
       </div>
       <RidgeEdge className="hero-edge" />

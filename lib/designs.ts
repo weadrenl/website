@@ -13,8 +13,8 @@ export const DROP_LABEL = 'Batch 01';
  * TODO(owner): turn this off the day photos of the finished tee go in. While it is on, one line under each gallery says the
  * pictures are design previews.
  */
-export const DESIGN_PREVIEW = true;
-export const PREVIEW_NOTE = 'These pictures are design previews. Photos of the finished tee replace them once the sample is made.';
+export const PREVIEW_IMAGES = true;
+export const PREVIEW_NOTE = 'Design preview. Photos of the finished tee follow the sample.';
 
 /** TODO(owner): proposed care copy, confirm before launch. */
 export const CARE_COPY = 'Wash cold, inside out. Hang dry or tumble low. Do not iron the print or the emboss. Do not bleach.';
@@ -34,22 +34,14 @@ export const SIZE_CHART: { size: string; chest: number; half: number; length: nu
 export const cm = (inches: number) => (Math.round(inches * 25.4) / 10).toFixed(1);
 export const sizeLine = (s: string) => {
   const r = SIZE_CHART.find((x) => x.size === s);
-  return r ? `${sizeLabel(s)}: chest ${r.chest} in / ${cm(r.chest)} cm around, length ${r.length} in / ${cm(r.length)} cm` : '';
-};
-
-/** The same for every tee in the drop (section 4 of the brief: confirmed facts only). */
-export const TEE_FACTS = {
-  fabric: 'French terry, 240 GSM, 100% cotton. Heavy for a tee, soft and looped on the inside.',
-  fit: 'Oversized, dropped shoulder, boxy. Size up only if you want it bigger than that.',
-  front: 'ADRENL, blind embossed. Raised into the fabric, no ink, same black as the tee. 23 cm wide, centred.',
-  colour: 'Black.',
+  return r ? `${sizeLabel(s)}: chest ${r.chest} in, length ${r.length} in` : '';
 };
 
 /** Three lines from the live policy pages. */
 export const DELIVERY_LINES = [
-  'Ships across India with tracking.',
-  'Arrives 3 to 7 working days after dispatch.',
-  'One free size exchange within 7 days of delivery.',
+  'Ships across India with tracking',
+  '3 to 7 working days after dispatch',
+  'One free size exchange within 7 days',
 ];
 
 export type TeeImage = {

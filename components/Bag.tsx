@@ -57,7 +57,7 @@ export function Sums() {
   return (
     <dl className="sum">
       <div><dt>Subtotal</dt><dd>{rupee(totals.subtotal)}</dd></div>
-      {totals.discount > 0 && <div className="sum-off"><dt>{totals.label}</dt><dd>&minus;{rupee(totals.discount)}</dd></div>}
+      {totals.savings.map((x) => <div key={x.label} className="sum-off"><dt>{x.label}</dt><dd>&minus;{rupee(x.amount)}</dd></div>)}
       <div><dt>Shipping</dt><dd>{cat.shipping ? rupee(cat.shipping) : 'Free'}</dd></div>
       <div className="sum-t"><dt>Total</dt><dd>{rupee(totals.total)}</dd></div>
     </dl>
@@ -90,7 +90,6 @@ export function BagDrawer({ open, onClose }: { open: boolean; onClose: () => voi
         {ready && !bag.length ? (
           <div className="bag-empty">
             <h3 className="form-t">Your bag is empty.</h3>
-            <p className="form-p">Air, fire and ice. Pick one, or all three.</p>
             <div className="suggest">{items.map((p) => card(p, true))}</div>
           </div>
         ) : (
@@ -112,7 +111,7 @@ export function BagDrawer({ open, onClose }: { open: boolean; onClose: () => voi
               ? <a className="btn btn-wide" href="/checkout" data-track="checkout_click" data-track-props='{"from":"bag"}'>Checkout <i className="sep">·</i> {rupee(totals.total)}</a>
               : <button className="btn btn-wide" disabled>{hold}</button>}
             <button className="tlink center-link" onClick={onClose}>Keep shopping</button>
-            <p className="fine center">{canCheckout ? 'Prices include taxes. You pay on the secure Zoho Payments page.' : 'Your bag is saved on this device. Nothing is reserved or charged.'}</p>
+            <p className="fine center">{canCheckout ? 'Prices include taxes.' : 'Your bag is saved on this device.'}</p>
           </div>
         )}
       </div>

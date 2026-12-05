@@ -28,7 +28,7 @@ export default async function Page() {
     '@graph': [
       // Each tee's full Product data is on its own page; here, the list of them.
       { '@type': 'ItemList', name: `ADRENL ${DROP_LABEL}`, itemListElement: shopProducts(c).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/tees/${p.id}`, name: `ADRENL ${p.name} tee` })) },
-      { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: (c.open && f.aOpen) || f.a } })) },
+      { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     ],
   };
   return (

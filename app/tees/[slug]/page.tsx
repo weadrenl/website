@@ -42,7 +42,7 @@ export default async function Page({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `ADRENL ${t.name} tee`,
-    description: `${t.hook} ${t.story[0]} Black oversized tee in 240 GSM French terry, 100% cotton, with a blind-embossed ADRENL on the front.`,
+    description: `${t.hook} ${t.print[0].toUpperCase() + t.print.slice(1)} on the back. Black oversized tee in 240 GSM French terry, 100% cotton, with a blind-embossed ADRENL on the front.`,
     image: t.images.map((i) => `${SITE.url}/img/${i.src}`),
     brand: { '@type': 'Brand', name: 'ADRENL' },
     color: 'Black',
