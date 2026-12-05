@@ -53,7 +53,7 @@ const LINES: { id: LabRange; name: string; blurb: string }[] = [
  * The Mountain release (founder, 2026-11-29): these on top, in this order, and the lab opens on them; every other design goes
  * to the Archive, shown quieter. Each design keeps its own line in LINES; the lab only regroups them.
  */
-export const MOUNTAIN_RELEASE = ['summit', 'sundown', 'basecamp', 'whiteroom', 'ridge', 'whiteout', 'airtime', 'powder', 'icefall'];
+export const MOUNTAIN_RELEASE = ['summit', 'molten', 'icefall', 'ridge'];
 export const LAB_RANGES: { id: LabRange; name: string; blurb: string }[] = [
   { id: 'mountain', name: 'Mountain release', blurb: 'The next drop. Peaks, powder and the people who ride them.' },
   { id: 'archive', name: 'Archive', blurb: 'Everything we tried before this, kept for the record.' },
@@ -453,12 +453,12 @@ const tests: LabDesign[] = [
     // mockup. Its near-black rock is left to the tee's own black. The print file needs the designer's original.
     id: 'summit', name: 'SUMMIT', colour: 'Black', swatch: '#1d1d1d', field: 'Mountain',
     line: 'Above everything.',
-    story: 'A dark peak under a deep blue sky, snow down its ridges, and ADRENL across the top under a single star. Printed big on your back, framed like a poster, its black rock left to the tee itself. On the front, only ADRENL raised in black.',
+    story: 'A dark peak under a deep blue sky, snow down its ridges, and ADRENL across the top under a single star. Printed big on your back with no frame: the sky only a blue glow behind the peak, fading into the tee, its black rock left to the tee itself. On the front, only ADRENL raised in black.',
     print: 'A blue-sky mountain with the ADRENL wordmark, framed, big on the back',
     status: 'test', show: true, range: 'bold',
     shots: [{ label: 'Back', src: 'lab/summit/back.webp' }, { label: 'Front', src: 'lab/summit/front.webp' }],
     refs: [
-      { src: 'lab/summit/back-print.webp', w: 900, h: 1148, label: 'The back print, about 40 x 51 cm', bg: '#151515' },
+      { src: 'lab/summit/back-print.webp', w: 900, h: 1148, label: 'The back print, about 40 x 51 cm, no frame: the sky a glow that fades into the tee', bg: '#151515' },
       { src: 'lab/summit/close.jpg', w: 780, h: 750, label: 'On the back' },
     ],
     note: MOCKUP,
@@ -490,6 +490,21 @@ const tests: LabDesign[] = [
     refs: [
       { src: 'lab/basecamp/back-print.webp', w: 900, h: 1041, label: 'The back print, about 42 x 49 cm', bg: '#151515' },
       { src: 'lab/basecamp/close.jpg', w: 780, h: 750, label: 'On the back' },
+    ],
+    note: MOCKUP,
+  },
+  {
+    // 2026-12-05, the founder's pick: a lone boatman on a dark lake under an erupting volcano, the fire mirrored in the water.
+    // Lifted from its product picture (`scripts/lift_back.py --key colour`); the print file needs the original.
+    id: 'molten', name: 'MOLTEN', colour: 'Black', swatch: '#1d1d1d', field: 'Fire',
+    line: 'Row towards it.',
+    story: 'A volcano tears open the night and one man in a small boat keeps rowing, the fire burning red and gold above him and again in the still water below. Big on your back, the dark of the mountain and the lake left to the tee itself. On the front, only ADRENL raised in black.',
+    print: 'An erupting volcano over a lake, a lone boatman, the fire reflected in the water',
+    status: 'test', show: true, range: 'bold',
+    shots: [{ label: 'Back', src: 'lab/molten/back.webp' }, { label: 'Front', src: 'lab/molten/front.webp' }],
+    refs: [
+      { src: 'lab/molten/back-print.webp', w: 856, h: 1200, label: 'The back print, about 44 x 62 cm', bg: '#151515' },
+      { src: 'lab/molten/close.jpg', w: 780, h: 750, label: 'On the back' },
     ],
     note: MOCKUP,
   },
