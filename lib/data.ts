@@ -68,6 +68,8 @@ export const COPY = {
   story: { lines: ['Cold starts.', 'Wrong turns.', 'One more hill.'] },
   live: { badge: 'Preorder open' },
   /** The drop strip under the offers: three icon items, no paragraphs. */
+  /** The dark line under the hero (after the drop's name): what every tee is. */
+  spec: ['240 GSM French terry', 'Oversized fit', 'Front + back print', 'Made for the long way'],
   strip: ['Preorder open', 'Ships in 3 to 7 working days'],
 };
 

@@ -18,7 +18,7 @@ export function DropStrip() {
       <ul className="wrap strip-row">
         {COPY.strip.map((x, i) => (
           <li key={x}>
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[i]}</svg>
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[COPY.strip.length === 2 && i === 1 ? 2 : i]}</svg>
             <span>{x}</span>
           </li>
         ))}

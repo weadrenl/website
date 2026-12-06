@@ -57,6 +57,7 @@ export function Hero() {
   const f = film === null ? null : HERO_FILMS[film];
 
   return (
+    <>
     <section className="hero" id="top" aria-labelledby="hero-t">
       <div className="hero-media">
         {hasFilms
@@ -78,7 +79,13 @@ export function Hero() {
           <a className="btn btn-paper" href="#lineup" data-track="cta_click" data-track-props='{"cta":"hero_tees"}'>See the tees</a>
         </div>
       </div>
+      <p className="hero-cap hero-cap-l" aria-hidden="true">{DROP_LABEL}</p>
+      <p className="hero-cap hero-cap-r" aria-hidden="true">Above the tree line</p>
       <RidgeEdge className="hero-edge" />
     </section>
+    <ul className="hero-spec" aria-label="The tee">
+      {[DROP_LABEL, ...COPY.spec].map((x, i) => <li key={x} className={i === 0 ? 'hs-first' : ''}>{x}</li>)}
+    </ul>
+    </>
   );
 }
