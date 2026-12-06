@@ -7,7 +7,7 @@ import { labTrack } from '@/lib/labtrack';
 import type { Catalog } from '@/lib/catalog';
 import { StoreProvider, useStore, MAX_UNITS } from './Store';
 import { ChromeProvider, Footer, NavBar, useChrome } from './Chrome';
-import { Offers, SizeChips, SizeTable, TeeCard, offerLine } from './Tees';
+import { Offers, Price, SizeChips, SizeTable, TeeCard, offerLine } from './Tees';
 import { CheckIcon } from './Engrave';
 import { rupee } from './hooks';
 
@@ -153,7 +153,7 @@ function TeeView({ t }: { t: Tee }) {
           <p className="tp-hook">{t.hook}</p>
           {p ? (
             <>
-              <p className="tp-price">{rupee(p.price)} <small>incl. taxes</small></p>
+              <p className="tp-price"><Price p={p} /> <small>incl. taxes</small></p>
               {line && <a className="tp-offer" href="#offers" onClick={(e) => { e.preventDefault(); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); track('offer_line', { id: t.slug }); }}>{line}</a>}
               <div className="tp-size-top">
                 <span className="tp-label">Size</span>

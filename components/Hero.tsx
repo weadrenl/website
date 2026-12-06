@@ -59,7 +59,7 @@ export function Hero() {
   return (
     <>
     <section className="hero" id="top" aria-labelledby="hero-t">
-      <div className="hero-media">
+      <div className="hero-media"><div className="hero-zoom">
         {hasFilms
           ? HERO_FILMS.map((x, i) => (
             <i key={i} className={`still still-${i}`} aria-hidden="true"
@@ -67,6 +67,7 @@ export function Hero() {
           ))
           : <Dawn />}
         {f && <Film f={f} />}
+        </div>
         <i className="hero-shade" aria-hidden="true" />
       </div>
       <div className="wrap hero-inner">
@@ -81,11 +82,16 @@ export function Hero() {
       </div>
       <p className="hero-cap hero-cap-l" aria-hidden="true">{DROP_LABEL}</p>
       <p className="hero-cap hero-cap-r" aria-hidden="true">Above the tree line</p>
+      <a className="hero-scroll" href="#lineup" aria-label="Scroll to the tees"><span>Scroll</span><i aria-hidden="true" /></a>
       <RidgeEdge className="hero-edge" />
     </section>
-    <ul className="hero-spec" aria-label="The tee">
-      {[DROP_LABEL, ...COPY.spec].map((x, i) => <li key={x} className={i === 0 ? 'hs-first' : ''}>{x}</li>)}
-    </ul>
+    <div className="hero-spec" aria-label="The tee">
+      {[0, 1].map((k) => (
+        <ul key={k} className="hs-track" aria-hidden={k === 1 ? true : undefined}>
+          {[DROP_LABEL, ...COPY.spec, DROP_LABEL, ...COPY.spec].map((x, i) => <li key={i}>{x}</li>)}
+        </ul>
+      ))}
+    </div>
     </>
   );
 }

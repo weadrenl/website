@@ -67,6 +67,8 @@ export type Tee = {
   print: string;
   /** Proposed price in rupees, TODO(owner). The backend's price wins once it sells the tee. */
   price: number;
+  /** Crossed-out list price (MRP), shown beside the price; the backend's `mrp` wins once it sells the tee. */
+  mrp?: number;
   status: 'drop' | 'earlier';
   /** Can be added to the bag. TODO(owner): RIDGE is shown for the archive and not sold in this drop. */
   forSale: boolean;
@@ -89,7 +91,7 @@ export const TEES: Tee[] = [
     frontLine: 'On the front, only ADRENL, raised and pressed into the black.',
     back: 'SUMMIT, a snow peak under a blue sky glow, full colour, printed with DTF on the back.',
     print: 'a snow peak under a blue sky glow with one star and the ADRENL name across the top',
-    price: 899, status: 'drop', forSale: true, tint: '#1f3550',
+    price: 899, mrp: 1399, status: 'drop', forSale: true, tint: '#1f3550',
     images: [
       { src: 'lab/summit/back.webp', w: 512, h: 1024, kind: 'model', alt: 'SUMMIT tee, back, on a model: a snow peak under a blue glow' },
       { src: 'lab/summit/front.webp', w: 512, h: 1024, kind: 'model', alt: 'SUMMIT tee, front, on a model: tonal ADRENL on black' },
@@ -111,7 +113,7 @@ export const TEES: Tee[] = [
     frontLine: 'On the front, only ADRENL, raised in the tee’s own black.',
     back: 'MOLTEN, a volcano and a lone boatman, full colour, printed with DTF on the back.',
     print: 'an erupting volcano over a dark lake, a lone man rowing toward it, the fire mirrored in the water',
-    price: 1099, status: 'drop', forSale: true, tint: '#5a2414',
+    price: 1099, mrp: 1599, status: 'drop', forSale: true, tint: '#5a2414',
     images: [
       { src: 'lab/molten/back.webp', w: 512, h: 1024, kind: 'model', alt: 'MOLTEN tee, back, on a model: a volcano over a lake and a man rowing' },
       { src: 'lab/molten/front.webp', w: 512, h: 1024, kind: 'model', alt: 'MOLTEN tee, front, on a model: tonal ADRENL on black' },

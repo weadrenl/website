@@ -926,7 +926,7 @@ body { font-size: var(--t-m); }
 /* Phone: a swipe row, the next card peeking. Desktop: three across. */
 .tc-three { display: flex; gap: var(--s2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding: 0 var(--pad); overscroll-behavior-x: contain; }
 .tc-three::-webkit-scrollbar { display: none; }
-.tc-three > .tc { flex: 0 0 78%; scroll-snap-align: start; }
+.tc-three > .tc { flex: 0 0 88%; scroll-snap-align: start; }
 @media (min-width: 640px) { .tc-three > .tc { flex-basis: 46%; } }
 @media (min-width: 900px) { .tc-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); overflow: visible; margin: 0; padding: 0; } }
 .tc-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
@@ -1074,10 +1074,22 @@ body { font-size: var(--t-m); }
 .hero-cap-l { left: var(--edge); }
 .hero-cap-r { right: var(--edge); }
 .hero .ridge-edge path { fill: #0d0e10; }
-.hero-spec { list-style: none; margin: 0; padding: 18px var(--edge); background: #0d0e10; color: rgba(242, 238, 230, .82); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 0; font: 500 clamp(.62rem, .95vw, .8rem)/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
-.hero-spec li { padding: 0 clamp(10px, 1.8vw, 24px); }
-.hero-spec li + li { border-left: 1px solid rgba(242, 238, 230, .22); }
-@media (max-width: 760px) { .hero-spec li { padding: 0 10px; } }
+.hero-spec { display: flex; overflow: hidden; background: #0d0e10; color: rgba(242, 238, 230, .82); padding: 18px 0; font: 500 clamp(.62rem, .95vw, .8rem)/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.hs-track { list-style: none; margin: 0; padding: 0; display: flex; flex: none; min-width: 100%; justify-content: space-around; animation: hs-run 42s linear infinite; }
+.hs-track li { flex: none; padding: 0 clamp(18px, 3vw, 44px); white-space: nowrap; position: relative; }
+.hs-track li::after { content: ''; position: absolute; right: -2px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border: 1px solid rgba(242, 238, 230, .45); transform: rotate(45deg); }
+.hero-spec:hover .hs-track { animation-play-state: paused; }
+@keyframes hs-run { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .hs-track { animation: none !important; } .hs-track[aria-hidden] { display: none; } .hero-spec { justify-content: center; } }
+/* Hero life: the picture drifts slowly, the title sits below the hiker, a scroll cue pulses. */
+.hero-zoom { position: absolute; inset: 0; transform-origin: 62% 40%; animation: hero-drift 28s ease-in-out infinite alternate; }
+@keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.09) translate3d(-1.2%, 0, 0); } }
+.hero-inner { justify-content: flex-end; padding-bottom: clamp(120px, 21vh, 230px); }
+.hero-scroll { position: absolute; z-index: 4; left: 50%; bottom: clamp(30px, 5vw, 72px); transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; color: rgba(242, 238, 230, .85); text-decoration: none; font: 500 .62rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; }
+.hero-scroll i { display: block; width: 1px; height: 34px; background: linear-gradient(rgba(242, 238, 230, .9), rgba(242, 238, 230, 0)); transform-origin: top; animation: hs-cue 2.2s var(--ease) infinite; }
+@keyframes hs-cue { 0% { transform: scaleY(0); opacity: 0; } 35% { opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (max-width: 760px) { .hero-scroll { display: none; } .hero-inner { padding-bottom: clamp(110px, 20vh, 190px); } }
+@media (prefers-reduced-motion: reduce) { .hero-zoom, .hero-scroll i { animation: none !important; } }
 /* The three tee cards: the model fills the card, tall like the designer's cards (the picture runs to the waistband and a little
    below it), with a soft fade only at the very foot. */
 .tc-three .frame { aspect-ratio: 4 / 5.6; background: #f1f1ef; }
@@ -1085,3 +1097,10 @@ body { font-size: var(--t-m); }
 .tc-three .frame .cut { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
 @media (hover: hover) { .tc-three .tc:hover .frame img:first-child { transform: scale(1.025); } }
 .tc-three .frame img { transition: opacity .25s var(--out), transform .8s var(--ease); }
+
+/* Bigger tee cards: on wide screens the row runs nearly edge to edge, wider than the text column. */
+.lineup { overflow-x: clip; }
+@media (min-width: 900px) { .tc-three { margin-inline: calc(50% - 50vw + clamp(16px, 2vw, 32px)); gap: clamp(12px, 1.4vw, 24px); } }
+/* MRP: crossed-out list price, the selling price, the percentage off. */
+.mrp { color: var(--ink-3); font-weight: 400; text-decoration-thickness: 1px; margin-right: 2px; }
+.off { font: 600 .68em/1 var(--sans); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--rust); border: 1px solid currentColor; padding: 3px 6px; margin-left: 6px; vertical-align: .12em; white-space: nowrap; }

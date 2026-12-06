@@ -13,6 +13,17 @@ import { rupee } from './hooks';
  * One tee as a card: the back on a 4:5 tile, the front on hover (desktop). Element, name, price. The whole card is the link.
  * `small` is the "More from Batch 01" size.
  */
+/** The selling price, with the crossed-out MRP and the percentage off when the tee has one. */
+export function Price({ p }: { p: { price: number; mrp?: number } }) {
+  if (!p.mrp || p.mrp <= p.price) return <>{rupee(p.price)}</>;
+  const off = Math.round((1 - p.price / p.mrp) * 100);
+  return (
+    <>
+      <s className="mrp"><span className="sr-only">MRP </span>{rupee(p.mrp)}</s> <span className="sp">{rupee(p.price)}</span> <em className="off">{off}% off</em>
+    </>
+  );
+}
+
 export function TeeCard({ t, from, eager = false, small = false }: { t: Tee; from: string; eager?: boolean; small?: boolean }) {
   const { product } = useStore();
   const p = product(t.slug);
@@ -26,7 +37,7 @@ export function TeeCard({ t, from, eager = false, small = false }: { t: Tee; fro
       <span className="tc-text">
         {!small && t.element && <span className="tc-el">{t.element}</span>}
         <b className="tc-name">{t.name}</b>
-        {p && <span className="tc-price">{rupee(p.price)}</span>}
+        {p && <span className="tc-price"><Price p={p} /></span>}
       </span>
     </a>
   );

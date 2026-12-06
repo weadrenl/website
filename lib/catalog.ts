@@ -1,12 +1,12 @@
 import { SIZES, TEES, teeThumb, type Tee } from './designs';
 
 /** A product as the shop backend (pay.adrenl.com, Postgres) serves it. Only these fields are read. */
-export type BackendProduct = { id: string; name: string; price: number; sizes: string[] };
+export type BackendProduct = { id: string; name: string; price: number; mrp?: number | null; sizes: string[] };
 /**
  * A tee as the shop sells it: the site's data (lib/designs.ts) with the backend's price and sizes when the backend sells it.
  * `available` is false while the backend does not have the tee yet: it can go in the bag, but checkout waits.
  */
-export type Product = { id: string; name: string; colour: string; price: number; sizes: string[]; thumb: string; available: boolean; tee: Tee };
+export type Product = { id: string; name: string; colour: string; price: number; /** Crossed-out list price, only when above `price`. */ mrp?: number; sizes: string[]; thumb: string; available: boolean; tee: Tee };
 export type Catalog = {
   /** Checkout switch: CHECKOUT_OPEN in the backend's .env. */
   open: boolean;
@@ -37,9 +37,11 @@ export const FALLBACK: Catalog = { open: false, testMode: false, shipping: 0, pr
 export function shopProducts(c: Catalog): Product[] {
   return TEES.filter((t) => t.forSale).map((t) => {
     const b = c.products.find((p) => p.id === t.slug);
+    const price = b ? Number(b.price) : t.price;
+    const list = b ? (b.mrp ? Number(b.mrp) : undefined) : t.mrp;
     return {
       id: t.slug, name: t.name, colour: 'Black', thumb: teeThumb(t), tee: t,
-      price: b ? Number(b.price) : t.price, sizes: b?.sizes?.length ? b.sizes : [...SIZES], available: Boolean(b),
+      price, mrp: list && list > price ? list : undefined, sizes: b?.sizes?.length ? b.sizes : [...SIZES], available: Boolean(b),
     };
   });
 }
