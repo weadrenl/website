@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { img } from '@/lib/assets';
 import { DROP, SIZE_CHART, cm, sizeLabel, teeFront, teeThumb, type Tee } from '@/lib/designs';
 import { ANY_TWO, ANY_TWO_PRICE, SET, setSaving } from '@/lib/offers';
@@ -13,6 +13,31 @@ import { rupee } from './hooks';
  * One tee as a card: the back on a 4:5 tile, the front on hover (desktop). Element, name, price. The whole card is the link.
  * `small` is the "More from Batch 01" size.
  */
+/** A number that counts up from 0 the first time it scrolls into view (straight to the value with reduced motion). */
+function CountUp({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [n, setN] = useState(to);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    setN(0);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1300;
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        setN(Math.round(to * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to]);
+  return <span ref={ref}>{rupee(n)}</span>;
+}
+
 /** The selling price, with the crossed-out MRP and the percentage off when the tee has one. */
 export function Price({ p }: { p: { price: number; mrp?: number } }) {
   if (!p.mrp || p.mrp <= p.price) return <>{rupee(p.price)}</>;
@@ -105,6 +130,10 @@ export function Offers({ size, pick }: { size?: string | null; pick: string }) {
   const [open, setOpen] = useState(false);
   const s = setSaving(Object.fromEntries(items.map((p) => [p.id, p.price])));
   const three = DROP.filter((t) => items.some((p) => p.id === t.slug));
+  // Savings against the list price (MRP) the shop backend holds, the same crossed-out numbers the cards show.
+  const mrps = three.map((t) => { const p = items.find((x) => x.id === t.slug)!; return p.mrp ?? p.price; }).sort((a, b) => b - a);
+  const setMrp = mrps.reduce((a, b) => a + b, 0), setOff = Math.max(0, setMrp - SET.price);
+  const pairOff = mrps.length >= 2 ? Math.max(0, mrps[0] + mrps[1] - ANY_TWO_PRICE) : 0;
   if (ANY_TWO_PRICE <= 0 && SET.price <= 0) return null;
   return (
     <section className="offers" id="offers" aria-label="Offers">
@@ -114,8 +143,9 @@ export function Offers({ size, pick }: { size?: string | null; pick: string }) {
             {three.map((t) => <figure key={t.slug} className="frame"><img className="cut" src={img(teeThumb(t))} width={512} height={1024} alt="" loading="lazy" decoding="async" /></figure>)}
           </div>
           <h2 className="ot-big">{ANY_TWO.name}</h2>
-          <p className="ot-small">{rupee(ANY_TWO_PRICE)} for two.</p>
-          <a className="btn btn-line" href={pick} data-track="offer_click" data-track-props='{"offer":"any_two"}'>Pick two</a>
+          <p className="ot-price"><span className="sp">{rupee(ANY_TWO_PRICE)}</span> <span className="ot-for">for any two</span></p>
+          {pairOff > 0 && <p className="ot-save"><i aria-hidden="true" />Save up to <CountUp to={pairOff} /> on MRP</p>}
+          <a className="btn btn-line btn-shine" href={pick} data-track="offer_click" data-track-props='{"offer":"any_two"}'>Pick two</a>
         </div>
       )}
       {SET.price > 0 && s.saving > 0 && three.length === SET.designs.length && (
@@ -124,8 +154,9 @@ export function Offers({ size, pick }: { size?: string | null; pick: string }) {
             {three.map((t) => <figure key={t.slug} className="frame"><img className="cut" src={img(teeThumb(t))} width={512} height={1024} alt="" loading="lazy" decoding="async" /></figure>)}
           </div>
           <h2 className="ot-big">{SET.name}</h2>
-          <p className="ot-small">{rupee(s.price)}. {rupee(s.saving)} less.</p>
-          <button className="btn" onClick={() => { setOpen(true); track('set_open'); }}>Get the set</button>
+          <p className="ot-price">{setMrp > s.price && <s className="mrp">{rupee(setMrp)}</s>} <span className="sp">{rupee(s.price)}</span>{setOff > 0 && <em className="off">{Math.round((setOff / setMrp) * 100)}% off</em>}</p>
+          {setOff > 0 && <p className="ot-save"><i aria-hidden="true" />Save <CountUp to={setOff} /> on MRP</p>}
+          <button className="btn btn-shine" onClick={() => { setOpen(true); track('set_open'); }}>Get the set</button>
           <SetSheet open={open} onClose={() => setOpen(false)} size={size ?? null} />
         </div>
       )}
