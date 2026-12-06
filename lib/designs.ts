@@ -135,7 +135,7 @@ export const TEES: Tee[] = [
     frontLine: 'On the front, only ADRENL, raised and pressed into the black. Nothing else.',
     back: 'ICEFALL, a climber on a frozen wall, full colour, printed with DTF on the back.',
     print: 'a climber with a head torch on a wall of ice',
-    price: 899, status: 'drop', forSale: true, tint: '#23384a',
+    price: 899, mrp: 1399, status: 'drop', forSale: true, tint: '#23384a',
     // The current front picture and flat lay still show the dropped ice-axe front, so they are left out until a picture of the
     // locked emboss front exists (README, "Open items").
     images: [
