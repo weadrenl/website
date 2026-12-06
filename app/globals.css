@@ -1090,11 +1090,10 @@ body { font-size: var(--t-m); }
 @keyframes hs-cue { 0% { transform: scaleY(0); opacity: 0; } 35% { opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 @media (max-width: 760px) { .hero-scroll { display: none; } .hero-inner { padding-bottom: clamp(110px, 20vh, 190px); } }
 @media (prefers-reduced-motion: reduce) { .hero-zoom, .hero-scroll i { animation: none !important; } }
-/* The three tee cards: the model fills the card, tall like the designer's cards (the picture runs to the waistband and a little
-   below it), with a soft fade only at the very foot. */
-.tc-three .frame { aspect-ratio: 4 / 5.6; background: #f1f1ef; }
-.tc-three .frame img { object-fit: cover; object-position: 50% 0; }
-.tc-three .frame .cut { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
+/* The three tee cards, as the designer drew them: the whole model, head to the top of the trousers, centred on a light card, no fade. */
+.tc-three .frame { aspect-ratio: 4 / 5.2; background: #f1f1ef; }
+.tc-three .frame img { object-fit: contain; object-position: 50% 50%; }
+.tc-three .frame .cut { -webkit-mask-image: none; mask-image: none; }
 @media (hover: hover) { .tc-three .tc:hover .frame img:first-child { transform: scale(1.025); } }
 .tc-three .frame img { transition: opacity .25s var(--out), transform .8s var(--ease); }
 
