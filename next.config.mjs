@@ -20,6 +20,8 @@ const nextConfig = {
   async headers() {
     const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
     return [
+      // Hero films and stills are named per film and never overwritten, so browsers and the CDN may keep them for a year.
+      { source: '/video/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/pitch', headers: noindex },
       { source: '/pitch/:path+', headers: noindex },
     ];

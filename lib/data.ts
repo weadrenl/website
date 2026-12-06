@@ -59,9 +59,8 @@ export type Film = { id: string; route: number; land: Cut; port: Cut; credit: st
 const cut = (name: string): Cut => ({ video: `/video/${name}.mp4`, still: `/video/${name}.webp` });
 const film = (id: string, route: number, credit: string): Film => ({ id, route, credit, land: cut(`${id}-16x9`), port: cut(`${id}-9x16`) });
 export const HERO_FILMS: Film[] = [
-  film('ridge', 0, 'Vijay Kothare on Pexels'),
-  film('garud', 1, 'Sanjiv Joshi on Pexels'),
-  film('marcos', 2, 'Mike Art on Pexels'),
+  // One film only (founder's call, 2026-12-06): the hiker on the ridge. Pexels video 35655934, free for commercial use.
+  film('hiker', 0, 'Pexels 35655934'),
 ];
 
 /** Brand copy: the owner's copy deck (2026-12-05, round 2). Nothing else is written on the shop pages. */

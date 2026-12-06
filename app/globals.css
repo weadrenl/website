@@ -122,7 +122,7 @@ html.intro [data-rise] { transform: translateY(18px); animation: intro-safety 0s
 .topo path { fill: none; stroke: currentColor; stroke-width: 1; }
 
 /* ---------- Hero: film (or the drawn dawn) full-bleed ---------- */
-.hero { position: relative; height: 100svh; min-height: 600px; max-height: 1100px; overflow: hidden; background: var(--night); color: var(--paper); }
+.hero { position: relative; height: 100svh; min-height: 600px; max-height: 1100px; overflow: hidden; background: linear-gradient(#8d879d 0%, #6a6477 44%, #1c191e 45%, #121014 100%); color: var(--paper); }
 .hero-media { position: absolute; inset: 0; will-change: transform; }
 .dawn, .film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
 /* The chosen film's still shows from the first paint; only that one is downloaded. */

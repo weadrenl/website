@@ -39,6 +39,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-0TNBGC4C8P" />
         <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0TNBGC4C8P');" }} />
         <script dangerouslySetInnerHTML={{ __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');" + `(function(n,k,d){if(!n)return;var i;try{var l=localStorage.getItem(k);i=l===null||isNaN(+l)?Math.floor(Math.random()*n):(+l+1)%n;localStorage.setItem(k,i)}catch(e){i=0}d.dataset.film=i})(${HERO_FILMS.length},'adrenl-film',document.documentElement)` }} />
+        {/* The hero still for this screen size, fetched first; then the film itself is warmed into the cache (not on data-saver or 2G). */}
+        <link rel="preload" href={HERO_FILMS[0].land.still} as="image" media="(min-width: 761px)" />
+        <link rel="preload" href={HERO_FILMS[0].port.still} as="image" media="(max-width: 760px)" />
+        <script dangerouslySetInnerHTML={{ __html: `(function(l,p){try{var c=navigator.connection||{};if(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;fetch(matchMedia('(max-width: 760px)').matches?p:l)}catch(e){}})(${JSON.stringify(HERO_FILMS[0].land.video)},${JSON.stringify(HERO_FILMS[0].port.video)})` }} />
         <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/schibsted.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>

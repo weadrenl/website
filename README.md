@@ -59,22 +59,15 @@ Changing an offer means deploying both the site and the backend (see `pay/README
 | Whether /try lists the new tees | `TRY_TEES`, `components/TryRoom.tsx` (the live try-on has RIDGE, GARUD, MARCOS only) |
 | Pictures: SUMMIT and MOLTEN fronts show plain "ADRENL" lettering, not the A mark + DRENL lockup; ICEFALL front and flat lay show the dropped axe-and-rope front (left out of its page); RIDGE front shows a printed logo and its old flat lay a chest print (left out); no front emboss close-ups or square flat lays exist yet; SUMMIT's back print lettering shows colour noise (needs the designer's original) | `TEES[].images`, `lib/designs.ts` |
 
-## Hero films
-Three films, one per route; each visit plays the next one. A tiny script in `<head>` (app/layout.tsx) picks it before
-the first paint, so that film's still is on screen from the very first frame (never a black hero). The film fades in
-over the still only once it is actually playing; if a phone blocks autoplay (Low Power Mode, data saver), the still
-simply stays and no play button ever shows. Reduced-motion, data-saver and 2G visitors get the still only.
-
-Each film is an 8-second seamless loop (the last second cross-fades into the first frame) at 24 fps, in two cuts
-(1440 x 810 landscape, 720 x 1280 portrait for phones), H.264 capped at 1 Mbps so it plays on every device.
-A visitor downloads one cut: about 0.5-1.1 MB plus a 25-120 KB still.
-All three are free Pexels clips (Pexels licence: free for commercial use, no attribution required).
-
-| Route  | Source clip | Creator | Cut |
-|--------|-------------|---------|-----|
-| RIDGE  | https://www.pexels.com/video/scenic-himalayan-river-through-misty-mountains-30152883/ | Vijay Kothare | from 4.6 s (skips a construction site), phone crop at 0.55 |
-| GARUD  | https://www.pexels.com/video/scenic-drive-through-zanskar-valley-mountains-39802770/ | Sanjiv Joshi | from 0 s, phone crop at 0.44 |
-| MARCOS | https://www.pexels.com/video/dramatic-drone-view-of-north-sea-cliffs-36505810/ | Mike Art | from 0 s, phone crop at 0.42 |
+## Hero film
+One film since 2026-12-06 (founder's call): the hiker on the ridge, Pexels video 35655934 (free for commercial use, no attribution).
+A 9-second seamless loop (the last second cross-fades into the first frame), 24 fps, H.264, in two cuts: `hiker-16x9` (1440 x 810,
+about 0.56 MB) and `hiker-9x16` (720 x 1280, about 0.45 MB, cropped on the hiker for phones). Only one cut is downloaded.
+Its still (about 20 KB) is preloaded in `<head>` and shown from the first paint over a dusk-coloured hero, so the hero is never black;
+the film fades in only once it is really playing. A head script warms the right cut into the cache early, and `/video/*` is served
+with a one-year immutable cache (`next.config.mjs`), so a repeat visit starts at once. Reduced-motion, data-saver and 2G visitors get
+the still only. The old three films (ridge, garud, marcos) are still in `public/video` but unused.
+Made with `CRF=30 MAXRATE=700k scripts/prep-film.sh <raw.mp4> hiker-16x9 0 9 land` and `... hiker-9x16 0 9 crop:0.5`.
 
 To rebuild or add one (needs ffmpeg with libx264 and libwebp):
     scripts/prep-film.sh <raw.mp4> garud-16x9 0 8 land
