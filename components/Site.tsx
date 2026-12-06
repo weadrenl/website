@@ -5,7 +5,6 @@ import { teeBySlug } from '@/lib/designs';
 import type { Catalog } from '@/lib/catalog';
 import type { Faq as FaqT } from '@/lib/faq';
 import { Hero } from './Hero';
-import { Story } from './Story';
 import { Lineup } from './Lineup';
 import { StoreProvider } from './Store';
 import { ChromeProvider, Footer, NavBar, useChrome } from './Chrome';
@@ -112,7 +111,6 @@ function Page({ faq }: { faq: FaqT[] }) {
       <NavBar home />
       <main id="main">
         <Hero />
-        <Story />
         <Lineup />
         <DropStrip />
         <Faq faq={faq} />

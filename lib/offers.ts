@@ -8,7 +8,7 @@
  *
  * The rule (owner's brief, 2026-12-05). Offers never stack on one tee, and the customer gets the best price:
  *   1. every complete set of the three drop designs pays SET.price;
- *   2. the tees left over go in pairs, 10% off each pair (any designs, any sizes);
+ *   2. the tees left over go in pairs, each pair for ANY_TWO_PRICE (any designs, any sizes; 2026-12-06: flat Rs 1,649 for two);
  *   3. with an odd number left, the cheapest one pays full price (that leaves the customer the bigger saving).
  * Tees outside the drop (RIDGE) are never discounted.
  */
@@ -16,8 +16,8 @@
 /** All three drop designs in one order for one price. 0 turns it off. */
 export const SET = { name: 'The Batch 01 Set', short: 'Set', designs: ['summit', 'molten', 'icefall'] as readonly string[], price: 2199 };
 
-/** TODO(owner): the "Buy any 2" percentage. Proposed 10. 0 turns it off. */
-export const ANY_TWO_PERCENT = 10;
+/** "Buy any 2": any two drop tees for one flat price (owner's call, 2026-12-06). 0 turns it off. */
+export const ANY_TWO_PRICE = 1649;
 export const ANY_TWO = { name: 'Buy any 2', short: 'Buy any 2' };
 
 /** Tees an offer can apply to: the three in the drop. */
@@ -69,11 +69,13 @@ export function priceBag(lines: PriceLine[], shipping = 0): Totals {
   }
 
   // 2 and 3. Pairs from the dearest down; an odd one out is the cheapest.
-  if (ANY_TWO_PERCENT > 0) {
+  if (ANY_TWO_PRICE > 0) {
     units = [...units].sort((a, b) => b.price - a.price || a.id.localeCompare(b.id));
     let pairOff = 0;
     for (let i = 0; i + 1 < units.length; i += 2) {
-      pairOff += Math.round(((units[i].price + units[i + 1].price) * ANY_TWO_PERCENT) / 100);
+      const off = units[i].price + units[i + 1].price - ANY_TWO_PRICE;
+      if (off <= 0) continue; // a pair that already costs the flat price or less gets nothing
+      pairOff += off;
       pairs++;
     }
     if (pairOff > 0) savings.push({ label: ANY_TWO.short, amount: pairOff });
@@ -82,7 +84,7 @@ export function priceBag(lines: PriceLine[], shipping = 0): Totals {
   const discount = Math.min(subtotal, savings.reduce((s, x) => s + x.amount, 0));
   const left = new Set(units.map((u) => u.id));
   let nudge = '';
-  if (ANY_TWO_PERCENT > 0 && units.length % 2 === 1 && units.length > 0) nudge = `Add 1 more to save ${ANY_TWO_PERCENT}%`;
+  if (ANY_TWO_PRICE > 0 && units.length % 2 === 1 && units.length > 0) nudge = `Add 1 more: any 2 for Rs ${ANY_TWO_PRICE.toLocaleString('en-IN')}`;
   if (SET.price > 0 && left.size === SET.designs.length - 1) nudge = 'Add 1 more design for the Set price';
   return {
     subtotal, discount, shipping, total: subtotal - discount + shipping, savings,

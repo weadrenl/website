@@ -1,36 +1,37 @@
 // Run: npm test   (node --test lib/offers.test.ts; Node 23.6+ strips the types itself)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { priceBag, setSaving, SET, ANY_TWO_PERCENT, type PriceLine } from './offers.ts';
+import { priceBag, setSaving, SET, ANY_TWO_PRICE, type PriceLine } from './offers.ts';
 
 const S = 899, M = 1099, I = 899; // SUMMIT, MOLTEN, ICEFALL
 const line = (id: string, price: number, size = 'M', qty = 1): PriceLine => ({ id, price, size, qty });
 const summit = (size = 'M', qty = 1) => line('summit', S, size, qty);
 const molten = (size = 'M', qty = 1) => line('molten', M, size, qty);
 const icefall = (size = 'M', qty = 1) => line('icefall', I, size, qty);
-const pct = (n: number) => Math.round((n * ANY_TWO_PERCENT) / 100);
+/** What a pair of tees at these two prices saves: the pair pays ANY_TWO_PRICE. */
+const pct = (n: number) => n - ANY_TWO_PRICE;
 const off = (lines: PriceLine[]) => Object.fromEntries(priceBag(lines).savings.map((s) => [s.label, s.amount]));
 
 test('the brief’s examples', () => {
-  assert.equal(ANY_TWO_PERCENT, 10);
+  assert.equal(ANY_TWO_PRICE, 1649);
   const si = priceBag([summit(), icefall()]);
-  assert.deepEqual([si.subtotal, si.discount, si.total], [1798, 180, 1618]);
+  assert.deepEqual([si.subtotal, si.discount, si.total], [1798, 149, 1649]);
   const sm = priceBag([summit(), molten()]);
-  assert.deepEqual([sm.subtotal, sm.discount, sm.total], [1998, 200, 1798]);
-  assert.deepEqual(off([summit(), icefall()]), { 'Buy any 2': 180 });
+  assert.deepEqual([sm.subtotal, sm.discount, sm.total], [1998, 349, 1649]);
+  assert.deepEqual(off([summit(), icefall()]), { 'Buy any 2': 149 });
 });
 
 test('one tee pays full price and is nudged', () => {
   const t = priceBag([molten()]);
-  assert.deepEqual([t.discount, t.total, t.nudge], [0, M, 'Add 1 more to save 10%']);
+  assert.deepEqual([t.discount, t.total, t.nudge], [0, M, 'Add 1 more: any 2 for Rs 1,649']);
 });
 
 test('two tees: the same design twice, mixed sizes, two designs', () => {
-  assert.equal(priceBag([summit('M', 2)]).total, 2 * S - pct(2 * S));
-  assert.equal(priceBag([summit('S'), summit('XXL')]).total, 2 * S - pct(2 * S));
+  assert.equal(priceBag([summit('M', 2)]).total, ANY_TWO_PRICE);
+  assert.equal(priceBag([summit('S'), summit('XXL')]).total, ANY_TWO_PRICE);
   assert.equal(priceBag([summit('S'), summit('XXL')]).nudge, '');
   const two = priceBag([summit('S'), molten('L')]);
-  assert.equal(two.total, S + M - pct(S + M));
+  assert.equal(two.total, ANY_TWO_PRICE);
   assert.equal(two.nudge, 'Add 1 more design for the Set price');
 });
 
@@ -41,20 +42,20 @@ test('three tees: all different is a set; two alike plus one is a pair plus one'
   // MOLTEN, MOLTEN, SUMMIT: the two MOLTEN are the pair, SUMMIT (the cheapest) pays full price.
   const t = priceBag([molten('M', 2), summit()]);
   assert.equal(t.discount, pct(2 * M));
-  assert.equal(t.total, 2 * M + S - pct(2 * M));
+  assert.equal(t.total, ANY_TWO_PRICE + S);
 });
 
 test('four tees: a set plus one at full price, or two pairs', () => {
   const a = priceBag([summit(), molten(), icefall(), molten('L')]);
   assert.deepEqual([a.sets, a.pairs, a.total], [1, 0, SET.price + M]);
   const b = priceBag([summit('M', 2), icefall('M', 2)]);
-  assert.deepEqual([b.sets, b.pairs, b.total], [0, 2, 2 * S + 2 * I - pct(2 * S) - pct(2 * I)]);
+  assert.deepEqual([b.sets, b.pairs, b.total], [0, 2, 2 * ANY_TWO_PRICE]);
 });
 
 test('five tees: a set plus a pair, each its own line', () => {
   const t = priceBag([summit('M', 2), molten('M', 2), icefall()]);
   assert.deepEqual([t.sets, t.pairs], [1, 1]);
-  assert.equal(t.total, SET.price + (S + M - pct(S + M)));
+  assert.equal(t.total, SET.price + ANY_TWO_PRICE);
   assert.deepEqual(off([summit('M', 2), molten('M', 2), icefall()]), { Set: 698, 'Buy any 2': pct(S + M) });
   assert.equal(t.label, 'Set + Buy any 2');
 });

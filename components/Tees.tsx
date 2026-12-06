@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { img } from '@/lib/assets';
 import { DROP, SIZE_CHART, cm, sizeLabel, teeFront, teeThumb, type Tee } from '@/lib/designs';
-import { ANY_TWO, ANY_TWO_PERCENT, SET, setSaving } from '@/lib/offers';
+import { ANY_TWO, ANY_TWO_PRICE, SET, setSaving } from '@/lib/offers';
 import { track } from '@/lib/track';
 import { useStore } from './Store';
 import { useChrome } from './Chrome';
@@ -77,10 +77,10 @@ export function SizeChips({ sizes, value, onPick, label, alert = false }: { size
   );
 }
 
-/** "Buy any 2, save 10%  ·  The Set Rs 2,199", or the part that runs. '' when neither does. */
+/** "Buy any 2 for Rs 1,649  ·  The Set Rs 2,199", or the part that runs. '' when neither does. */
 export function offerLine() {
   return [
-    ANY_TWO_PERCENT > 0 ? `${ANY_TWO.name}, save ${ANY_TWO_PERCENT}%` : '',
+    ANY_TWO_PRICE > 0 ? `${ANY_TWO.name} for ${rupee(ANY_TWO_PRICE)}` : '',
     SET.price > 0 ? `The ${SET.short} ${rupee(SET.price)}` : '',
   ].filter(Boolean).join('  ·  ');
 }
@@ -94,18 +94,21 @@ export function Offers({ size, pick }: { size?: string | null; pick: string }) {
   const [open, setOpen] = useState(false);
   const s = setSaving(Object.fromEntries(items.map((p) => [p.id, p.price])));
   const three = DROP.filter((t) => items.some((p) => p.id === t.slug));
-  if (ANY_TWO_PERCENT <= 0 && SET.price <= 0) return null;
+  if (ANY_TWO_PRICE <= 0 && SET.price <= 0) return null;
   return (
     <section className="offers" id="offers" aria-label="Offers">
-      {ANY_TWO_PERCENT > 0 && (
-        <div className="ot">
+      {ANY_TWO_PRICE > 0 && (
+        <div className="ot ot-two" data-reveal>
+          <div className="ot-pics ot-fan" aria-hidden="true">
+            {three.map((t) => <figure key={t.slug} className="frame"><img className="cut" src={img(teeThumb(t))} width={512} height={1024} alt="" loading="lazy" decoding="async" /></figure>)}
+          </div>
           <h2 className="ot-big">{ANY_TWO.name}</h2>
-          <p className="ot-small">Save {ANY_TWO_PERCENT}%</p>
+          <p className="ot-small">{rupee(ANY_TWO_PRICE)} for two.</p>
           <a className="btn btn-line" href={pick} data-track="offer_click" data-track-props='{"offer":"any_two"}'>Pick two</a>
         </div>
       )}
       {SET.price > 0 && s.saving > 0 && three.length === SET.designs.length && (
-        <div className="ot ot-set">
+        <div className="ot ot-set" data-reveal>
           <div className="ot-pics" aria-hidden="true">
             {three.map((t) => <figure key={t.slug} className="frame"><img className="cut" src={img(teeThumb(t))} width={512} height={1024} alt="" loading="lazy" decoding="async" /></figure>)}
           </div>

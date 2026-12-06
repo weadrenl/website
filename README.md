@@ -14,7 +14,7 @@ Schibsted is used for every price because it has a real ₹ glyph; Fraunces does
 All tee data lives in `lib/designs.ts` (`TEES`): slug, name, element, hook, story, front line, price, images, status, FAQ.
 The home lineup, the product pages, the bag and the lab read from it. Offers live in `lib/offers.ts`.
 
-Home (`/`): hero film, story (Cold starts. Wrong turns. One more hill.), the lineup "Air. Fire. Ice." (three cards,
+Home (`/`): hero film, the lineup "Air. Fire. Ice." (three cards,
 back first, front a swipe away, a tap opens the tee's page), the offer block, "The tee" (four points, one fabric and fit
 list for every tee, size guide), the drop (one source: the backend's open switch), FAQ (`lib/faq.ts`, prices from the
 live catalogue), footer. Phones get a bar at the bottom with the bag or "See the tees".
@@ -31,8 +31,8 @@ screen readers), footer, bag drawer, account sheet, "Added to your bag". `compon
 size table and sheet, offer block and the set sheet.
 
 ## Offers (`lib/offers.ts`)
-Two offers run together (round 2, 2026-12-05): the Set (`SET.price`, all three drop designs) and Buy any 2
-(`ANY_TWO_PERCENT`, 0 turns it off). The rule: full sets first, then the rest in pairs at the percentage, an odd one
+Two offers run together: the Set (`SET.price`, all three drop designs) and Buy any 2
+(`ANY_TWO_PRICE`, flat Rs 1,649 for any two since 2026-12-06; 0 turns it off). The rule: full sets first, then the rest in pairs at the flat price, an odd one
 out (the cheapest) at full price; never stacked on one tee; RIDGE never discounted. `priceBag(lines, shipping)` is the only
 place a total is worked out: the bag, the checkout summary and the shop backend (`pay/src/server.mjs`, the amount sent to
 Zoho Payments) all call it, and the discount is always its own line. Tests: `npm test` (Node 23.6+).
@@ -44,7 +44,7 @@ Changing an offer means deploying both the site and the backend (see `pay/README
 | Drop name: "Batch 01" or "Mountain release 4" | `DROP_LABEL`, `lib/designs.ts` (the set's name, "The Batch 01 Set", is in `OFFERS.set.name`, `lib/offers.ts`) |
 | Prices SUMMIT 899, MOLTEN 1,099, ICEFALL 899 | `TEES[].price`, `lib/designs.ts`, and the backend table (`pay/scripts/add-drop-tees.mjs`) |
 | Set price 2,199 | `OFFERS.set.price`, `lib/offers.ts` |
-| Buy any 2 percentage (proposed 10) | `ANY_TWO_PERCENT`, `lib/offers.ts` |
+| Buy any 2 flat price (1,649) | `ANY_TWO_PRICE`, `lib/offers.ts` |
 | Whether the bag rule is right for 4+ tees | `priceBag`, `lib/offers.ts` |
 | Keep /lab and /try hidden or delete them | `app/lab`, `app/try` (noindex, unlinked) |
 | Photos of the finished tees | `PREVIEW_IMAGES`, `lib/designs.ts` |
@@ -61,13 +61,13 @@ Changing an offer means deploying both the site and the backend (see `pay/README
 
 ## Hero film
 One film since 2026-12-06 (founder's call): the hiker on the ridge, Pexels video 35655934 (free for commercial use, no attribution).
-A 9-second seamless loop (the last second cross-fades into the first frame), 24 fps, H.264, in two cuts: `hiker-16x9` (1440 x 810,
-about 0.56 MB) and `hiker-9x16` (720 x 1280, about 0.45 MB, cropped on the hiker for phones). Only one cut is downloaded.
+A 9-second seamless loop (the last second cross-fades into the first frame), 24 fps, H.264, in two cuts: `hiker2-16x9` (1440 x 810,
+about 1.3 MB) and `hiker2-9x16` (720 x 1280, about 1.0 MB, cropped on the hiker for phones). Only one cut is downloaded.
 Its still (about 20 KB) is preloaded in `<head>` and shown from the first paint over a dusk-coloured hero, so the hero is never black;
 the film fades in only once it is really playing. A head script warms the right cut into the cache early, and `/video/*` is served
 with a one-year immutable cache (`next.config.mjs`), so a repeat visit starts at once. Reduced-motion, data-saver and 2G visitors get
 the still only. The old three films (ridge, garud, marcos) are still in `public/video` but unused.
-Made with `CRF=30 MAXRATE=700k scripts/prep-film.sh <raw.mp4> hiker-16x9 0 9 land` and `... hiker-9x16 0 9 crop:0.5`.
+Made with `CRF=24 MAXRATE=1.5M scripts/prep-film.sh <raw.mp4> hiker2-16x9 0 9 land` and `... hiker2-9x16 0 9 crop:0.5`.
 
 To rebuild or add one (needs ffmpeg with libx264 and libwebp):
     scripts/prep-film.sh <raw.mp4> garud-16x9 0 8 land
