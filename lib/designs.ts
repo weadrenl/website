@@ -91,7 +91,7 @@ export const TEES: Tee[] = [
     frontLine: 'On the front, only ADRENL, raised and pressed into the black.',
     back: 'SUMMIT, a snow peak under a blue sky glow, full colour, printed with DTF on the back.',
     print: 'a snow peak under a blue sky glow with one star and the ADRENL name across the top',
-    price: 899, mrp: 1399, status: 'drop', forSale: true, tint: '#1f3550',
+    price: 899, mrp: 1099, status: 'drop', forSale: true, tint: '#1f3550',
     images: [
       { src: 'lab/summit/back.webp', w: 512, h: 1024, kind: 'model', alt: 'SUMMIT tee, back, on a model: a snow peak under a blue glow' },
       { src: 'lab/summit/front.webp', w: 512, h: 1024, kind: 'model', alt: 'SUMMIT tee, front, on a model: tonal ADRENL on black' },
@@ -113,7 +113,7 @@ export const TEES: Tee[] = [
     frontLine: 'On the front, only ADRENL, raised in the tee’s own black.',
     back: 'MOLTEN, a volcano and a lone boatman, full colour, printed with DTF on the back.',
     print: 'an erupting volcano over a dark lake, a lone man rowing toward it, the fire mirrored in the water',
-    price: 1099, mrp: 1599, status: 'drop', forSale: true, tint: '#5a2414',
+    price: 1099, mrp: 1299, status: 'drop', forSale: true, tint: '#5a2414',
     images: [
       { src: 'lab/molten/back.webp', w: 512, h: 1024, kind: 'model', alt: 'MOLTEN tee, back, on a model: a volcano over a lake and a man rowing' },
       { src: 'lab/molten/front.webp', w: 512, h: 1024, kind: 'model', alt: 'MOLTEN tee, front, on a model: tonal ADRENL on black' },
@@ -135,7 +135,7 @@ export const TEES: Tee[] = [
     frontLine: 'On the front, only ADRENL, raised and pressed into the black. Nothing else.',
     back: 'ICEFALL, a climber on a frozen wall, full colour, printed with DTF on the back.',
     print: 'a climber with a head torch on a wall of ice',
-    price: 899, mrp: 1399, status: 'drop', forSale: true, tint: '#23384a',
+    price: 899, mrp: 1099, status: 'drop', forSale: true, tint: '#23384a',
     // The current front picture and flat lay still show the dropped ice-axe front, so they are left out until a picture of the
     // locked emboss front exists (README, "Open items").
     images: [

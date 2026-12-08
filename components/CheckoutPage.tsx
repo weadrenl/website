@@ -28,7 +28,7 @@ function Steps({ at }: { at: Step }) {
 
 const Lock = () => <svg className="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>;
 
-/** /checkout: sign in, delivery, then off to Zoho Payments. The order summary stays in view (folded on phones). */
+/** /checkout: sign in, delivery, then off to Razorpay (Zoho Payments if Razorpay is down). The order summary stays in view (folded on phones). */
 export function CheckoutPage() {
   const { cat, user, setUser, ready, bag, units, totals, canCheckout, product } = useStore();
   const [paying, setPaying] = useState(false);
@@ -60,7 +60,7 @@ export function CheckoutPage() {
     <div className="co-card state" role="status" aria-live="polite">
       <span className="spin big" aria-hidden="true" />
       <h1 className="form-t">Opening secure payment</h1>
-      <p className="form-p">Taking you to Zoho Payments. Please don&apos;t close this tab.</p>
+      <p className="form-p">Taking you to the secure payment page. Please don&apos;t close this tab.</p>
     </div>
   );
   else if (!user) main = (
@@ -100,7 +100,7 @@ export function CheckoutPage() {
               <ul className="co-trust">
                 {!cat.shipping && <li><CheckIcon />Free shipping across India</li>}
                 <li><CheckIcon />One free size exchange within 7 days</li>
-                <li><CheckIcon />UPI, cards and netbanking on Zoho Payments</li>
+                <li><CheckIcon />UPI, cards and netbanking on Razorpay</li>
               </ul>
             </div>
           </aside>

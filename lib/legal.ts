@@ -21,7 +21,7 @@ export const LEGAL: Policy[] = [
       { h: 'Who we are', p: [who] },
       { h: 'What we collect', p: [
         'When you order: your name, phone number, email address, delivery address and what you bought.',
-        'Payments are handled by Zoho Payments. You enter card, UPI or bank details on their secure page; we never see or store them.',
+        'Payments are handled by Razorpay, with Zoho Payments as a backup. You enter card, UPI or bank details on their secure page; we never see or store them.',
         'When you browse: this site keeps your bag and which hero film you last saw in your own browser. To see where the shop is hard to use, we also record anonymous usage on our own server: a random ID stored in your browser, the pages and buttons you use, the steps of checkout you reach, how fast pages load, and errors. It never includes your name, phone number, email or address, and it is not shared with anyone. We use no advertising or third-party tracking. Our hosting provider keeps standard server logs (such as IP address and browser type) for security.',
       ] },
       { h: 'How we use it', p: [
@@ -30,7 +30,7 @@ export const LEGAL: Policy[] = [
         'We send offers or launch news only if you ask for them, and you can stop them at any time.',
       ] },
       { h: 'Who we share it with', p: [
-        'Only those who help us run the shop: Zoho Payments (payments), courier partners (delivery), and our hosting and IT providers. Each gets only what it needs for its job. We share information with authorities only when the law requires it.',
+        'Only those who help us run the shop: Razorpay and Zoho Payments (payments), courier partners (delivery), and our hosting and IT providers. Each gets only what it needs for its job. We share information with authorities only when the law requires it.',
       ] },
       { h: 'How long we keep it', p: [
         'Order and invoice records are kept for as long as Indian tax law requires. Everything else is deleted once it is no longer needed.',
@@ -59,7 +59,7 @@ export const LEGAL: Policy[] = [
       ] },
       { h: 'Prices and payment', p: [
         'Prices are in Indian rupees (INR) and include applicable taxes unless stated otherwise. Any shipping charge is shown before you pay. You pay the price shown when you place the order.',
-        'Payments are processed by Zoho Payments, using the methods shown at checkout.',
+        'Payments are processed by Razorpay (or Zoho Payments as a backup), using the methods shown at checkout.',
       ] },
       { h: 'Orders', p: [
         'An order is confirmed once payment succeeds and you receive a confirmation. We may cancel an order, with a full refund, if an item is unavailable, a price was shown in error, or a payment looks fraudulent.',

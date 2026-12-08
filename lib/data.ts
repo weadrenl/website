@@ -11,7 +11,7 @@ export const SITE = {
   currency: 'INR',
 };
 
-/** The business behind the brand. Must match the legal documents (PAN, GST, Zoho Payments profile). */
+/** The business behind the brand. Must match the legal documents (PAN, GST, Razorpay and Zoho Payments profiles). */
 export const BUSINESS = {
   legalName: 'ADRENL LLP',
   type: 'limited liability partnership',

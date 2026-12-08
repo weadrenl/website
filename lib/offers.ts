@@ -1,6 +1,6 @@
 /**
  * Offers: one pure pricing function, shared by the site (bag, checkout) and the shop backend (pay/src/server.mjs, the
- * amount sent to Zoho Payments), so the total a customer sees is the total they pay. After changing anything here, deploy
+ * amount sent to Razorpay or Zoho Payments), so the total a customer sees is the total they pay. After changing anything here, deploy
  * both: the site (git push) and the backend (npm run build in pay/, then copy dist/server.mjs, see pay/README.md).
  *
  * No imports, no browser or Node APIs: it must run in Next, in Node's test runner and in the backend bundle as it is.

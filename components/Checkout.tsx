@@ -233,7 +233,7 @@ export function Delivery({ onPaying, onSignedOut }: { onPaying: () => void; onSi
         <div className="pay-total"><span>Total <small>{units} {units === 1 ? 'tee' : 'tees'}{totals.discount ? `, ${totals.label} \u2212${rupee(totals.discount)}` : ''}, shipping {cat.shipping ? rupee(cat.shipping) : 'free'}</small></span><b>{rupee(total)}</b></div>
         <p className={`warn ${err ? 'show' : ''}`} role="alert">{err}</p>
         <button className="btn btn-wide" disabled={busy || !bag.length} aria-busy={busy}>{busy ? 'Creating your order…' : `Pay ${rupee(total)} securely`}</button>
-        <p className="fine center">Next: Zoho Payments&apos; secure page. UPI, cards and netbanking. Prices include taxes.</p>
+        <p className="fine center">Next: Razorpay&apos;s secure page. UPI, cards and netbanking. Prices include taxes.</p>
       </div>
     </form>
   );

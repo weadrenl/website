@@ -13,7 +13,7 @@ import { rupee } from './hooks';
 const POLL_MS = 2500, PATIENCE_MS = 90000;
 
 /**
- * Where Zoho sends the customer after paying (via pay.adrenl.com/return). The backend has already asked Zoho; if the
+ * Where Razorpay (or Zoho) sends the customer after paying (via pay.adrenl.com/return). The backend has already asked the payment provider; if the
  * bank is still deciding, this page keeps asking for a while and says so plainly, then shows the outcome.
  */
 export function OrderView() {
@@ -68,7 +68,7 @@ export function OrderView() {
       <div className="ord-done">
         <p className="eyebrow">Order {order.id} <i className="sep">·</i> Awaiting payment</p>
         <h1>This order is not paid yet.</h1>
-        <p className="ord-lead">Nothing has been charged. You can finish paying on the secure Zoho page{order.expires ? ` until ${time(order.expires)}` : ''}; after that the link closes and the order is dropped.</p>
+        <p className="ord-lead">Nothing has been charged. You can finish paying on the secure payment page{order.expires ? ` until ${time(order.expires)}` : ''}; after that the link closes and the order is dropped.</p>
         <Summary o={order} />
         <div className="ord-actions">
           {order.payUrl && <a className="btn" href={order.payUrl}>Continue to payment</a>}
