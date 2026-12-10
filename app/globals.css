@@ -924,9 +924,11 @@ body { font-size: var(--t-m); }
 .tc-price { font: 600 var(--t-m)/1.4 var(--sans); }
 .tc.is-small .tc-name { font-size: var(--t-l); }
 /* Phone: a swipe row, the next card peeking. Desktop: three across. */
-.tc-three { display: flex; gap: var(--s2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding: 0 var(--pad); overscroll-behavior-x: contain; }
+.tc-three { position: relative; display: flex; gap: var(--s2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding: 0 var(--pad); overscroll-behavior-x: contain; }
 .tc-three::-webkit-scrollbar { display: none; }
-.tc-three > .tc { flex: 0 0 88%; scroll-snap-align: start; }
+.tc-three > .tc { position: relative; flex: 0 0 88%; scroll-snap-align: start; }
+/* position: relative keeps each card's absolute bits (the sr-only label) inside the scroller: without it the third card's label
+   sat at 642px on a 375px phone and widened the whole page, so it slid left and right (2026-12-10). */
 @media (min-width: 640px) { .tc-three > .tc { flex-basis: 46%; } }
 @media (min-width: 900px) { .tc-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); overflow: visible; margin: 0; padding: 0; } }
 .tc-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
