@@ -28,18 +28,18 @@ function Field({ label, error, hint, children }: { label: string; error?: string
 }
 
 /**
- * Four boxes, one real input laid over them. The input keeps paste and SMS autofill (one-time-code) working; the
+ * One box per digit (4 or 6, as the server says), one real input laid over them. The input keeps paste and SMS autofill (one-time-code) working; the
  * boxes show the digits and a caret in the box being typed into, so nothing drifts out of line.
  */
-function OtpBoxes({ value, onChange, inputRef }: { value: string; onChange: (v: string) => void; inputRef: RefObject<HTMLInputElement | null> }) {
+function OtpBoxes({ value, onChange, inputRef, n }: { value: string; onChange: (v: string) => void; inputRef: RefObject<HTMLInputElement | null>; n: number }) {
   const [focus, setFocus] = useState(false);
-  const at = Math.min(value.length, 3);
+  const at = Math.min(value.length, n - 1);
   return (
-    <div className="otp">
-      <input ref={inputRef} className="otp-in" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={4}
-        aria-label="4-digit code" value={value} onChange={(e) => onChange(digits(e.target.value, 4))}
+    <div className="otp" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 64px))`, gap: n > 4 ? 8 : 10 }}>
+      <input ref={inputRef} className="otp-in" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={n}
+        aria-label={`${n}-digit code`} value={value} onChange={(e) => onChange(digits(e.target.value, n))}
         onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} />
-      {[0, 1, 2, 3].map((i) => (
+      {Array.from({ length: n }, (_, i) => (
         <span key={i} aria-hidden="true" className={`otp-box ${value[i] ? 'full' : ''} ${focus && i === at ? 'on' : ''}`}>
           {value[i] ?? (focus && i === at ? <i className="caret" /> : null)}
         </span>
@@ -57,6 +57,8 @@ export function Login({ onDone, intro, ctx }: { onDone: (u: User) => void; intro
   const [name, setName] = useState('');
   const [isNew, setIsNew] = useState(false);
   const [test, setTest] = useState(false);
+  const [len, setLen] = useState(4); // code length, from /auth/start
+  const [wa, setWa] = useState(false); // the code went out on WhatsApp
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const codeRef = useRef<HTMLInputElement>(null);
@@ -68,13 +70,13 @@ export function Login({ onDone, intro, ctx }: { onDone: (u: User) => void; intro
     if (!/^[6-9]\d{9}$/.test(phone)) { track('form_error', { form: 'login', field: 'phone' }); return setErr('Enter your 10-digit mobile number.'); }
     setBusy(true); setErr('');
     try {
-      const r = await api<{ newUser: boolean; testMode: boolean }>('/auth/start', { phone });
-      setIsNew(r.newUser); setTest(r.testMode); setStep('code'); setCode('');
+      const r = await api<{ newUser: boolean; testMode: boolean; digits?: number; channel?: string }>('/auth/start', { phone });
+      setIsNew(r.newUser); setTest(r.testMode); setLen(r.digits === 6 ? 6 : 4); setWa(r.channel === 'whatsapp'); setStep('code'); setCode('');
       track('login_code_sent', { ctx, new: r.newUser });
     } catch (x) { setErr((x as Error).message); track('login_error', { ctx, msg: (x as Error).message }); } finally { setBusy(false); }
   };
   const verify = async (c = code) => {
-    if (c.length < 4) return setErr('Enter the 4-digit code.');
+    if (c.length < len) return setErr(`Enter the ${len}-digit code.`);
     if (isNew && name.trim().length < 2) return setErr('Tell us your name.');
     setBusy(true); setErr('');
     try {
@@ -83,8 +85,8 @@ export function Login({ onDone, intro, ctx }: { onDone: (u: User) => void; intro
       setUser(r.user); onDone(r.user);
     } catch (x) { setErr((x as Error).message); track('login_error', { ctx, msg: (x as Error).message }); setCode(''); codeRef.current?.focus(); setBusy(false); }
   };
-  // A returning customer is signed in as soon as the fourth digit lands.
-  const onCode = (v: string) => { setCode(v); setErr(''); if (v.length === 4 && !isNew && !busy) verify(v); };
+  // A returning customer is signed in as soon as the last digit lands.
+  const onCode = (v: string) => { setCode(v); setErr(''); if (v.length === len && !isNew && !busy) verify(v); };
 
   return step === 'phone' ? (
     <form className="form" onSubmit={start} noValidate>
@@ -104,11 +106,11 @@ export function Login({ onDone, intro, ctx }: { onDone: (u: User) => void; intro
   ) : (
     <form className="form" onSubmit={(e) => { e.preventDefault(); verify(); }} noValidate>
       <h3 className="form-t">Enter the code</h3>
-      <p className="form-p">Sent to {fmtPhone(phone)} <i className="sep">·</i> <button type="button" className="tlink" onClick={() => { setStep('phone'); setErr(''); }}>Change number</button></p>
+      <p className="form-p">Sent{wa ? ' on WhatsApp' : ''} to {fmtPhone(phone)} <i className="sep">·</i> <button type="button" className="tlink" onClick={() => { setStep('phone'); setErr(''); }}>Change number</button></p>
       {test && <p className="note">Test mode: the code is <b>1234</b>.</p>}
       <div className="field">
-        <span className="field-l">4-digit code</span>
-        <OtpBoxes value={code} onChange={onCode} inputRef={codeRef} />
+        <span className="field-l">{len}-digit code</span>
+        <OtpBoxes value={code} onChange={onCode} inputRef={codeRef} n={len} />
       </div>
       {isNew && (
         <Field label="Your name">
