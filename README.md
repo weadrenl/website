@@ -27,7 +27,8 @@ the lab's heart, three questions. Title `<Name> | ADRENL`, canonical on the bare
 share image `public/og/<slug>.jpg`. `/?tee=<slug>` (older links) forwards to the tee's page.
 
 Shared shell (`components/Chrome.tsx`): header (logo, Lab, Try on, Sign in on wide screens, Bag with a count read out to
-screen readers), footer, bag drawer, account sheet, "Added to your bag". `components/Tees.tsx`: tee card, size chips,
+screen readers), footer, bag drawer, account sheet, "Added to your bag". `components/WhatsApp.tsx`: the green chat button on
+every page (not /lab or /insights), opening WhatsApp to `BUSINESS.whatsapp` with a message typed in (the tee's name on its page). `components/Tees.tsx`: tee card, size chips,
 size table and sheet, offer block and the set sheet.
 
 ## Offers (`lib/offers.ts`)
