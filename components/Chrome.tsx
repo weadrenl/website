@@ -45,9 +45,9 @@ export function NavBar({ home = false }: { home?: boolean }) {
     <header className={`nav ${home ? 'on-dark' : 'is-scrolled is-page'}`}>
       <a href={home ? '#top' : '/'} className="brand" aria-label={home ? 'ADRENL, back to top' : 'ADRENL home'}><Mark className="brand-mark" title="" /><span>ADRENL</span></a>
       <div className="nav-right">
-        <button className="acct-btn" onClick={openAccount} data-track="account_open">{user ? 'Orders' : 'Sign in'}</button>
+        <button className="acct-btn" onClick={openAccount} data-track="account_open"><svg className="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg><span>{user ? 'Orders' : 'Sign in'}</span></button>
         <button className={`bag-btn ${bump ? 'bump' : ''}`} onClick={openBag} aria-label={`Bag, ${units} ${units === 1 ? 'tee' : 'tees'}`}>
-          Bag{units > 0 && <span className="bag-n" aria-hidden="true">{units}</span>}
+          <svg className="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg><span className="bag-l">Bag</span>{units > 0 && <span className="bag-n" aria-hidden="true">{units}</span>}
         </button>
       </div>
       {/* Says the new count out loud when it changes. */}

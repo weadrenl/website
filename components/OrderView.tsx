@@ -58,7 +58,7 @@ export function OrderView() {
 
   let body: ReactNode;
   if (id === null) {
-    body = <Msg t="We could not find that order." p="If you just paid, open Your orders from the menu, or contact us with your payment details." cta={['/', 'Back to ADRENL']} />;
+    body = <Msg t="We could not find that order." p="If you just paid, sign in on the home page to see your orders, or message us on WhatsApp with your payment details." cta={['/', 'Back to ADRENL']} />;
   } else if (user === null || err === 'signin') {
     body = <div className="ord-login"><Login ctx="order" onDone={() => setErr('')} intro="Sign in with the number you ordered with to see this order." /></div>;
   } else if (err && !order) {

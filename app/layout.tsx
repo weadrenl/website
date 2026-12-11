@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { BUSINESS, HERO_FILMS, SITE } from '@/lib/data';
+import { WhatsAppButton } from '@/components/WhatsApp';
 
 const title = 'ADRENL | Graphic tees for the long way';
 const description = 'ADRENL makes black oversized graphic tees in 240 GSM French terry, with a big print on the back and a blind-embossed front. SUMMIT, MOLTEN and ICEFALL.';
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}
+        <WhatsAppButton />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

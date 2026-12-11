@@ -90,6 +90,7 @@ export function BagDrawer({ open, onClose }: { open: boolean; onClose: () => voi
         {ready && !bag.length ? (
           <div className="bag-empty">
             <h3 className="form-t">Your bag is empty.</h3>
+            <p className="form-p">Pick a tee to start.</p>
             <div className="suggest">{items.map((p) => card(p, true))}</div>
           </div>
         ) : (

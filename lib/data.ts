@@ -22,7 +22,14 @@ export const BUSINESS = {
   pin: '490020',
   phone: '600-009-5353',
   tel: '+916000095353',
+  /** The WhatsApp chat button on every page opens a chat with this number (digits only, with 91). Empty hides the button. */
+  whatsapp: '916000095353',
 };
+
+/** A wa.me link that opens WhatsApp with this message typed in, ready to send. */
+export function waLink(text: string): string {
+  return `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`;
+}
 /**
  * The trial room: the live video try-on, served from the GPU server at `url` (backend/, `deploy/aws.sh`). It is open only
  * while that server is on and set to public (`LIVE_PUBLIC=1`); /try asks it from the browser and says open or closed.

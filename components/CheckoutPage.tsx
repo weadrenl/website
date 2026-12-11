@@ -85,7 +85,7 @@ export function CheckoutPage() {
       </header>
       <main id="main" className="wrap co">
         <div className="co-main">
-          <Steps at={step} />
+          {((live && bag.length > 0) || paying) && <Steps at={step} />}
           {main}
         </div>
         {ready && bag.length > 0 && (
