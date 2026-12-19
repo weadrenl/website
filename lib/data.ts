@@ -1,3 +1,5 @@
+import { CLOSED_BADGE } from './store';
+
 export const SITE = {
   name: 'ADRENL',
   url: 'https://adrenl.com', // the address the site is served from (www.adrenl.com redirects here)
@@ -73,11 +75,11 @@ export const HERO_FILMS: Film[] = [
 /** Brand copy: the owner's copy deck (2026-12-05, round 2). Nothing else is written on the shop pages. */
 export const COPY = {
   story: { lines: ['Cold starts.', 'Wrong turns.', 'One more hill.'] },
-  live: { badge: 'Preorder open' },
+  live: { badge: process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? 'Preorder open' : CLOSED_BADGE },
   /** The drop strip under the offers: three icon items, no paragraphs. */
   /** The dark line under the hero (after the drop's name): what every tee is. */
   spec: ['240 GSM French terry', 'Oversized fit', 'Front + back print', 'Made for the long way'],
-  strip: ['Preorder open', 'Ships in 3 to 7 working days'],
+  strip: process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? ['Preorder open', 'Ships in 3 to 7 working days'] : [CLOSED_BADGE],
 };
 
 /**

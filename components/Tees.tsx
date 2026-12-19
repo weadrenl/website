@@ -8,6 +8,7 @@ import { useStore } from './Store';
 import { useChrome } from './Chrome';
 import { Modal } from './Modal';
 import { rupee } from './hooks';
+import { STORE_OPEN } from '@/lib/store';
 
 /**
  * One tee as a card: the back on a 4:5 tile, the front on hover (desktop). Element, name, price. The whole card is the link.
@@ -115,6 +116,7 @@ export function SizeChips({ sizes, value, onPick, label, alert = false }: { size
 
 /** "Buy any 2 for Rs 1,649  ·  The Set Rs 2,199", or the part that runs. '' when neither does. */
 export function offerLine() {
+  if (!STORE_OPEN) return '';
   return [
     ANY_TWO_PRICE > 0 ? `${ANY_TWO.name} for ${rupee(ANY_TWO_PRICE)}` : '',
     SET.price > 0 ? `The ${SET.short} ${rupee(SET.price)}` : '',
@@ -134,7 +136,7 @@ export function Offers({ size, pick }: { size?: string | null; pick: string }) {
   const mrps = three.map((t) => { const p = items.find((x) => x.id === t.slug)!; return p.mrp ?? p.price; }).sort((a, b) => b - a);
   const setMrp = mrps.reduce((a, b) => a + b, 0), setOff = Math.max(0, setMrp - SET.price);
   const pairOff = mrps.length >= 2 ? Math.max(0, mrps[0] + mrps[1] - ANY_TWO_PRICE) : 0;
-  if (ANY_TWO_PRICE <= 0 && SET.price <= 0) return null;
+  if (!STORE_OPEN || (ANY_TWO_PRICE <= 0 && SET.price <= 0)) return null;
   return (
     <section className="offers" id="offers" aria-label="Offers">
       {ANY_TWO_PRICE > 0 && (

@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   images: { unoptimized: true },
+  // The store switch, baked into the build. Unset means 'false' (closed); only the exact text 'true' opens the shop. See lib/store.ts.
+  env: { NEXT_PUBLIC_STORE_OPEN: process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? 'true' : 'false' },
   // The pitch deck: a static page in public/pitch (made by pitch-deck/site.sh), not linked from the site and kept out of search.
   async rewrites() {
     return [

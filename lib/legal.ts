@@ -54,7 +54,7 @@ export const LEGAL: Policy[] = [
       { h: 'Products and pictures', p: [
         'Until photos of the finished tees are published, product pictures are design previews of the intended fit, colours and graphics. Colours can look slightly different on different screens.',
       ] },
-      { h: 'Preorders', p: [
+      { h: process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? 'Preorders' : 'Batch 01', p: [
         'Batch 01 is made after the drop opens, not taken from existing stock. The expected dispatch date is shown before you pay. If it slips, we tell you and you can cancel for a full refund.',
       ] },
       { h: 'Prices and payment', p: [
@@ -105,11 +105,11 @@ export const LEGAL: Policy[] = [
   {
     slug: 'shipping',
     title: 'Shipping and delivery',
-    description: 'Where ADRENL ships, when preorders dispatch, delivery times, charges and tracking.',
+    description: `Where ADRENL ships, when ${process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? 'preorders' : 'Batch 01'} dispatches, delivery times, charges and tracking.`,
     intro: 'We ship across India through courier partners, with tracking on every order.',
     sections: [
       { h: 'Where we ship', p: ['Anywhere in India that our courier partners deliver to. We do not ship outside India yet.'] },
-      { h: 'When preorders dispatch', p: [
+      { h: process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? 'When preorders dispatch' : 'When Batch 01 dispatches', p: [
         'Batch 01 is made after the drop opens. The expected dispatch date is shown before you pay and in your order confirmation, and we tell you if it changes.',
       ] },
       { h: 'Delivery time', p: ['Usually 3 to 7 working days after dispatch, depending on where you are. Remote areas can take longer.'] },

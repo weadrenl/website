@@ -112,7 +112,7 @@ export function TryRoom() {
       <footer className="foot lg-foot">
         <div className="wrap">
           <div className="foot-cols">
-            <div><p className="eyebrow">Shop</p><p className="foot-links"><a href="/">adrenl.com</a><a href="/#lineup">Preorder</a><a href="/#faq">FAQ</a></p></div>
+            <div><p className="eyebrow">Shop</p><p className="foot-links"><a href="/">adrenl.com</a><a href="/#lineup">{process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? 'Preorder' : 'Batch 01'}</a><a href="/#faq">FAQ</a></p></div>
             <div><p className="eyebrow">Policies</p><PolicyLinks /></div>
             <div><p className="eyebrow">Contact</p><BusinessInfo /></div>
           </div>

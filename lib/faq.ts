@@ -15,10 +15,12 @@ export function priceSentence(prices: Record<string, number>) {
 /** The home page questions: the owner's copy deck, one sentence each. */
 export function homeFaq(prices: Record<string, number>): Faq[] {
   return [
-    { q: 'What does preorder mean?', a: 'Each tee is made after you order it, and the dispatch date shows before you pay.' },
+    process.env.NEXT_PUBLIC_STORE_OPEN === 'true'
+      ? { q: 'What does preorder mean?', a: 'Each tee is made after you order it, and the dispatch date shows before you pay.' }
+      : { q: 'When can I buy?', a: 'Batch 01 launches 15 January, 1 PM.' },
     { q: 'What do they cost?', a: `${priceSentence(prices)}, taxes included.` },
     { q: 'What if the size is wrong?', a: 'One free size exchange within 7 days, unworn and unwashed with tags on.' },
     { q: 'Are these the real tees?', a: 'Not yet. These are design previews, and photos of the finished tees follow the sample.' },
-    { q: 'How do I pay?', a: 'Sign in with your phone number, add an address and pay by UPI, card or netbanking.' },
+    ...(process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? [{ q: 'How do I pay?', a: 'Sign in with your phone number, add an address and pay by UPI, card or netbanking.' }] : []),
   ];
 }

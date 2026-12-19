@@ -8,6 +8,7 @@ import { AddedSheet, BagDrawer, type Added } from './Bag';
 import { Mark } from './Mark';
 import { BusinessInfo, PolicyLinks } from './Business';
 import { Contours } from './Engrave';
+import { STORE_OPEN } from '@/lib/store';
 
 type Chrome = { openBag: () => void; openAccount: () => void; showAdded: (a: Added) => void; bump: boolean; added: Added | null };
 const Ctx = createContext<Chrome | null>(null);
@@ -30,8 +31,8 @@ export function ChromeProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={{ openBag, openAccount, showAdded, bump, added }}>
       {children}
-      <AddedSheet added={added} onClose={closeAdded} onView={openBag} />
-      <BagDrawer open={drawer} onClose={() => setDrawer(false)} />
+      {STORE_OPEN && <AddedSheet added={added} onClose={closeAdded} onView={openBag} />}
+      {STORE_OPEN && <BagDrawer open={drawer} onClose={() => setDrawer(false)} />}
       <Account open={account} onClose={() => setAccount(false)} />
     </Ctx.Provider>
   );
@@ -46,9 +47,11 @@ export function NavBar({ home = false }: { home?: boolean }) {
       <a href={home ? '#top' : '/'} className="brand" aria-label={home ? 'ADRENL, back to top' : 'ADRENL home'}><Mark className="brand-mark" title="" /><span>ADRENL</span></a>
       <div className="nav-right">
         <button className="acct-btn" onClick={openAccount} data-track="account_open"><svg className="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg><span>{user ? 'Orders' : 'Sign in'}</span></button>
-        <button className={`bag-btn ${bump ? 'bump' : ''}`} onClick={openBag} aria-label={`Bag, ${units} ${units === 1 ? 'tee' : 'tees'}`}>
-          <svg className="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg><span className="bag-l">Bag</span>{units > 0 && <span className="bag-n" aria-hidden="true">{units}</span>}
-        </button>
+        {STORE_OPEN && (
+          <button className={`bag-btn ${bump ? 'bump' : ''}`} onClick={openBag} aria-label={`Bag, ${units} ${units === 1 ? 'tee' : 'tees'}`}>
+            <svg className="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg><span className="bag-l">Bag</span>{units > 0 && <span className="bag-n" aria-hidden="true">{units}</span>}
+          </button>
+        )}
       </div>
       {/* Says the new count out loud when it changes. */}
       <span className="sr-only" aria-live="polite">{units ? `${units} ${units === 1 ? 'tee' : 'tees'} in your bag` : ''}</span>

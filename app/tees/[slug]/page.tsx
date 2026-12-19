@@ -4,6 +4,7 @@ import { TeePage } from '@/components/TeePage';
 import { getCatalog, shopProducts } from '@/lib/catalog';
 import { BUSINESS, SITE } from '@/lib/data';
 import { TEES, teeBySlug } from '@/lib/designs';
+import { STORE_OPEN } from '@/lib/store';
 
 // One page per tee: /tees/summit, /tees/molten, /tees/icefall, /tees/ridge. Anything else is a 404.
 export const dynamicParams = false;
@@ -54,7 +55,8 @@ export default async function Page({ params }: Props) {
       size: p.sizes.map((s) => (s === 'XXL' ? '2XL' : s)),
       offers: {
         '@type': 'Offer', price: String(p.price), priceCurrency: SITE.currency, url,
-        availability: 'https://schema.org/PreOrder', ...(catalog.open ? {} : { availabilityStarts: SITE.dropISO }),
+        // Closed: no availability claim, only the date it starts. Open: a preorder.
+        ...(process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? { availability: 'https://schema.org/PreOrder' } : {}), ...(process.env.NEXT_PUBLIC_STORE_OPEN === 'true' && catalog.open ? {} : { availabilityStarts: SITE.dropISO }),
         itemCondition: 'https://schema.org/NewCondition',
         seller: { '@type': 'Organization', name: BUSINESS.legalName, '@id': `${SITE.url}/#org` },
       },

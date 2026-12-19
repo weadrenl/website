@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { COPY, HERO_FILMS, SITE, type Film as FilmT } from '@/lib/data';
 import { DROP_LABEL } from '@/lib/designs';
+import { CLOSED_BADGE, STORE_OPEN } from '@/lib/store';
 import { useStore } from './Store';
 import { Dawn } from './Dawn';
 import { RidgeEdge } from './Engrave';
@@ -71,7 +72,7 @@ export function Hero() {
         <i className="hero-shade" aria-hidden="true" />
       </div>
       <div className="wrap hero-inner">
-        <p className="eyebrow hero-eyebrow" data-hero>{DROP_LABEL} · {cat.open ? COPY.live.badge : `Opens ${SITE.dropLabel.replace(/ \d{4}$/, '')}`}</p>
+        <p className="eyebrow hero-eyebrow" data-hero>{STORE_OPEN ? `${DROP_LABEL} · ${cat.open ? COPY.live.badge : `Opens ${SITE.dropLabel.replace(/ \d{4}$/, '')}`}` : CLOSED_BADGE}</p>
         <h1 id="hero-t" className="hero-title">
           <span className="line"><Chars text="Take the" /></span>
           <span className="line"><em><Chars text="long" /></em> <Chars text="way." /></span>

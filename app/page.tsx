@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Site from '@/components/Site';
 import { fromPrice, getCatalog, priceMap, shopProducts } from '@/lib/catalog';
 import { SITE } from '@/lib/data';
+import { CLOSED_BADGE } from '@/lib/store';
 import { DROP_LABEL } from '@/lib/designs';
 import { homeFaq } from '@/lib/faq';
 
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const c = await getCatalog();
   const p = fromPrice(c), names = shopProducts(c).map((x) => x.name);
   const title = `ADRENL | Graphic tees for the long way. ${DROP_LABEL} from Rs ${p}`;
-  const description = `ADRENL ${DROP_LABEL}: ${names.slice(0, -1).join(', ')} and ${names.at(-1)}, black oversized tees in 240 GSM French terry with a big graphic on the back. From Rs ${p}, ${c.open ? 'preorder open now' : `opens ${SITE.dropLabel}`}.`;
+  const description = `ADRENL ${DROP_LABEL}: ${names.slice(0, -1).join(', ')} and ${names.at(-1)}, black oversized tees in 240 GSM French terry with a big graphic on the back. From Rs ${p}, ${process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? (c.open ? 'preorder open now' : `opens ${SITE.dropLabel}`) : CLOSED_BADGE}.`;
   return {
     title, description,
     // Next replaces (does not merge) these objects, so they are complete here.

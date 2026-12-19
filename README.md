@@ -31,6 +31,15 @@ screen readers), footer, bag drawer, account sheet, "Added to your bag". `compon
 every page (not /lab or /insights), opening WhatsApp to `BUSINESS.whatsapp` with a message typed in (the tee's name on its page). `components/Tees.tsx`: tee card, size chips,
 size table and sheet, offer block and the set sheet.
 
+## The store switch (`NEXT_PUBLIC_STORE_OPEN`)
+
+The shop is **closed** by default: tee pages are a lookbook ("Launching 15 January, 1 PM." where the buy button was), no bag, no offers,
+`/checkout` is a 404, copy says "Batch 01 · 15 January". It is a **build-time** flag (`lib/store.ts`, baked in by `next.config.mjs`).
+To open: set `NEXT_PUBLIC_STORE_OPEN=true` in the Vercel project's environment variables and redeploy (a new build is required).
+To close again: remove it or set anything else, and redeploy. Also set `CHECKOUT_OPEN` on the shop backend (`pay/`) to match: the site
+switch hides the UI; the backend switch is what stops orders being created. Where wording must vanish from a closed build the test is
+written inline (`process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? ... : ...`); `/llms.txt` is a route (`app/llms.txt/route.ts`) for the same reason.
+
 ## Offers (`lib/offers.ts`)
 Two offers run together: the Set (`SET.price`, all three drop designs) and Buy any 2
 (`ANY_TWO_PRICE`, flat Rs 1,649 for any two since 2026-12-06; 0 turns it off). The rule: full sets first, then the rest in pairs at the flat price, an odd one

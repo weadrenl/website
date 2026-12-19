@@ -14,7 +14,7 @@ const ICONS = [
 /** Three icon items, no paragraphs. The dispatch date itself shows at checkout. */
 export function DropStrip() {
   return (
-    <section className="strip" id="drop" aria-label="How preorder works">
+    <section className="strip" id="drop" aria-label={process.env.NEXT_PUBLIC_STORE_OPEN === 'true' ? 'How preorder works' : 'Batch 01'}>
       <ul className="wrap strip-row">
         {COPY.strip.map((x, i) => (
           <li key={x}>

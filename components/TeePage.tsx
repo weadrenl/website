@@ -10,6 +10,7 @@ import { ChromeProvider, Footer, NavBar, useChrome } from './Chrome';
 import { Offers, Price, SizeChips, SizeTable, TeeCard, offerLine } from './Tees';
 import { CheckIcon } from './Engrave';
 import { rupee } from './hooks';
+import { LAUNCH_LINE, STORE_OPEN } from '@/lib/store';
 
 export function TeePage({ slug, catalog }: { slug: string; catalog: Catalog }) {
   return (
@@ -146,7 +147,7 @@ function TeeView({ t }: { t: Tee }) {
         <Gallery t={t} />
         <div className="tp-buy">
           <div className="tp-top">
-            <p className="tp-label">{t.element ?? 'Earlier batch'}{p && <span className="tag">Preorder</span>}</p>
+            <p className="tp-label">{t.element ?? 'Earlier batch'}{process.env.NEXT_PUBLIC_STORE_OPEN === 'true' && p && <span className="tag">Preorder</span>}</p>
             <Heart t={t} />
           </div>
           <h1>{t.name}</h1>
@@ -155,15 +156,21 @@ function TeeView({ t }: { t: Tee }) {
             <>
               <p className="tp-price"><Price p={p} /> <small>incl. taxes</small></p>
               {line && <a className="tp-offer" href="#offers" onClick={(e) => { e.preventDefault(); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); track('offer_line', { id: t.slug }); }}>{line}</a>}
-              <div className="tp-size-top">
-                <span className="tp-label">Size</span>
-                <button type="button" className="tlink" onClick={() => { toggle('size', true); track('fit_guide', { id: t.slug }); }}>Size guide</button>
-              </div>
-              <div ref={chips}><SizeChips sizes={p.sizes} value={size} onPick={pickSize} label="Size" alert={Boolean(warn)} /></div>
-              <p className="tp-size-line" aria-live="polite">{warn ? <span className="tp-warn" role="alert">{warn}</span> : size ? sizeLine(size) : ''}</p>
-              <div ref={inline}>
-                <button className={`btn btn-wide add-btn ${done ? 'is-done' : ''}`} onClick={add}>{done ? <><CheckIcon />Added</> : <>Add to bag <i className="sep">·</i> {rupee(p.price)}</>}</button>
-              </div>
+              {STORE_OPEN ? (
+                <>
+                  <div className="tp-size-top">
+                    <span className="tp-label">Size</span>
+                    <button type="button" className="tlink" onClick={() => { toggle('size', true); track('fit_guide', { id: t.slug }); }}>Size guide</button>
+                  </div>
+                  <div ref={chips}><SizeChips sizes={p.sizes} value={size} onPick={pickSize} label="Size" alert={Boolean(warn)} /></div>
+                  <p className="tp-size-line" aria-live="polite">{warn ? <span className="tp-warn" role="alert">{warn}</span> : size ? sizeLine(size) : ''}</p>
+                  <div ref={inline}>
+                    <button className={`btn btn-wide add-btn ${done ? 'is-done' : ''}`} onClick={add}>{done ? <><CheckIcon />Added</> : <>Add to bag <i className="sep">·</i> {rupee(p.price)}</>}</button>
+                  </div>
+                </>
+              ) : (
+                <p className="tp-launch">{LAUNCH_LINE}</p>
+              )}
             </>
           ) : null}
         </div>
@@ -199,7 +206,7 @@ function TeeView({ t }: { t: Tee }) {
         </section>
       </div>
 
-      {p && (
+      {p && STORE_OPEN && (
         <div className={`tp-bar ${bar ? 'show' : ''}`} aria-hidden={!bar}>
           <p><b>{rupee(p.price)}</b><span>{t.name}{size ? ` · ${sizeLabel(size)}` : ''}</span></p>
           <button className="btn" tabIndex={bar ? 0 : -1} onClick={add}>{done ? 'Added' : 'Add to bag'}</button>
