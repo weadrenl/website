@@ -19,7 +19,7 @@
 <a href="#collection" class="skip-link">Skip to collection</a>
 <header class="masthead" id="masthead">
   <nav class="mast-nav" aria-label="Main">
-    <button type="button" class="edition-nav-trigger" data-edition ><span class="nav-edition-label">Edition</span><span class="b-only nav-edition-count" aria-hidden="true"><b data-nav-count>499</b> <small>left</small></span></button>
+    <button type="button" class="edition-nav-trigger" data-edition ><span class="nav-edition-label">Edition</span></button>
   </nav>
   <a class="wordmark" href="#top" aria-label="ADRENL home">
     <img src="/logo.svg" width="27" height="27" alt="">
@@ -28,7 +28,7 @@
   <div class="mast-actions"><a class="under" href="#collection">Collection ↗</a></div>
 </header>
 <main id="top"><span id="b" class="edition-anchor" aria-hidden="true"></span>
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title-b">
   <picture class="hero-media">
     <source media="(max-aspect-ratio: 2/3)" srcset="/img/revamp-preview/edition/mobile-clean-poster.jpg">
     <img src="/img/revamp-preview/edition/desktop-clean-poster.jpg" width="1280" height="720" alt="Three figures on a ridge at sunset, Molten’s fire print across the nearest black tee." fetchpriority="high">
@@ -43,14 +43,19 @@
     <h1 id="hero-title-b">Take the long way.</h1>
     <a href="#collection" class="hero-b-action">Explore the collection <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v15m-6-6 6 6 6-6"/></svg></a>
   </div>
-<section class="edition-register" aria-label="Edition stock illustration">
-  <div class="hero-inner"><h1 id="hero-title">Batch 01</h1></div>
-  <div class="register-count-group"><div class="register-count-line" role="status" aria-atomic="true"><strong id="register-number">499</strong> <span id="register-unit">left</span></div><button type="button" class="register-step" id="register-step">Illustrative stock ↻</button></div>
-  <div class="register-details">
-    <button type="button" data-edition  aria-label="500 numbered pieces across all twelve. View the hang tags"><img class="register-tag-thumb" src="/img/revamp-preview/edition/official-tag-front.png" alt="" width="900" height="1620" decoding="async"><span class="register-edition-label"><strong>500</strong><span>numbered pieces <span aria-hidden="true">↗</span></span></span></button>
+<section class="edition-register launch-register" aria-label="Batch 01 launch countdown">
+  <div class="launch-main">
+    <p class="launch-label">Launches <time datetime="2027-01-15T13:00:00+05:30">15 January 2027</time></p>
+    <div class="launch-clock" id="launch-countdown" aria-label="Countdown to 15 January, 1 PM IST" role="timer" aria-live="off">
+      <span><b data-countdown="days">--</b><small>Days</small></span><i aria-hidden="true">:</i>
+      <span><b data-countdown="hours">--</b><small>Hrs</small></span><i aria-hidden="true">:</i>
+      <span><b data-countdown="minutes">--</b><small>Min</small></span><i aria-hidden="true">:</i>
+      <span><b data-countdown="seconds">--</b><small>Sec</small></span>
+    </div>
+    <p id="launch-ended" hidden>Launch day.</p>
   </div>
-  <span class="b-only register-batch"><small>12 designs · One edition</small></span><time class="register-launch" datetime="2027-01-15T13:00:00+05:30"><span>Planned launch</span><strong>15 Jan 2027 · 1 pm IST</strong></time>
-  <div class="register-progress" role="progressbar" aria-label="Illustrative garments remaining" aria-valuemin="0" aria-valuemax="500" aria-valuenow="499"><span id="register-fill"></span></div><a href="#collection" class="hero-link">Shop the collection <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v15m-6-6 6 6 6-6"/></svg></a>
+  <button type="button" data-edition class="launch-edition" aria-label="Only 500 numbered pieces. View the edition tag"><span>Only</span><strong>500</strong><span>numbered pieces ↗</span></button>
+  <div class="launch-caption"><span>First edition</span><small>12 designs · Batch 01</small></div>
 </section>
 </section>
 
@@ -77,7 +82,7 @@
     <a href="/tees/villain-arc" class="card-meta" tabindex="-1" data-product="villain-arc" >
      <span><span class="product-name">Villain Arc</span><span class="product-tier">Collectible</span></span>
      <span class="price-stack"><span class="current-price">₹1,399</span><span class="mrp">MRP <s class="mrp-cut">₹1,599</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card featured" data-id="molten">
@@ -92,7 +97,7 @@
     <a href="/tees/molten" class="card-meta" tabindex="-1" data-product="molten" >
      <span><span class="product-name">Molten</span><span class="product-tier">Signature</span></span>
      <span class="price-stack"><span class="current-price">₹1,049</span><span class="mrp">MRP <s class="mrp-cut">₹1,299</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card" data-id="ridge">
@@ -107,7 +112,7 @@
     <a href="/tees/ridge" class="card-meta" tabindex="-1" data-product="ridge" >
      <span><span class="product-name">Ridge</span><span class="product-tier">Core</span></span>
      <span class="price-stack"><span class="current-price">₹849</span><span class="mrp">MRP <s class="mrp-cut">₹1,099</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card" data-id="gravity">
@@ -122,7 +127,7 @@
     <a href="/tees/gravity" class="card-meta" tabindex="-1" data-product="gravity" >
      <span><span class="product-name">Gravity</span><span class="product-tier">Collectible</span></span>
      <span class="price-stack"><span class="current-price">₹1,349</span><span class="mrp">MRP <s class="mrp-cut">₹1,599</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card featured" data-id="still-moving">
@@ -137,7 +142,7 @@
     <a href="/tees/still-moving" class="card-meta" tabindex="-1" data-product="still-moving" >
      <span><span class="product-name">Still Moving</span><span class="product-tier">Signature</span></span>
      <span class="price-stack"><span class="current-price">₹1,049</span><span class="mrp">MRP <s class="mrp-cut">₹1,299</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card" data-id="explore">
@@ -152,7 +157,7 @@
     <a href="/tees/explore" class="card-meta" tabindex="-1" data-product="explore" >
      <span><span class="product-name">Explore the Unknown</span><span class="product-tier">Core</span></span>
      <span class="price-stack"><span class="current-price">₹999</span><span class="mrp">MRP <s class="mrp-cut">₹1,099</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card" data-id="summit">
@@ -167,7 +172,7 @@
     <a href="/tees/summit" class="card-meta" tabindex="-1" data-product="summit" >
      <span><span class="product-name">Summit</span><span class="product-tier">Core</span></span>
      <span class="price-stack"><span class="current-price">₹899</span><span class="mrp">MRP <s class="mrp-cut">₹1,099</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card" data-id="risk">
@@ -182,7 +187,7 @@
     <a href="/tees/risk" class="card-meta" tabindex="-1" data-product="risk" >
      <span><span class="product-name">No Story Without Risk</span><span class="product-tier">Core</span></span>
      <span class="price-stack"><span class="current-price">₹899</span><span class="mrp">MRP <s class="mrp-cut">₹1,099</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card" data-id="air">
@@ -197,7 +202,7 @@
     <a href="/tees/air" class="card-meta" tabindex="-1" data-product="air" >
      <span><span class="product-name">AIR</span><span class="product-tier">Core</span></span>
      <span class="price-stack"><span class="current-price">₹899</span><span class="mrp">MRP <s class="mrp-cut">₹1,099</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card" data-id="long-way-club">
@@ -212,7 +217,7 @@
     <a href="/tees/long-way-club" class="card-meta" tabindex="-1" data-product="long-way-club" >
      <span><span class="product-name">The Long Way Club</span><span class="product-tier">Core</span></span>
      <span class="price-stack"><span class="current-price">₹899</span><span class="mrp">MRP <s class="mrp-cut">₹1,099</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card featured" data-id="win-in-silence">
@@ -227,7 +232,7 @@
     <a href="/tees/win-in-silence" class="card-meta" tabindex="-1" data-product="win-in-silence" >
      <span><span class="product-name">Win in Silence</span><span class="product-tier">Signature</span></span>
      <span class="price-stack"><span class="current-price">₹1,099</span><span class="mrp">MRP <s class="mrp-cut">₹1,299</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article>
 <article class="product-card" data-id="before-city-wakes">
@@ -242,14 +247,14 @@
     <a href="/tees/before-city-wakes" class="card-meta" tabindex="-1" data-product="before-city-wakes" >
      <span><span class="product-name">Before the City Wakes</span><span class="product-tier">Core</span></span>
      <span class="price-stack"><span class="current-price">₹849</span><span class="mrp">MRP <s class="mrp-cut">₹1,099</s></span></span>
-     <span class="b-only card-shop-action">View design <span aria-hidden="true">↗</span></span>
+
     </a>
    </article><!--edition-cards:end--></div>
 </section>
 
 <section class="b-only edition-story" aria-labelledby="edition-story-title">
   <div class="edition-story-copy"><p class="story-index">BATCH 01 / THE EDITION</p><h2 id="edition-story-title">One of 500.</h2><p>Every design shares a single run of 500 numbered pieces. Your number is assigned after quality control.</p><button type="button" data-edition class="story-link">Discover the numbered tag <span aria-hidden="true">↗</span></button></div>
-  <button type="button" data-edition class="story-tag" aria-label="See the numbered hang tag"><span class="tag-live-visual"><img src="/img/revamp-preview/edition/official-tag-front.png" alt="ADRENL cream hang tag" width="900" height="1620" loading="lazy" decoding="async"><span class="tag-live-number" data-demo-serial aria-hidden="true">001</span></span><small data-serial-caption>Serial 001 / 500</small></button>
+  <button type="button" data-edition class="story-tag" aria-label="See the numbered hang tag"><span class="tag-live-visual"><img src="/img/revamp-preview/edition/official-tag-front.png" alt="ADRENL cream hang tag" width="900" height="1620" loading="lazy" decoding="async"><span class="tag-live-number" data-demo-serial aria-hidden="true">007</span></span><small data-serial-caption>Example serial 007 / 500</small></button>
 </section>
 <section class="pair-feature bundle-editorial" id="pair" aria-labelledby="pair-title">
   <div class="bundle-editorial-photos" aria-label="Three featured designs">
@@ -262,7 +267,7 @@
 <section class="b-only shopping-faq" aria-labelledby="shopping-faq-title">
   <div><p class="story-index">ABOUT THE COLLECTION</p><h2 id="shopping-faq-title">Good to know.</h2></div>
   <div class="faq-list"><details><summary>Can I order online?</summary><p>Explore Batch 01 now. Online ordering is not open yet.</p></details>
-    <details><summary>How many pieces are available?</summary><p>500 numbered pieces across all twelve designs, not 500 of each design. The stock illustration is not live inventory.</p></details>
+    <details><summary>How many pieces are in the edition?</summary><p>500 numbered pieces across all twelve designs, not 500 of each design. The collection shares one edition of 500 pieces.</p></details>
     <details><summary>What are the prices?</summary><p>Core ₹849–₹999, Signature ₹1,049–₹1,099 and Collectible ₹1,349–₹1,399. See each tee for its MRP.</p></details>
     <details><summary>How should I choose a size?</summary><p>Compare the measurements of a tee you already own with the size chart in each product gallery. All designs use an oversized fit.</p></details>
     <details><summary>What about delivery and exchanges?</summary><p>Tracked delivery usually takes 3–7 working days after dispatch. One free size exchange within 7 days of delivery, unworn and unwashed with tags. See the shipping and refund policies.</p></details>
@@ -288,13 +293,13 @@
 <dialog id="edition-dialog" class="edition-dialog" aria-labelledby="edition-title">
  <div class="edition-card">
   <button type="button" class="icon-button close-button" data-close aria-label="Close edition details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
-  <div class="tag-dialog-visual"><span class="tag-live-visual"><img class="tag-mockup tag-official" src="/img/revamp-preview/edition/official-tag-front.png" width="900" height="1620" loading="lazy" decoding="async" alt="ADRENL cream hang-tag front with mountain mark and Take the long way"><span class="tag-live-number" data-demo-serial aria-hidden="true">001</span></span></div>
+  <div class="tag-dialog-visual"><span class="tag-live-visual"><img class="tag-mockup tag-official" src="/img/revamp-preview/edition/official-tag-front.png" width="900" height="1620" loading="lazy" decoding="async" alt="ADRENL cream hang-tag front with mountain mark and Take the long way"><span class="tag-live-number" data-demo-serial aria-hidden="true">007</span></span></div>
   <div class="edition-copy">
     <h2 id="edition-title">The numbered hang tag</h2>
     <p>All twelve designs share 001–500. We hand-stamp each hang tag after the tee passes quality control.</p>
     <p>Claim instructions and the reverse design are still being finalized.</p>
-    <p>Serial <strong data-demo-serial>001</strong> / 500 is an example, not a reserved number.</p>
-    <div class="tag-demo"><span id="edition-demo" role="status"></span><button type="button" class="under" id="demo-next">Next illustration ↻</button></div>
+    <p>Serial <strong data-demo-serial>007</strong> / 500 is an example, not a reserved number.</p>
+
     <small class="edition-launch-copy">Planned launch · 15 Jan 2027 · 1 pm IST · <span id="launch-clock"></span></small>
   </div>
  </div>

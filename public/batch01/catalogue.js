@@ -267,53 +267,17 @@ reducedQuery.addEventListener('change', motionPreferenceChanged);
 dataQuery.addEventListener('change', motionPreferenceChanged);
 navigator.connection?.addEventListener?.('change', motionPreferenceChanged);
 
-const registerStates = [499, 493, 492, 399, 37, 0];
-let registerIndex = 0;
-function renderDemo() {
-  const n = registerStates[registerIndex],
-    number = $('#register-number');
-  const unit = n === 0 ? 'left (example)' : 'left';
-  // Retain unchanged places. Only digits affected by the selected sample move.
-  const previous = number.textContent.padStart(3);
-  const direction = n < Number(previous) ? '-75%' : '75%';
-  number.replaceChildren();
-  [...String(n)].forEach((value, index, digits) => {
-    const digit = document.createElement('span');
-    digit.textContent = value;
-    number.append(digit);
-    if (value !== previous[3 - digits.length + index] && !reduced()) {
-      digit.animate(
-        [
-          { transform: 'translateY(' + direction + ')', opacity: 0 },
-          { transform: 'none', opacity: 1 },
-        ],
-        { duration: 440, easing: 'cubic-bezier(.2,.75,.2,1)' }
-      );
-    }
-  });
-  $('#register-unit').textContent = unit;
-  const assigned=$('#assigned-count'); if(assigned)assigned.textContent=String(500-n);
-  $('.edition-register').classList.toggle('edition-low',n>0&&n<=37);
-  $('.edition-register').classList.toggle('edition-sold',n===0);
-  $$('[data-nav-count]').forEach(el=>{el.textContent=n;});
-  const nav=$('.edition-nav-trigger');if(nav)nav.setAttribute('aria-label','Edition details, illustrative '+n+' remaining');
-  $('#register-fill').style.transform = 'scaleX(' + n / 500 + ')';
-  $('.register-progress').setAttribute('aria-valuenow', n);
-  const serial = String(500 - n).padStart(3, '0');
-  $$('[data-demo-serial]').forEach(el => { el.textContent = serial; });
-  $$('[data-serial-caption]').forEach(el => { el.textContent = 'Serial ' + serial + ' / 500'; });
-  $('#edition-demo').textContent = n + ' ' + unit + ' · Serial ' + serial;
-  $('#register-step').textContent = n ? 'Illustrative stock ↻' : 'Reset illustration ↻';
-  $('#demo-next').textContent = n ? 'Next illustration ↻' : 'Reset illustration ↻';
+// One real launch date for all visitors. No inventory simulation and no automatic checkout opening.
+const launchAt=Date.parse('2027-01-15T13:00:00+05:30');
+const countdown=$('#launch-countdown');
+function tickLaunch(){
+ const left=Math.max(0,Math.ceil((launchAt-Date.now())/1000));
+ if(!left){countdown.hidden=true;$('#launch-ended').hidden=false;return;}
+ const v={days:Math.floor(left/86400),hours:Math.floor(left/3600)%24,minutes:Math.floor(left/60)%60,seconds:left%60};
+ for(const [key,value] of Object.entries(v)){$('[data-countdown="'+key+'"]').textContent=String(value).padStart(2,'0')}
+ setTimeout(tickLaunch,1000-(Date.now()%1000)+20);
 }
-for (const button of [$('#register-step'), $('#demo-next')])
-  button.addEventListener('click', () => {
-    registerIndex = (registerIndex + 1) % registerStates.length;
-    renderDemo();
-  });
-renderDemo();
-
-// PIN syntax is the only local check. Never send or persist it.
+tickLaunch();
 const bReveal = () => {
   if (!document.documentElement.classList.contains('hero-variant-b') || reduced() || !('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
