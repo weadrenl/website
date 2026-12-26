@@ -1,0 +1,260 @@
+{
+ "items": [
+  {
+   "id": "villain-arc",
+   "name": "Villain Arc",
+   "tier": "Collectible",
+   "price": 1399,
+   "mrp": 1599,
+   "cover": {
+    "url": "/img/revamp-preview/villain-arc.webp",
+    "alt": "Villain Arc: Worn concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/villain-arc.webp",
+    "alt": "Villain Arc: Full outfit · same image",
+    "view": "flat",
+    "sameImage": true
+   },
+   "frames": 3,
+   "availability": "batch-01"
+  },
+  {
+   "id": "molten",
+   "name": "Molten",
+   "tier": "Signature",
+   "price": 1049,
+   "mrp": 1299,
+   "cover": {
+    "url": "/img/lab/molten/back.webp",
+    "alt": "Molten: Worn back concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/lab/molten/front.webp",
+    "alt": "Molten: Worn front concept",
+    "view": "worn",
+    "sameImage": false
+   },
+   "frames": 5,
+   "availability": "batch-01"
+  },
+  {
+   "id": "ridge",
+   "name": "Ridge",
+   "tier": "Core",
+   "price": 849,
+   "mrp": 1099,
+   "cover": {
+    "url": "/img/lab/ridge/back.webp",
+    "alt": "Ridge: Back concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/lab/ridge/front.webp",
+    "alt": "Ridge: Front concept",
+    "view": "worn",
+    "sameImage": false
+   },
+   "frames": 3,
+   "availability": "batch-01"
+  },
+  {
+   "id": "gravity",
+   "name": "Gravity",
+   "tier": "Collectible",
+   "price": 1349,
+   "mrp": 1599,
+   "cover": {
+    "url": "/img/revamp-preview/gravity.webp",
+    "alt": "Gravity: Worn concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/gravity.webp",
+    "alt": "Gravity: Full outfit · same image",
+    "view": "flat",
+    "sameImage": true
+   },
+   "frames": 3,
+   "availability": "batch-01"
+  },
+  {
+   "id": "still-moving",
+   "name": "Still Moving",
+   "tier": "Signature",
+   "price": 1049,
+   "mrp": 1299,
+   "cover": {
+    "url": "/img/revamp-preview/still-moving.webp",
+    "alt": "Still Moving: Worn concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/still-moving.webp",
+    "alt": "Still Moving: Full outfit · same image",
+    "view": "flat",
+    "sameImage": true
+   },
+   "frames": 3,
+   "availability": "batch-01"
+  },
+  {
+   "id": "explore",
+   "name": "Explore the Unknown",
+   "tier": "Core",
+   "price": 999,
+   "mrp": 1099,
+   "cover": {
+    "url": "/img/revamp-preview/explore.webp",
+    "alt": "Explore the Unknown: Worn concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/explore.webp",
+    "alt": "Explore the Unknown: Full outfit · same image",
+    "view": "flat",
+    "sameImage": true
+   },
+   "frames": 2,
+   "availability": "batch-01"
+  },
+  {
+   "id": "summit",
+   "name": "Summit",
+   "tier": "Core",
+   "price": 899,
+   "mrp": 1099,
+   "cover": {
+    "url": "/img/lab/summit/back.webp",
+    "alt": "Summit: Back concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/lab/summit/front.webp",
+    "alt": "Summit: Front concept",
+    "view": "worn",
+    "sameImage": false
+   },
+   "frames": 3,
+   "availability": "batch-01"
+  },
+  {
+   "id": "risk",
+   "name": "No Story Without Risk",
+   "tier": "Core",
+   "price": 899,
+   "mrp": 1099,
+   "cover": {
+    "url": "/img/revamp-preview/risk.webp",
+    "alt": "No Story Without Risk: Worn concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/risk.webp",
+    "alt": "No Story Without Risk: Full outfit · same image",
+    "view": "flat",
+    "sameImage": true
+   },
+   "frames": 2,
+   "availability": "batch-01"
+  },
+  {
+   "id": "air",
+   "name": "AIR",
+   "tier": "Core",
+   "price": 899,
+   "mrp": 1099,
+   "cover": {
+    "url": "/img/revamp-preview/air.webp",
+    "alt": "AIR: Worn back concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/air.webp",
+    "alt": "AIR: Print crop · same image",
+    "view": "detail",
+    "sameImage": true
+   },
+   "frames": 2,
+   "availability": "batch-01"
+  },
+  {
+   "id": "long-way-club",
+   "name": "The Long Way Club",
+   "tier": "Core",
+   "price": 899,
+   "mrp": 1099,
+   "cover": {
+    "url": "/img/revamp-preview/long-way-club-worn.webp",
+    "alt": "The Long Way Club: Worn studio concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/long-way-club.webp",
+    "alt": "The Long Way Club: Original artwork proof",
+    "view": "flat",
+    "sameImage": false
+   },
+   "frames": 3,
+   "availability": "batch-01"
+  },
+  {
+   "id": "win-in-silence",
+   "name": "Win in Silence",
+   "tier": "Signature",
+   "price": 1099,
+   "mrp": 1299,
+   "cover": {
+    "url": "/img/revamp-preview/win-in-silence.webp",
+    "alt": "Win in Silence: Worn concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/win-in-silence.webp",
+    "alt": "Win in Silence: Full outfit · same image",
+    "view": "flat",
+    "sameImage": true
+   },
+   "frames": 3,
+   "availability": "batch-01"
+  },
+  {
+   "id": "before-city-wakes",
+   "name": "Before the City Wakes",
+   "tier": "Core",
+   "price": 849,
+   "mrp": 1099,
+   "cover": {
+    "url": "/img/revamp-preview/before-city-wakes.webp",
+    "alt": "Before the City Wakes: Worn concept",
+    "view": "worn"
+   },
+   "hover": {
+    "url": "/img/revamp-preview/before-city-wakes.webp",
+    "alt": "Before the City Wakes: Full outfit · same image",
+    "view": "flat",
+    "sameImage": true
+   },
+   "frames": 3,
+   "availability": "batch-01"
+  }
+ ],
+ "nextCursor": null,
+ "total": 12,
+ "availability": {
+  "batch-01": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  }
+ },
+ "pricing": {
+  "currency": "INR",
+  "anyTwo": 1899,
+  "anyThree": 2499,
+  "rule": "lowest total of singles, pairs and trios"
+ }
+}

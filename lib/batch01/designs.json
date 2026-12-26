@@ -1,0 +1,2112 @@
+{
+ "villain-arc": {
+  "id": "villain-arc",
+  "sku": "ADRENL-B01-VILLAIN-ARC",
+  "name": "Villain Arc",
+  "tier": "Collectible",
+  "batch": "batch-01",
+  "description": "A solitary figure set among stars above a dictionary-style definition.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 1399,
+  "mrp": 1599,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Villain Arc: Worn concept",
+    "url": "/img/revamp-preview/villain-arc.webp",
+    "kind": "worn",
+    "side": null,
+    "role": "cover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn concept"
+   },
+   {
+    "view": "flat",
+    "image": 0,
+    "label": "Full outfit · same image"
+   },
+   {
+    "view": "detail",
+    "image": 0,
+    "label": "Print crop · same image"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "still-moving",
+    "name": "Still Moving",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/revamp-preview/still-moving.webp",
+     "alt": "Still Moving: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/still-moving.webp",
+     "alt": "Still Moving: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "molten": {
+  "id": "molten",
+  "sku": "ADRENL-B01-MOLTEN",
+  "name": "Molten",
+  "tier": "Signature",
+  "batch": "batch-01",
+  "description": "A lone boat crosses a lake of fire.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 1049,
+  "mrp": 1299,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Molten: Worn back concept",
+    "url": "/img/lab/molten/back.webp",
+    "kind": "worn",
+    "side": "back",
+    "role": "cover"
+   },
+   {
+    "alt": "Molten: Worn front concept",
+    "url": "/img/lab/molten/front.webp",
+    "kind": "worn",
+    "side": "front",
+    "role": "hover"
+   },
+   {
+    "alt": "Molten: Flat garment concept",
+    "url": "/img/revamp-preview/pilot/molten-back-plate.webp",
+    "kind": "flat",
+    "side": "back",
+    "role": "detail"
+   },
+   {
+    "alt": "Molten: Flat front concept",
+    "url": "/img/revamp-preview/pilot/molten-front-plate.webp",
+    "kind": "flat",
+    "side": "front",
+    "role": "detail"
+   },
+   {
+    "alt": "Molten: Artwork study",
+    "url": "/img/lab/molten/close.jpg",
+    "kind": "artwork",
+    "side": null,
+    "role": "detail"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn back concept"
+   },
+   {
+    "view": "worn",
+    "image": 1,
+    "label": "Worn front concept"
+   },
+   {
+    "view": "flat",
+    "image": 2,
+    "label": "Flat garment concept"
+   },
+   {
+    "view": "flat",
+    "image": 3,
+    "label": "Flat front concept"
+   },
+   {
+    "view": "flat",
+    "image": 4,
+    "label": "Artwork study"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "still-moving",
+    "name": "Still Moving",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/revamp-preview/still-moving.webp",
+     "alt": "Still Moving: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/still-moving.webp",
+     "alt": "Still Moving: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "ridge": {
+  "id": "ridge",
+  "sku": "ADRENL-B01-RIDGE",
+  "name": "Ridge",
+  "tier": "Core",
+  "batch": "batch-01",
+  "description": "Fine lines trace an unbroken mountain range across the shoulder blades.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 849,
+  "mrp": 1099,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Ridge: Back concept",
+    "url": "/img/lab/ridge/back.webp",
+    "kind": "worn",
+    "side": "back",
+    "role": "cover"
+   },
+   {
+    "alt": "Ridge: Front concept",
+    "url": "/img/lab/ridge/front.webp",
+    "kind": "worn",
+    "side": "front",
+    "role": "hover"
+   },
+   {
+    "alt": "Ridge: Artwork study",
+    "url": "/img/ridge-art.webp",
+    "kind": "artwork",
+    "side": null,
+    "role": "detail"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Back concept"
+   },
+   {
+    "view": "worn",
+    "image": 1,
+    "label": "Front concept"
+   },
+   {
+    "view": "flat",
+    "image": 2,
+    "label": "Artwork study"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "still-moving",
+    "name": "Still Moving",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/revamp-preview/still-moving.webp",
+     "alt": "Still Moving: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/still-moving.webp",
+     "alt": "Still Moving: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "gravity": {
+  "id": "gravity",
+  "sku": "ADRENL-B01-GRAVITY",
+  "name": "Gravity",
+  "tier": "Collectible",
+  "batch": "batch-01",
+  "description": "White lines bend around a hollow centre beneath lilac lettering.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 1349,
+  "mrp": 1599,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Gravity: Worn concept",
+    "url": "/img/revamp-preview/gravity.webp",
+    "kind": "worn",
+    "side": null,
+    "role": "cover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn concept"
+   },
+   {
+    "view": "flat",
+    "image": 0,
+    "label": "Full outfit · same image"
+   },
+   {
+    "view": "detail",
+    "image": 0,
+    "label": "Print crop · same image"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "still-moving",
+    "name": "Still Moving",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/revamp-preview/still-moving.webp",
+     "alt": "Still Moving: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/still-moving.webp",
+     "alt": "Still Moving: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "still-moving": {
+  "id": "still-moving",
+  "sku": "ADRENL-B01-STILL-MOVING",
+  "name": "Still Moving",
+  "tier": "Signature",
+  "batch": "batch-01",
+  "description": "Blue and white lettering curls into a breaking wave.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 1049,
+  "mrp": 1299,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Still Moving: Worn concept",
+    "url": "/img/revamp-preview/still-moving.webp",
+    "kind": "worn",
+    "side": null,
+    "role": "cover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn concept"
+   },
+   {
+    "view": "flat",
+    "image": 0,
+    "label": "Full outfit · same image"
+   },
+   {
+    "view": "detail",
+    "image": 0,
+    "label": "Print crop · same image"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "explore": {
+  "id": "explore",
+  "sku": "ADRENL-B01-EXPLORE",
+  "name": "Explore the Unknown",
+  "tier": "Core",
+  "batch": "batch-01",
+  "description": "Three narrow panels frame a mountain pass in ochre and cream.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 999,
+  "mrp": 1099,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Explore the Unknown: Worn concept",
+    "url": "/img/revamp-preview/explore.webp",
+    "kind": "worn",
+    "side": null,
+    "role": "cover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn concept"
+   },
+   {
+    "view": "flat",
+    "image": 0,
+    "label": "Full outfit · same image"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "summit": {
+  "id": "summit",
+  "sku": "ADRENL-B01-SUMMIT",
+  "name": "Summit",
+  "tier": "Core",
+  "batch": "batch-01",
+  "description": "A snow line in cold blue, with the ADRENL wordmark just above the peak.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 899,
+  "mrp": 1099,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Summit: Back concept",
+    "url": "/img/lab/summit/back.webp",
+    "kind": "worn",
+    "side": "back",
+    "role": "cover"
+   },
+   {
+    "alt": "Summit: Front concept",
+    "url": "/img/lab/summit/front.webp",
+    "kind": "worn",
+    "side": "front",
+    "role": "hover"
+   },
+   {
+    "alt": "Summit: Artwork study",
+    "url": "/img/lab/summit/close.jpg",
+    "kind": "artwork",
+    "side": null,
+    "role": "detail"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Back concept"
+   },
+   {
+    "view": "worn",
+    "image": 1,
+    "label": "Front concept"
+   },
+   {
+    "view": "flat",
+    "image": 2,
+    "label": "Artwork study"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "risk": {
+  "id": "risk",
+  "sku": "ADRENL-B01-RISK",
+  "name": "No Story Without Risk",
+  "tier": "Core",
+  "batch": "batch-01",
+  "description": "A single orange line breaks through the lettering and runs down the back.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 899,
+  "mrp": 1099,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "No Story Without Risk: Worn concept",
+    "url": "/img/revamp-preview/risk.webp",
+    "kind": "worn",
+    "side": null,
+    "role": "cover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn concept"
+   },
+   {
+    "view": "flat",
+    "image": 0,
+    "label": "Full outfit · same image"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "air": {
+  "id": "air",
+  "sku": "ADRENL-B01-AIR",
+  "name": "AIR",
+  "tier": "Core",
+  "batch": "batch-01",
+  "description": "Fine gold lines sweep around the letters, leaving the black of the tee to form AIR.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 899,
+  "mrp": 1099,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "AIR: Worn back concept",
+    "url": "/img/revamp-preview/air.webp",
+    "kind": "worn",
+    "side": "back",
+    "role": "cover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn back concept"
+   },
+   {
+    "view": "detail",
+    "image": 0,
+    "label": "Print crop · same image"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "long-way-club": {
+  "id": "long-way-club",
+  "sku": "ADRENL-B01-LONG-WAY-CLUB",
+  "name": "The Long Way Club",
+  "tier": "Core",
+  "batch": "batch-01",
+  "description": "Flowing lettering and an arrow framed by layered mountain relief. Worn concept uses the original artwork; finished garment photography remains pending.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 899,
+  "mrp": 1099,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "The Long Way Club: Worn studio concept",
+    "url": "/img/revamp-preview/long-way-club-worn.webp",
+    "kind": "worn",
+    "side": null,
+    "role": "cover"
+   },
+   {
+    "alt": "The Long Way Club: Original artwork proof",
+    "url": "/img/revamp-preview/long-way-club.webp",
+    "kind": "artwork",
+    "side": null,
+    "role": "hover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn studio concept"
+   },
+   {
+    "view": "flat",
+    "image": 1,
+    "label": "Original artwork proof"
+   },
+   {
+    "view": "detail",
+    "image": 0,
+    "label": "Print crop · same concept"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "win-in-silence": {
+  "id": "win-in-silence",
+  "sku": "ADRENL-B01-WIN-IN-SILENCE",
+  "name": "Win in Silence",
+  "tier": "Signature",
+  "batch": "batch-01",
+  "description": "A warrior silhouette interrupts bold WIN lettering, with a restrained red accent.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 1099,
+  "mrp": 1299,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Win in Silence: Worn concept",
+    "url": "/img/revamp-preview/win-in-silence.webp",
+    "kind": "worn",
+    "side": null,
+    "role": "cover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn concept"
+   },
+   {
+    "view": "flat",
+    "image": 0,
+    "label": "Full outfit · same image"
+   },
+   {
+    "view": "detail",
+    "image": 0,
+    "label": "Print crop · same image"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ },
+ "before-city-wakes": {
+  "id": "before-city-wakes",
+  "sku": "ADRENL-B01-BEFORE-CITY-WAKES",
+  "name": "Before the City Wakes",
+  "tier": "Core",
+  "batch": "batch-01",
+  "description": "A single illuminated office window stands out against the dark city facade.",
+  "fabric": "240 GSM cotton French terry",
+  "fit": "Oversized fit",
+  "colour": "Black",
+  "price": 849,
+  "mrp": 1099,
+  "currency": "INR",
+  "sizes": [
+   {
+    "size": "S",
+    "label": "S",
+    "chest": 40,
+    "half": 20,
+    "length": 27.5,
+    "shoulder": 17.25
+   },
+   {
+    "size": "M",
+    "label": "M",
+    "chest": 42,
+    "half": 21,
+    "length": 28,
+    "shoulder": 18
+   },
+   {
+    "size": "L",
+    "label": "L",
+    "chest": 44,
+    "half": 22,
+    "length": 28.5,
+    "shoulder": 18.75
+   },
+   {
+    "size": "XL",
+    "label": "XL",
+    "chest": 46,
+    "half": 23,
+    "length": 29,
+    "shoulder": 19.5
+   },
+   {
+    "size": "XXL",
+    "label": "2XL",
+    "chest": 48,
+    "half": 24,
+    "length": 29.5,
+    "shoulder": 20.25
+   }
+  ],
+  "sizeUnit": "in",
+  "images": [
+   {
+    "alt": "Before the City Wakes: Worn concept",
+    "url": "/img/revamp-preview/before-city-wakes.webp",
+    "kind": "worn",
+    "side": null,
+    "role": "cover"
+   }
+  ],
+  "frames": [
+   {
+    "view": "worn",
+    "image": 0,
+    "label": "Worn concept"
+   },
+   {
+    "view": "flat",
+    "image": 0,
+    "label": "Full outfit · same image"
+   },
+   {
+    "view": "detail",
+    "image": 0,
+    "label": "Print crop · same image"
+   }
+  ],
+  "availability": {
+   "scope": "batch",
+   "cap": 500,
+   "remaining": null,
+   "status": "unknown"
+  },
+  "related": [
+   {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "price": 1399,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/villain-arc.webp",
+     "alt": "Villain Arc: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "price": 1049,
+    "mrp": 1299,
+    "cover": {
+     "url": "/img/lab/molten/back.webp",
+     "alt": "Molten: Worn back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/molten/front.webp",
+     "alt": "Molten: Worn front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 5,
+    "availability": "batch-01"
+   },
+   {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "price": 849,
+    "mrp": 1099,
+    "cover": {
+     "url": "/img/lab/ridge/back.webp",
+     "alt": "Ridge: Back concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/lab/ridge/front.webp",
+     "alt": "Ridge: Front concept",
+     "view": "worn",
+     "sameImage": false
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   },
+   {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "price": 1349,
+    "mrp": 1599,
+    "cover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Worn concept",
+     "view": "worn"
+    },
+    "hover": {
+     "url": "/img/revamp-preview/gravity.webp",
+     "alt": "Gravity: Full outfit · same image",
+     "view": "flat",
+     "sameImage": true
+    },
+    "frames": 3,
+    "availability": "batch-01"
+   }
+  ]
+ }
+}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { POLICIES, SITE } from '@/lib/data';
-const BATCH_SLUGS = ['air', 'before-city-wakes', 'explore', 'gravity', 'long-way-club', 'molten', 'ridge', 'risk', 'still-moving', 'summit', 'villain-arc', 'win-in-silence'];
+import COLLECTION from '@/lib/batch01/collection.json';
+const BATCH_SLUGS = COLLECTION.items.map((p) => p.id).sort();
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE.url}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },

@@ -1,2 +1,22 @@
+import { describe, getCollection } from '@/lib/batch01/api';
+import { STORE_OPEN } from '@/lib/store';
+
 export const dynamic = 'force-static';
-export function GET() { return new Response("# ADRENL Batch 01\n\n> Twelve oversized graphic tees in 240 GSM cotton French terry. One shared edition of 500 pieces, numbered after quality control.\n\n## Collection\n- [Villain Arc](https://adrenl.com/tees/villain-arc): Collectible; A solitary figure set among stars above a dictionary-style definition. INR 1399.\n- [Molten](https://adrenl.com/tees/molten): Signature; A lone boat crosses a lake of fire. INR 1049.\n- [Ridge](https://adrenl.com/tees/ridge): Core; Fine lines trace an unbroken mountain range across the shoulder blades. INR 849.\n- [Gravity](https://adrenl.com/tees/gravity): Collectible; White lines bend around a hollow centre beneath lilac lettering. INR 1349.\n- [Still Moving](https://adrenl.com/tees/still-moving): Signature; Blue and white lettering curls into a breaking wave. INR 1049.\n- [Explore the Unknown](https://adrenl.com/tees/explore): Core; Three narrow panels frame a mountain pass in ochre and cream. INR 999.\n- [Summit](https://adrenl.com/tees/summit): Core; A snow line in cold blue, with the ADRENL wordmark just above the peak. INR 899.\n- [No Story Without Risk](https://adrenl.com/tees/risk): Core; A single orange line breaks through the lettering and runs down the back. INR 899.\n- [AIR](https://adrenl.com/tees/air): Core; Fine gold lines sweep around the letters, leaving the black of the tee to form AIR. INR 899.\n- [The Long Way Club](https://adrenl.com/tees/long-way-club): Core; Flowing lettering and an arrow framed by layered mountain relief. Worn concept uses the original artwork; finished garment photography remains pending. INR 899.\n- [Win in Silence](https://adrenl.com/tees/win-in-silence): Signature; A warrior silhouette interrupts bold WIN lettering, with a restrained red accent. INR 1099.\n- [Before the City Wakes](https://adrenl.com/tees/before-city-wakes): Core; A single illuminated office window stands out against the dark city facade. INR 849.\n\n## Pages\n- [Collection](https://adrenl.com/)\n- [Shipping](https://adrenl.com/shipping)\n- [Exchanges](https://adrenl.com/refunds)\n\nDraft for launch after canonical routes, final images, actual availability and verified policies are published.\n\nOnline orders are not open yet. Inventory count illustration is not real-time sales.\n", {headers:{'content-type':'text/plain; charset=utf-8'}}); }
+export const revalidate = 60;
+export async function GET() {
+  const { items } = await getCollection();
+  const tees = items.map((p) => `- [${p.name}](https://adrenl.com/tees/${p.id}): ${p.tier}; ${describe(p.id) ?? ''} INR ${p.price}.`).join('\n');
+  const body = `# ADRENL Batch 01
+
+> Twelve oversized graphic tees in 240 GSM cotton French terry. One shared edition of 500 pieces, numbered after quality control.
+
+## Collection
+${tees}
+
+## Pages
+- [Collection](https://adrenl.com/)
+- [Shipping](https://adrenl.com/shipping)
+- [Exchanges](https://adrenl.com/refunds)
+${STORE_OPEN ? '' : '\nOnline orders are not open yet.\n'}`;
+  return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+}

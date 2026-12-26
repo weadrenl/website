@@ -1,128 +1,100 @@
 // Run: npm test   (node --test lib/offers.test.ts; Node 23.6+ strips the types itself)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { priceBag, setSaving, SET, ANY_TWO_PRICE, type PriceLine } from './offers.ts';
+import { readFileSync } from 'node:fs';
+import { priceBag, ANY_TWO, ANY_THREE, OFFER_TEES, type PriceLine } from './offers.ts';
 
-const S = 899, M = 1099, I = 899; // SUMMIT, MOLTEN, ICEFALL
-const line = (id: string, price: number, size = 'M', qty = 1): PriceLine => ({ id, price, size, qty });
-const summit = (size = 'M', qty = 1) => line('summit', S, size, qty);
-const molten = (size = 'M', qty = 1) => line('molten', M, size, qty);
-const icefall = (size = 'M', qty = 1) => line('icefall', I, size, qty);
-/** What a pair of tees at these two prices saves: the pair pays ANY_TWO_PRICE. */
-const pct = (n: number) => n - ANY_TWO_PRICE;
-const off = (lines: PriceLine[]) => Object.fromEntries(priceBag(lines).savings.map((s) => [s.label, s.amount]));
+// The approved Batch 01 prices (2026-12-26), written out here on purpose: a wrong number in the data must fail a test.
+const PRICE: Record<string, number> = {
+  ridge: 849, 'before-city-wakes': 849, summit: 899, risk: 899, air: 899, 'long-way-club': 899, explore: 999,
+  molten: 1049, 'still-moving': 1049, 'win-in-silence': 1099, gravity: 1349, 'villain-arc': 1399,
+};
+const IDS = Object.keys(PRICE);
+const line = (id: string, qty = 1, size = 'M'): PriceLine => ({ id, price: PRICE[id], size, qty });
+const total = (...ids: string[]) => priceBag(ids.map((id) => line(id))).total;
 
-test('the brief’s examples', () => {
-  assert.equal(ANY_TWO_PRICE, 1649);
-  const si = priceBag([summit(), icefall()]);
-  assert.deepEqual([si.subtotal, si.discount, si.total], [1798, 149, 1649]);
-  const sm = priceBag([summit(), molten()]);
-  assert.deepEqual([sm.subtotal, sm.discount, sm.total], [1998, 349, 1649]);
-  assert.deepEqual(off([summit(), icefall()]), { 'Buy any 2': 149 });
+/** The lowest total by trying every way to split the tees into singles, pairs and trios. Slow and obvious, to check the fast one. */
+function brute(prices: number[]): number {
+  if (!prices.length) return 0;
+  const [a, ...r] = prices;
+  let best = a + brute(r);
+  for (let i = 0; i < r.length; i++) {
+    const r1 = r.filter((_, k) => k !== i);
+    best = Math.min(best, ANY_TWO.price + brute(r1));
+    for (let j = i; j < r1.length; j++) best = Math.min(best, ANY_THREE.price + brute(r1.filter((_, k) => k !== j)));
+  }
+  return best;
+}
+/** Every multiset of n designs, repeats included. */
+function* combos(n: number, from = 0): Generator<string[]> {
+  if (!n) { yield []; return; }
+  for (let i = from; i < IDS.length; i++) for (const rest of combos(n - 1, i)) yield [IDS[i], ...rest];
+}
+
+test('the offer list is the twelve Batch 01 designs', () => {
+  assert.deepEqual([...OFFER_TEES].sort(), [...IDS].sort());
+  assert.deepEqual([ANY_TWO.price, ANY_THREE.price], [1899, 2499]);
 });
 
-test('one tee pays full price and is nudged', () => {
-  const t = priceBag([molten()]);
-  assert.deepEqual([t.discount, t.total, t.nudge], [0, M, 'Add 1 more: any 2 for Rs 1,649']);
+test('every single, pair, trio and four, repeats included, is the lowest valid total', () => {
+  const seen: number[] = [];
+  for (const n of [1, 2, 3, 4]) {
+    let count = 0;
+    for (const ids of combos(n)) {
+      const t = priceBag(ids.map((id) => line(id)));
+      assert.equal(t.total, brute(ids.map((id) => PRICE[id])), ids.join(' + '));
+      assert.ok(t.total <= t.subtotal);
+      count++;
+    }
+    seen.push(count);
+  }
+  assert.deepEqual(seen, [12, 78, 364, 1365]);
 });
 
-test('two tees: the same design twice, mixed sizes, two designs', () => {
-  assert.equal(priceBag([summit('M', 2)]).total, ANY_TWO_PRICE);
-  assert.equal(priceBag([summit('S'), summit('XXL')]).total, ANY_TWO_PRICE);
-  assert.equal(priceBag([summit('S'), summit('XXL')]).nudge, '');
-  const two = priceBag([summit('S'), molten('L')]);
-  assert.equal(two.total, ANY_TWO_PRICE);
-  assert.equal(two.nudge, 'Add 1 more design for the Set price');
+test('five to eight tees: a spread of bags against the slow way', () => {
+  let seed = 7;
+  const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  for (const [n, times] of [[5, 300], [6, 150], [7, 40], [8, 8]]) for (let k = 0; k < times; k++) {
+    const ids = Array.from({ length: n }, () => IDS[rnd(IDS.length)]);
+    assert.equal(total(...ids), brute(ids.map((id) => PRICE[id])), ids.join(' + '));
+  }
 });
 
-test('three tees: all different is a set; two alike plus one is a pair plus one', () => {
-  const set = priceBag([summit('S'), molten('XL'), icefall('XXL')]);
-  assert.deepEqual([set.total, set.sets, set.pairs, set.discount], [SET.price, 1, 0, S + M + I - SET.price]);
-  assert.deepEqual(off([summit(), molten(), icefall()]), { Set: 698 });
-  // MOLTEN, MOLTEN, SUMMIT: the two MOLTEN are the pair, SUMMIT (the cheapest) pays full price.
-  const t = priceBag([molten('M', 2), summit()]);
-  assert.equal(t.discount, pct(2 * M));
-  assert.equal(t.total, ANY_TWO_PRICE + S);
+test('worked examples', () => {
+  assert.equal(total('villain-arc', 'gravity'), 1899);
+  assert.equal(total('villain-arc', 'gravity', 'ridge'), 2499); // 3,597 apart
+  assert.equal(total('ridge', 'ridge'), 1698); // a pair would cost more, so two singles
+  assert.equal(total('ridge', 'ridge', 'ridge'), 2499); // 2,547 apart
+  assert.equal(total('ridge', 'ridge', 'villain-arc', 'gravity'), 2499 + 849); // a trio and the cheapest one
+  assert.equal(total('villain-arc', 'villain-arc', 'gravity', 'gravity'), 1899 * 2); // two pairs beat a trio and a single
 });
 
-test('four tees: a set plus one at full price, or two pairs', () => {
-  const a = priceBag([summit(), molten(), icefall(), molten('L')]);
-  assert.deepEqual([a.sets, a.pairs, a.total], [1, 0, SET.price + M]);
-  const b = priceBag([summit('M', 2), icefall('M', 2)]);
-  assert.deepEqual([b.sets, b.pairs, b.total], [0, 2, 2 * ANY_TWO_PRICE]);
-});
-
-test('five tees: a set plus a pair, each its own line', () => {
-  const t = priceBag([summit('M', 2), molten('M', 2), icefall()]);
-  assert.deepEqual([t.sets, t.pairs], [1, 1]);
-  assert.equal(t.total, SET.price + ANY_TWO_PRICE);
-  assert.deepEqual(off([summit('M', 2), molten('M', 2), icefall()]), { Set: 698, 'Buy any 2': pct(S + M) });
-  assert.equal(t.label, 'Set + Buy any 2');
-});
-
-test('six tees: two full sets', () => {
-  const t = priceBag([summit('M'), summit('L'), molten('M', 2), icefall('S'), icefall('XL')]);
-  assert.deepEqual([t.sets, t.pairs, t.total], [2, 0, 2 * SET.price]);
-});
-
-test('the best price, never stacked: the set beats pairs on three different tees', () => {
-  const t = priceBag([summit(), molten(), icefall()]);
-  const asPairs = S + M + I - pct(M + S);
-  assert.ok(t.total < asPairs);
-  assert.equal(t.discount, S + M + I - SET.price); // no pair discount on top of the set
-});
-
-test('tees outside the drop are never discounted or paired', () => {
-  const t = priceBag([summit(), line('ridge', 799)]);
-  assert.equal(t.total, S + 799);
-  assert.equal(priceBag([summit(), molten(), icefall(), line('ridge', 799)]).total, SET.price + 799);
-});
-
-test('order of lines never changes the total', () => {
-  const a = [summit('S'), molten('L'), icefall('M'), molten('XL'), summit('L', 2)];
+test('a quantity is the same as that many lines, and order and size never matter', () => {
+  assert.equal(priceBag([line('molten', 3)]).total, total('molten', 'molten', 'molten'));
+  assert.equal(priceBag([line('molten', 1, 'S'), line('molten', 2, 'XXL')]).total, 2499);
+  const a = [line('air', 2), line('gravity'), line('ridge', 1, 'S')];
   assert.equal(priceBag(a).total, priceBag([...a].reverse()).total);
 });
 
-test('an exchange swaps the size only and never changes the price paid', () => {
-  assert.equal(priceBag([summit('L'), molten('L'), icefall('S')]).total, priceBag([summit('M'), molten('L'), icefall('S')]).total);
-  assert.equal(priceBag([summit('L'), molten('S')]).total, priceBag([summit('M'), molten('S')]).total);
-});
-
-test('the set tile saving matches what the bag takes off', () => {
-  const s = setSaving({ summit: S, molten: M, icefall: I });
-  assert.deepEqual([s.separate, s.saving], [2897, 698]);
-  assert.equal(s.saving, priceBag([summit(), molten(), icefall()]).discount);
-});
-
-test('quantity 0 or junk counts as nothing; total never goes below shipping', () => {
-  const t = priceBag([line('summit', S, 'M', 0)], 40);
-  assert.deepEqual([t.subtotal, t.total], [0, 40]);
-});
-
-// The bag, the amount sent to Zoho and the order confirmation must agree.
-// The site's bag and checkout show priceBag(bag lines).total. The backend rebuilds the lines from its own prices and sends
-// priceBag(lines).total to Zoho as the amount, storing discount and shipping with it. The confirmation lists the lines, the
-// discount and the shipping, and shows the stored amount: those parts must add up to that amount.
-test('bag total = payment amount = confirmation lines, for many bags', async () => {
-  const { readFileSync } = await import('node:fs');
-  const server = readFileSync(new URL('../../pay/src/server.mjs', import.meta.url), 'utf8');
-  assert.match(server, /import \{ priceBag \} from '\.\.\/\.\.\/adrenl-website\/lib\/offers\.ts'/);
-  assert.match(server, /totals = priceBag\(items, shipping\), amount = totals\.total/);
-
-  const catalogue: Record<string, number> = { summit: S, molten: M, icefall: I, ridge: 799 };
-  const ids = Object.keys(catalogue), sizes = ['S', 'M', 'L', 'XL', 'XXL'];
-  let seed = 7;
-  const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
-  for (let k = 0; k < 800; k++) {
-    const bag: PriceLine[] = Array.from({ length: 1 + rnd(5) }, () => { const id = ids[rnd(4)]; return { id, size: sizes[rnd(5)], price: catalogue[id], qty: 1 + rnd(3) }; });
-    const shipping = rnd(2) * 60;
-    const site = priceBag(bag, shipping);
-    // The backend never trusts the browser's prices: it looks them up again.
-    const server = priceBag(bag.map((l) => ({ ...l, price: catalogue[l.id] })), shipping);
-    assert.equal(server.total, site.total);
-    const confirmation = bag.reduce((s, l) => s + l.price * l.qty, 0) - server.savings.reduce((s, x) => s + x.amount, 0) + shipping;
-    assert.equal(confirmation, server.total);
-    assert.equal(server.discount, server.savings.reduce((s, x) => s + x.amount, 0));
-    assert.ok(server.total >= shipping);
+test('the lines shown add up to the total, and each saving is its own line', () => {
+  for (const n of [2, 3, 4]) for (const ids of combos(n)) {
+    const t = priceBag(ids.map((id) => line(id)), 60);
+    assert.equal(t.discount, t.savings.reduce((s, x) => s + x.amount, 0));
+    assert.ok(t.savings.every((x) => x.amount > 0));
+    assert.equal(t.subtotal - t.discount + 60, t.total);
   }
+  const five = priceBag(['villain-arc', 'villain-arc', 'gravity', 'gravity', 'gravity'].map((id) => line(id)));
+  assert.deepEqual([five.trios, five.pairs, five.label], [1, 1, 'Any 3 + Any 2']);
+});
+
+test('tees outside the batch are never discounted; quantity 0 or junk counts as nothing', () => {
+  const icefall = { id: 'icefall', price: 899, size: 'M', qty: 2 };
+  assert.equal(priceBag([icefall, line('villain-arc')]).discount, 0);
+  assert.deepEqual([priceBag([line('ridge', 0)], 40).subtotal, priceBag([line('ridge', 0)], 40).total], [0, 40]);
+});
+
+test('the backend charges with this function and no other', () => {
+  const server = readFileSync(new URL('../../pay/src/server.mjs', import.meta.url), 'utf8');
+  assert.match(server, /import \{[^}]*\bpriceBag\b[^}]*\} from '\.\.\/\.\.\/adrenl-website\/lib\/offers\.ts'/);
+  assert.doesNotMatch(server, /1899|2499/);
 });

@@ -54,7 +54,7 @@ export function CheckoutPage() {
   let main;
   if (!ready || user === undefined) main = <div className="state"><span className="spin" aria-hidden="true" /></div>;
   else if (!cat.open) main = <div className="co-card co-msg"><h1 className="form-t">Checkout opens {SITE.dropLabel}.</h1><p className="form-p">Your bag is saved on this device until then.</p><a className="btn" href="/">Back to the shop</a></div>;
-  else if (!bag.length && !paying) main = <div className="co-card co-msg"><h1 className="form-t">Your bag is empty.</h1><p className="form-p">Pick a tee first, then come back here.</p><a className="btn" href="/#lineup">See the tees</a></div>;
+  else if (!bag.length && !paying) main = <div className="co-card co-msg"><h1 className="form-t">Your bag is empty.</h1><p className="form-p">Pick a tee first, then come back here.</p><a className="btn" href="/#collection">See the tees</a></div>;
   else if (!canCheckout && !paying) main = <div className="co-card co-msg"><h1 className="form-t">Checkout for {[...new Set(waiting)].join(', ')} opens with the drop.</h1><p className="form-p">Your bag is saved on this device until then. Nothing is reserved or charged.</p><a className="btn" href="/">Back to the shop</a></div>;
   else if (paying) main = (
     <div className="co-card state" role="status" aria-live="polite">

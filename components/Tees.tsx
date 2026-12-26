@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { img } from '@/lib/assets';
 import { DROP, SIZE_CHART, cm, sizeLabel, teeFront, teeThumb, type Tee } from '@/lib/designs';
-import { ANY_TWO, ANY_TWO_PRICE, SET, setSaving } from '@/lib/offers';
+import { ANY_THREE, ANY_TWO } from '@/lib/offers';
 import { track } from '@/lib/track';
 import { useStore } from './Store';
 import { useChrome } from './Chrome';
@@ -114,95 +114,27 @@ export function SizeChips({ sizes, value, onPick, label, alert = false }: { size
   );
 }
 
-/** "Buy any 2 for Rs 1,649  ·  The Set Rs 2,199", or the part that runs. '' when neither does. */
+/** "Any 2 for ₹1,899  ·  Any 3 for ₹2,499". '' while the store is closed. */
 export function offerLine() {
-  if (!STORE_OPEN) return '';
-  return [
-    ANY_TWO_PRICE > 0 ? `${ANY_TWO.name} for ${rupee(ANY_TWO_PRICE)}` : '',
-    SET.price > 0 ? `The ${SET.short} ${rupee(SET.price)}` : '',
-  ].filter(Boolean).join('  ·  ');
+  return STORE_OPEN ? [ANY_TWO, ANY_THREE].map((o) => `${o.name} for ${rupee(o.price)}`).join('  ·  ') : '';
 }
 
-/**
- * The two offers side by side (stacked on a phone): Buy any 2, and the Set with its three tees and one button.
- * `pick` is where "Pick two" goes: the lineup on the home page.
- */
-export function Offers({ size, pick }: { size?: string | null; pick: string }) {
+/** The two offers side by side (stacked on a phone). `pick` is where "Pick" goes: the lineup on the home page. */
+export function Offers({ pick }: { size?: string | null; pick: string }) {
   const { items } = useStore();
-  const [open, setOpen] = useState(false);
-  const s = setSaving(Object.fromEntries(items.map((p) => [p.id, p.price])));
-  const three = DROP.filter((t) => items.some((p) => p.id === t.slug));
-  // Savings against the list price (MRP) the shop backend holds, the same crossed-out numbers the cards show.
-  const mrps = three.map((t) => { const p = items.find((x) => x.id === t.slug)!; return p.mrp ?? p.price; }).sort((a, b) => b - a);
-  const setMrp = mrps.reduce((a, b) => a + b, 0), setOff = Math.max(0, setMrp - SET.price);
-  const pairOff = mrps.length >= 2 ? Math.max(0, mrps[0] + mrps[1] - ANY_TWO_PRICE) : 0;
-  if (!STORE_OPEN || (ANY_TWO_PRICE <= 0 && SET.price <= 0)) return null;
+  if (!STORE_OPEN) return null;
   return (
     <section className="offers" id="offers" aria-label="Offers">
-      {ANY_TWO_PRICE > 0 && (
-        <div className="ot ot-two" data-reveal>
+      {([[ANY_TWO, 2], [ANY_THREE, 3]] as const).map(([o, n]) => (
+        <div key={o.name} className="ot" data-reveal>
           <div className="ot-pics ot-fan" aria-hidden="true">
-            {three.map((t) => <figure key={t.slug} className="frame"><img className="cut" src={img(teeThumb(t))} width={512} height={1024} alt="" loading="lazy" decoding="async" /></figure>)}
+            {items.slice(0, n).map((p) => <figure key={p.id} className="frame"><img className="cut" src={img(p.thumb)} width={512} height={1024} alt="" loading="lazy" decoding="async" /></figure>)}
           </div>
-          <h2 className="ot-big">{ANY_TWO.name}</h2>
-          <p className="ot-price"><span className="sp">{rupee(ANY_TWO_PRICE)}</span> <span className="ot-for">for any two</span></p>
-          {pairOff > 0 && <p className="ot-save"><i aria-hidden="true" />Save up to <CountUp to={pairOff} /> on MRP</p>}
-          <a className="btn btn-line btn-shine" href={pick} data-track="offer_click" data-track-props='{"offer":"any_two"}'>Pick two</a>
+          <h2 className="ot-big">{o.name}</h2>
+          <p className="ot-price"><span className="sp">{rupee(o.price)}</span></p>
+          <a className="btn btn-line btn-shine" href={pick} data-track="offer_click" data-track-props={JSON.stringify({ offer: o.name })}>Pick {n}</a>
         </div>
-      )}
-      {SET.price > 0 && s.saving > 0 && three.length === SET.designs.length && (
-        <div className="ot ot-set" data-reveal>
-          <div className="ot-pics" aria-hidden="true">
-            {three.map((t) => <figure key={t.slug} className="frame"><img className="cut" src={img(teeThumb(t))} width={512} height={1024} alt="" loading="lazy" decoding="async" /></figure>)}
-          </div>
-          <h2 className="ot-big">{SET.name}</h2>
-          <p className="ot-price">{setMrp > s.price && <s className="mrp">{rupee(setMrp)}</s>} <span className="sp">{rupee(s.price)}</span>{setOff > 0 && <em className="off">{Math.round((setOff / setMrp) * 100)}% off</em>}</p>
-          {setOff > 0 && <p className="ot-save"><i aria-hidden="true" />Save <CountUp to={setOff} /> on MRP</p>}
-          <button className="btn btn-shine" onClick={() => { setOpen(true); track('set_open'); }}>Get the set</button>
-          <SetSheet open={open} onClose={() => setOpen(false)} size={size ?? null} />
-        </div>
-      )}
+      ))}
     </section>
-  );
-}
-
-/** Pick a size for each of the three, then one button adds all three. */
-function SetSheet({ open, onClose, size }: { open: boolean; onClose: () => void; size: string | null }) {
-  const { items, addMany } = useStore();
-  const { showAdded } = useChrome();
-  const set = DROP.map((t) => items.find((p) => p.id === t.slug)).filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const [sizes, setSizes] = useState<Record<string, string | null>>({});
-  const [warn, setWarn] = useState('');
-  const [guide, setGuide] = useState(false);
-  const pick = (id: string) => sizes[id] ?? size;
-  const add = () => {
-    const missing = set.filter((p) => !pick(p.id));
-    if (missing.length) return setWarn(`Pick a size for ${missing.map((p) => p.name).join(' and ')}`);
-    if (!addMany(set.map((p) => ({ p, size: pick(p.id)! })))) return setWarn('One order holds up to 10 tees');
-    track('add_set', { sizes: set.map((p) => `${p.id}:${pick(p.id)}`).join(',') });
-    setWarn(''); onClose();
-    showAdded({ id: set[0].id, size: pick(set[0].id)!, at: Date.now() });
-  };
-  return (
-    <>
-      <Modal open={open && !guide} onClose={onClose} label={SET.name} sheet>
-        <div className="guide set-sheet">
-          <div className="modal-top"><span className="eyebrow">{SET.name}</span><button className="x" onClick={onClose}>Close</button></div>
-          {set.map((p) => (
-            <div key={p.id} className="set-row">
-              <img src={img(p.thumb)} width={64} height={128} alt="" />
-              <div>
-                <p><b>{p.name}</b></p>
-                <SizeChips sizes={p.sizes} value={pick(p.id)} label={`Size for ${p.name}`} onPick={(v) => { setSizes((x) => ({ ...x, [p.id]: v })); setWarn(''); }} />
-              </div>
-            </div>
-          ))}
-          <button type="button" className="tlink" onClick={() => setGuide(true)}>Size guide</button>
-          <p className={`warn ${warn ? 'show' : ''}`} role="alert">{warn}</p>
-          <button className="btn btn-wide" onClick={add}>Add all three <i className="sep">·</i> {rupee(SET.price)}</button>
-        </div>
-      </Modal>
-      <SizeSheet open={open && guide} onClose={() => setGuide(false)} />
-    </>
   );
 }

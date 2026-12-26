@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import type { Address, Order, SavedAddress, User } from '@/lib/catalog';
 import { api, ApiError } from '@/lib/api';
+import { sizeLabel } from '@/lib/designs';
 import { useStore } from './Store';
 import { rupee } from './hooks';
 import { Modal } from './Modal';
@@ -161,6 +162,7 @@ export function Delivery({ onPaying, onSignedOut }: { onPaying: () => void; onSi
   const [errs, setErrs] = useState<Errs>({});
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const once = useRef({ what: '', key: '' }); // the same bag and address sent twice (double tap, lost answer) is one order
   const set = (k: keyof Address) => (e: { target: { value: string } }) => {
     setF((x) => ({ ...x, [k]: k === 'pin' ? digits(e.target.value, 6) : e.target.value }));
     setErrs((x) => ({ ...x, [k]: undefined })); setErr('');
@@ -189,15 +191,18 @@ export function Delivery({ onPaying, onSignedOut }: { onPaying: () => void; onSi
     setBusy(true); setErr('');
     track('pay_click', { value: total, units, saved: !isNew });
     try {
-      const r = await api<{ order: string; url: string }>('/checkout', {
-        items: bag.map((i) => ({ id: i.id, size: i.size, qty: i.qty })), email: email.trim(),
-        ...(isNew ? { address: f } : { addressId: sel }), ...visitIds(),
-      });
+      const order = {
+        items: bag.map((i) => ({ id: i.id, size: i.size, qty: i.qty })), total, email: email.trim(), ...(isNew ? { address: f } : { addressId: sel }),
+      };
+      const what = JSON.stringify(order);
+      if (once.current.what !== what) once.current = { what, key: Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => (b % 36).toString(36)).join('') };
+      const r = await api<{ order: string; url: string }>('/checkout', { ...order, key: once.current.key, ...visitIds() });
       onPaying();
       window.location.assign(r.url);
     } catch (x) {
       track('pay_error', { msg: (x as Error).message });
       if (x instanceof ApiError && x.status === 401) return onSignedOut();
+      if (x instanceof ApiError && x.status > 0) once.current = { what: '', key: '' }; // answered with a no: the next try is a new order
       setErr((x as Error).message); setBusy(false);
     }
   };
@@ -276,14 +281,14 @@ export function Account({ open, onClose }: { open: boolean; onClose: () => void 
             <p className="acct-who"><b>{user.name}</b><span>{fmtPhone(user.phone)}</span></p>
             {err && <p className="warn show">{err}</p>}
             {orders === null && !err && <div className="state"><span className="spin" aria-hidden="true" /></div>}
-            {orders?.length === 0 && <p className="form-p">No orders yet. <a className="tlink" href="/#lineup" onClick={onClose}>See the tees</a></p>}
+            {orders?.length === 0 && <p className="form-p">No orders yet. <a className="tlink" href="/#collection" onClick={onClose}>See the tees</a></p>}
             {orders && orders.length > 0 && (
               <ul className="orders">
                 {orders.map((o) => (
                   <li key={o.id}>
                     <a href={`/order?id=${o.id}`}>
                       <span className="o-top"><b>{o.id}</b><i className={`badge s-${o.status}`}>{statusOf(o)}</i></span>
-                      <span>{o.items.map((i) => `${i.name} ${i.size}${i.qty > 1 ? ` ×${i.qty}` : ''}`).join(', ')}</span>
+                      <span>{o.items.map((i) => `${i.name} ${sizeLabel(i.size)}${i.qty > 1 ? ` ×${i.qty}` : ''}`).join(', ')}</span>
                       <span className="o-meta">{date(o.created)} <i className="sep">·</i> {rupee(o.amount)}</span>
                     </a>
                   </li>
