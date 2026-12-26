@@ -1,0 +1,213 @@
+{
+  "batchId": "batch-01",
+  "currency": "INR",
+  "totalEditionCap": 500,
+  "inventoryAuthority": "backend; no per-design caps or local reservations",
+  "status": "local preview mapping; actual backend SKUs must be reconciled prior to launch",
+  "items": [
+    {
+      "designId": "villain-arc",
+      "proposedSku": "ADRENL-B01-VILLAIN-ARC",
+      "canonicalUrl": "https://adrenl.com/tees/villain-arc",
+      "ogImage": "https://adrenl.com/edition-og/villain-arc.jpg",
+      "name": "Villain Arc",
+      "tier": "Collectible",
+      "price": 1399,
+      "mrp": 1599,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "molten",
+      "proposedSku": "ADRENL-B01-MOLTEN",
+      "canonicalUrl": "https://adrenl.com/tees/molten",
+      "ogImage": "https://adrenl.com/edition-og/molten.jpg",
+      "name": "Molten",
+      "tier": "Signature",
+      "price": 1049,
+      "mrp": 1299,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "ridge",
+      "proposedSku": "ADRENL-B01-RIDGE",
+      "canonicalUrl": "https://adrenl.com/tees/ridge",
+      "ogImage": "https://adrenl.com/edition-og/ridge.jpg",
+      "name": "Ridge",
+      "tier": "Core",
+      "price": 849,
+      "mrp": 1099,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "gravity",
+      "proposedSku": "ADRENL-B01-GRAVITY",
+      "canonicalUrl": "https://adrenl.com/tees/gravity",
+      "ogImage": "https://adrenl.com/edition-og/gravity.jpg",
+      "name": "Gravity",
+      "tier": "Collectible",
+      "price": 1349,
+      "mrp": 1599,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "still-moving",
+      "proposedSku": "ADRENL-B01-STILL-MOVING",
+      "canonicalUrl": "https://adrenl.com/tees/still-moving",
+      "ogImage": "https://adrenl.com/edition-og/still-moving.jpg",
+      "name": "Still Moving",
+      "tier": "Signature",
+      "price": 1049,
+      "mrp": 1299,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "explore",
+      "proposedSku": "ADRENL-B01-EXPLORE",
+      "canonicalUrl": "https://adrenl.com/tees/explore",
+      "ogImage": "https://adrenl.com/edition-og/explore.jpg",
+      "name": "Explore the Unknown",
+      "tier": "Core",
+      "price": 999,
+      "mrp": 1099,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "summit",
+      "proposedSku": "ADRENL-B01-SUMMIT",
+      "canonicalUrl": "https://adrenl.com/tees/summit",
+      "ogImage": "https://adrenl.com/edition-og/summit.jpg",
+      "name": "Summit",
+      "tier": "Core",
+      "price": 899,
+      "mrp": 1099,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "risk",
+      "proposedSku": "ADRENL-B01-RISK",
+      "canonicalUrl": "https://adrenl.com/tees/risk",
+      "ogImage": "https://adrenl.com/edition-og/risk.jpg",
+      "name": "No Story Without Risk",
+      "tier": "Core",
+      "price": 899,
+      "mrp": 1099,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "air",
+      "proposedSku": "ADRENL-B01-AIR",
+      "canonicalUrl": "https://adrenl.com/tees/air",
+      "ogImage": "https://adrenl.com/edition-og/air.jpg",
+      "name": "AIR",
+      "tier": "Core",
+      "price": 899,
+      "mrp": 1099,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "long-way-club",
+      "proposedSku": "ADRENL-B01-LONG-WAY-CLUB",
+      "canonicalUrl": "https://adrenl.com/tees/long-way-club",
+      "ogImage": "https://adrenl.com/edition-og/long-way-club.jpg",
+      "name": "The Long Way Club",
+      "tier": "Core",
+      "price": 899,
+      "mrp": 1099,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "win-in-silence",
+      "proposedSku": "ADRENL-B01-WIN-IN-SILENCE",
+      "canonicalUrl": "https://adrenl.com/tees/win-in-silence",
+      "ogImage": "https://adrenl.com/edition-og/win-in-silence.jpg",
+      "name": "Win in Silence",
+      "tier": "Signature",
+      "price": 1099,
+      "mrp": 1299,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "designId": "before-city-wakes",
+      "proposedSku": "ADRENL-B01-BEFORE-CITY-WAKES",
+      "canonicalUrl": "https://adrenl.com/tees/before-city-wakes",
+      "ogImage": "https://adrenl.com/edition-og/before-city-wakes.jpg",
+      "name": "Before the City Wakes",
+      "tier": "Core",
+      "price": 849,
+      "mrp": 1099,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+/* Production catalogue only; intentionally no order or cart UI. */
+.catalogue-only .card-shop-action{display:flex!important}.catalogue-only .product-card[hidden]{display:none!important}
+.catalogue-only .mast-actions>a{font-size:12px;white-space:nowrap}.catalogue-only .register-step{font-size:11px;min-height:30px;white-space:nowrap}
+.catalogue-only .register-batch small{display:block!important}.catalogue-only .nav-edition-count{display:none!important}
+.catalogue-only .register-launch,.catalogue-only .edition-launch-copy{display:none!important}
+.catalogue-only .bundle-editorial-note{color:#686b60}.catalogue-only .ef-bottom button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.catalogue-only .mast-actions>a{font-size:10px}.catalogue-only .register-step{font-size:10px}}

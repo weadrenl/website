@@ -8,7 +8,8 @@ export type Policy = { slug: string; title: string; description: string; intro: 
 
 export const UPDATED = '5 December 2026';
 const addr = `${B.street}, ${B.city}, ${B.district} district, ${B.state} ${B.pin}, India`;
-const contact = `Call or WhatsApp ${B.phone}, or write to ${B.legalName}, ${addr}.`;
+const localEdition = process.env.NODE_ENV === "development" && process.env.ADRENL_LOCAL_STUDY === "1";
+const contact = localEdition ? `Call or WhatsApp ${B.phone} for assistance.` : `Call or WhatsApp ${B.phone}, or write to ${B.legalName}, ${addr}.`;
 const who = `${SITE.url.replace('https://', '')} is run by ${B.legalName}, a ${B.type} registered in India. ADRENL is its brand. Where these pages say "we" or "us", they mean ${B.legalName}.`;
 
 export const LEGAL: Policy[] = [

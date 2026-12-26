@@ -1,0 +1,74 @@
+[
+  {
+    "id": "villain-arc",
+    "name": "Villain Arc",
+    "tier": "Collectible",
+    "image": "/img/revamp-preview/villain-arc.webp"
+  },
+  {
+    "id": "molten",
+    "name": "Molten",
+    "tier": "Signature",
+    "image": "/img/lab/molten/back.webp"
+  },
+  {
+    "id": "ridge",
+    "name": "Ridge",
+    "tier": "Core",
+    "image": "/img/lab/ridge/back.webp"
+  },
+  {
+    "id": "gravity",
+    "name": "Gravity",
+    "tier": "Collectible",
+    "image": "/img/revamp-preview/gravity.webp"
+  },
+  {
+    "id": "still-moving",
+    "name": "Still Moving",
+    "tier": "Signature",
+    "image": "/img/revamp-preview/still-moving.webp"
+  },
+  {
+    "id": "explore",
+    "name": "Explore the Unknown",
+    "tier": "Core",
+    "image": "/img/revamp-preview/explore.webp"
+  },
+  {
+    "id": "summit",
+    "name": "Summit",
+    "tier": "Core",
+    "image": "/img/lab/summit/back.webp"
+  },
+  {
+    "id": "risk",
+    "name": "No Story Without Risk",
+    "tier": "Core",
+    "image": "/img/revamp-preview/risk.webp"
+  },
+  {
+    "id": "air",
+    "name": "AIR",
+    "tier": "Core",
+    "image": "/img/revamp-preview/air.webp"
+  },
+  {
+    "id": "long-way-club",
+    "name": "The Long Way Club",
+    "tier": "Core",
+    "image": "/img/revamp-preview/long-way-club-worn.webp"
+  },
+  {
+    "id": "win-in-silence",
+    "name": "Win in Silence",
+    "tier": "Signature",
+    "image": "/img/revamp-preview/win-in-silence.webp"
+  },
+  {
+    "id": "before-city-wakes",
+    "name": "Before the City Wakes",
+    "tier": "Core",
+    "image": "/img/revamp-preview/before-city-wakes.webp"
+  }
+]
