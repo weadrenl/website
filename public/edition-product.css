@@ -19,3 +19,19 @@ header .header-bag svg{transform:translateY(-1.5px);vertical-align:middle}header
 /* Same restrained photo corner language on the product page. */
 .product-stage,.related img{border-radius:8px}.detail-thumbs button,.detail-thumbs img{border-radius:4px}
 @media(max-width:760px){.product-stage,.related img{border-radius:6px}}
+
+/* Editorial mobile product photography: portrait frame, accessible swipe dots. */
+.inline-arrow{display:inline-block;vertical-align:-.08em;flex:none;stroke:currentColor}
+.gallery-dots{display:none}
+@media(max-width:760px){
+ .product-stage{height:auto;aspect-ratio:3/4;border-radius:8px}
+ .detail-thumbs,.photo-prev,.photo-next{display:none}
+ #photo-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:-1px;border:0}
+ .gallery-dots{display:flex;justify-content:center;align-items:center;gap:1px;margin:1px auto 0}
+ .gallery-dots button{width:31px;height:38px;padding:0;display:grid;place-items:center;border-radius:18px}
+ .gallery-dots button::before{content:"";width:6px;height:6px;border-radius:50%;background:#b5b2a6;transition:width .18s ease,background .18s ease}
+ .gallery-dots button[aria-pressed=true]::before{width:15px;background:#354c33}
+ .gallery-dots button:focus-visible{outline-offset:0}
+ article{gap:11px}
+}
+@media(prefers-reduced-motion:reduce){.gallery-dots button::before{transition:none}}

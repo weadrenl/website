@@ -25,3 +25,44 @@
 .hero-variant-b .product-grid .card-meta{border-bottom:0;padding-bottom:4px}
 .hero-variant-b .product-grid{row-gap:36px}
 @media(max-width:760px){.hero-variant-b .product-grid .product-media,.hero-variant-b .product-grid .featured .product-media{border-radius:6px}.hero-variant-b .product-grid{row-gap:25px}}
+/* A quieter fashion-collection introduction, scoped to the section above the product photos. */
+.hero-variant-b .collection{padding-top:clamp(30px,4vw,56px)}
+.hero-variant-b .collection-head{align-items:flex-end;gap:24px;margin-bottom:22px}
+.hero-variant-b .collection-heading .collection-index{font:430 15px/1.35 AdrenlFraunces,Georgia,serif;letter-spacing:0;text-transform:none;color:#646b5d;margin:0 0 7px}
+.hero-variant-b .collection h2{font-size:clamp(40px,4vw,59px);line-height:1.04;letter-spacing:-.045em}
+.hero-variant-b .collection-spec{font:450 14px/1.5 Hanken,Arial,sans-serif;margin-top:9px;letter-spacing:0;color:#62675a}
+.hero-variant-b .browse-controls{border:0;gap:5px;justify-content:flex-end;align-items:center}
+.hero-variant-b .browse-controls button{min-height:44px;padding:9px 14px;border-radius:7px;font:470 15px/1.3 Hanken,Arial,sans-serif;letter-spacing:0;color:#64675d;background:transparent;white-space:nowrap}
+.hero-variant-b .browse-controls button[aria-pressed=true]{color:#243c29;background:#e0e3d6;font-weight:590}
+.hero-variant-b .browse-controls button:hover{color:#263d2b;background:#e8e7dc}
+.hero-variant-b .browse-controls button:after{display:none}
+.hero-variant-b .browse-controls .filter-number{display:none!important}
+.hero-variant-b .browse-controls button:focus-visible{outline:2px solid #48654b;outline-offset:3px}
+.hero-variant-b .bundle-rail.bundle-quiet.b-only{border:0;gap:11px 30px;padding:0 0 3px;margin:0 0 24px;font:470 14px/1.5 Hanken,Arial,sans-serif}
+.hero-variant-b .bundle-quiet .bundle-quiet-label{font:430 15px/1.4 AdrenlFraunces,Georgia,serif;letter-spacing:0;text-transform:none;color:#707367}
+.hero-variant-b .bundle-quiet b{font:560 16px/1.4 Hanken,Arial,sans-serif;letter-spacing:-.02em;margin-left:5px}
+.hero-variant-b .bundle-quiet a{font:480 13px/1.4 Hanken,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:#354c33}
+@media(max-width:760px){.hero-variant-b .collection{padding-top:32px}.hero-variant-b .collection-head{align-items:flex-start;flex-direction:column;gap:17px;margin-bottom:17px}.hero-variant-b .collection-heading .collection-index{font-size:14px;margin-bottom:6px}.hero-variant-b .collection h2{font-size:36px}.hero-variant-b .collection-spec{font-size:13px;margin-top:7px}.hero-variant-b .browse-controls{width:100%;justify-content:space-between;gap:3px;flex-wrap:wrap}.hero-variant-b .browse-controls button{font-size:13px;padding:8px 10px;min-height:44px}.hero-variant-b .bundle-rail.bundle-quiet.b-only{gap:7px 16px;margin-bottom:18px;padding:0;font-size:12px}.hero-variant-b .bundle-quiet .bundle-quiet-label{display:none}.hero-variant-b .bundle-quiet b{font-size:14px;margin-left:3px}.hero-variant-b .bundle-quiet a{margin-left:auto;font-size:11px}}
+
+/* Bundle editorial: use the same curated imagery, photo geometry and softer hierarchy as the collection. */
+.hero-variant-b #pair.bundle-editorial{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,66px);margin-block:clamp(48px,6vw,82px)}
+.hero-variant-b #pair .bundle-editorial-photos{gap:12px;align-items:start}
+.hero-variant-b #pair .bundle-editorial-photos img{aspect-ratio:3/4;height:auto;width:100%;object-fit:cover;object-position:center 0%;border-radius:8px}
+.hero-variant-b #pair .bundle-editorial-photos a>span{font:520 14px/1.4 Hanken,Arial,sans-serif;padding-top:10px;gap:4px 9px;letter-spacing:-.015em}
+.hero-variant-b #pair .bundle-editorial-photos a>span b{font-weight:610;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-variant-b #pair .bundle-kicker{font:430 15px/1.35 AdrenlFraunces,Georgia,serif;letter-spacing:0;text-transform:none;color:#686e5e;margin:0 0 7px}
+.hero-variant-b #pair h2{font:430 clamp(38px,3.8vw,58px)/1.03 AdrenlFraunces,Georgia,serif;letter-spacing:-.045em;margin:0 0 12px;max-width:460px}
+.hero-variant-b #pair .bundle-subtitle{font:450 15px/1.5 Hanken,Arial,sans-serif;color:#62675a;margin:0 0 18px;max-width:370px}
+.hero-variant-b #pair .bundle-trio-label{font:530 14px/1.3 Hanken,Arial,sans-serif;color:#62675a;margin-bottom:3px}
+.hero-variant-b #pair .bundle-editorial-prices{align-items:center;gap:13px}
+.hero-variant-b #pair .bundle-editorial-prices>b{font:430 clamp(37px,4.5vw,62px)/1 AdrenlFraunces,Georgia,serif;letter-spacing:-.04em}
+.hero-variant-b #pair .bundle-editorial-prices>span{font-size:14px;color:#696d62}
+.hero-variant-b #pair .bundle-editorial-prices>span small{font:450 11px/1.4 Hanken,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.hero-variant-b #pair .bundle-editorial-saved{margin:8px 0 15px;font-size:14px;color:#38513b}
+.hero-variant-b #pair .bundle-two{font:500 16px/1.35 Hanken,Arial,sans-serif;margin:0 0 18px;color:#333c31}
+.hero-variant-b #pair .bundle-two strong{font-weight:650;margin-left:8px;letter-spacing:-.02em}
+.hero-variant-b #pair .under{margin:0;text-underline-offset:4px;font:520 15px/1.5 Hanken,Arial,sans-serif;color:#273d2a}
+.hero-variant-b #pair .bundle-editorial-note{font-size:12px;line-height:1.45;color:#717467;margin:10px 0 0;max-width:420px}
+@media(max-width:760px){.hero-variant-b #pair.bundle-editorial{grid-template-columns:1fr;gap:23px;margin-block:40px}.hero-variant-b #pair .bundle-editorial-photos{gap:7px}.hero-variant-b #pair .bundle-editorial-photos img{border-radius:6px}.hero-variant-b #pair .bundle-editorial-photos a>span{display:grid;font-size:12px;padding-top:7px;gap:2px}.hero-variant-b #pair .bundle-editorial-info{grid-row:1}.hero-variant-b #pair h2{font-size:36px;margin-bottom:9px}.hero-variant-b #pair .bundle-subtitle{font-size:14px;margin-bottom:15px}.hero-variant-b #pair .bundle-editorial-prices>b{font-size:44px}.hero-variant-b #pair .bundle-editorial-saved{margin-bottom:12px}.hero-variant-b #pair .bundle-two{margin-bottom:10px}.hero-variant-b #pair .bundle-editorial-note{font-size:11px}}
+
+.inline-arrow{display:inline-block;vertical-align:-.08em;flex:none;stroke:currentColor}

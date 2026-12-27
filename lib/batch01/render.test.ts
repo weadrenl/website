@@ -15,11 +15,12 @@ const HOME = readFileSync(new URL('./home.html', import.meta.url), 'utf8');
 const closed: Mode = { open: false, api: 'https://pay.adrenl.com', v: 'x' }, open: Mode = { ...closed, open: true };
 const approved = (f: string) => execFileSync('git', ['show', `8f8b3d9:public/batch01/${f}.html`], { encoding: 'utf8' });
 const home = (c = C, m = closed) => homePage(HOME, c, (id) => D[id]?.description, m);
-const tags = (s: string) => (s.replace(/\s+/g, ' ').match(/<[^>]*>|[^<]+/g) ?? []).map((t) => t.replace(/\s+>/, '>').replace(/&#39;/g, "'").trim()).filter(Boolean);
+const tags = (s: string) => (s.replace(/<svg class="inline-arrow"[\s\S]*?<\/svg>/g, '↗').replace(/<div class="gallery-dots"[\s\S]*?<\/div>/g, '').replace(/\s+/g, ' ').match(/<[^>]*>|[^<]+/g) ?? []).map((t) => t.replace(/\s+>/, '>').replace(/&#39;/g, "'").trim()).filter(Boolean);
 
 test('home page: the approved page', () => {
   const plain = (s: string) => tags(s.replace(/ data-tier="\w+"/g, '').replace(/connect-src '(none|self)'/, 'connect-src').replace(/(catalogue)(-\w+)?\.(js|css)(\?v=x)?/g, '$1.$3'));
-  assert.deepEqual(plain(home(C0)), plain(approved('index')));
+  const approvedEditorial = (s: string) => s.replace('BATCH 01 / 12 DESIGNS', 'Batch 01 · 12 designs').replace('>All <span class="b-only filter-number"', '>All designs <span class="b-only filter-number"').replace('>Collection pricing</span>', '>Pair or trio</span>').replace(/<section class="pair-feature bundle-editorial"[\s\S]*?<\/section>/, '<section id="pair"></section>');
+  assert.deepEqual(plain(approvedEditorial(home(C0))), plain(approvedEditorial(approved('index'))));
 });
 
 test('product pages: the approved pages, plus the MRP on "Explore more designs"', () => {
@@ -53,7 +54,7 @@ test('hover pictures wait for a hover', () => {
 
 const attr = (t: string, k: string) => t.match(new RegExp(` ${k}="([^"]*)"`))?.[1];
 test('new pictures: the same page around them, only right-sized covers in it, and nothing held back', () => {
-  const strip = (s: string) => s.replace(/<img class="(primary|secondary)[^>]*>/g, '<img>').replace(/ data-media="\w+"|data-card-image="\d+"|<span>\d+ \/ \d+<\/span>|loading="\w+"/g, '');
+  const strip = (s: string) => s.replace(/<div class="bundle-editorial-photos"[\s\S]*?<\/div>/, '<div class="bundle-editorial-photos"></div>').replace(/<img class="(primary|secondary)[^>]*>/g, '<img>').replace(/ data-media="\w+"|data-card-image="\d+"|<span>\d+ \/ \d+<\/span>|loading="\w+"/g, '');
   assert.equal(strip(home()), strip(home(C0)));
   const covers = home().match(/<img class="primary[^>]*>/g)!; assert.equal(covers.length, 12);
   covers.forEach((t) => {
@@ -83,4 +84,39 @@ test('pictures on another host: the page allows that host for pictures only', ()
   const far = JSON.parse(JSON.stringify(C).replaceAll('/img/b01/', 'https://media.adrenl.com/b01/')) as Collection, d = JSON.parse(JSON.stringify(D.ridge).replaceAll('/img/b01/', 'https://media.adrenl.com/b01/')) as Design;
   for (const p of [home(far), designPage(d, closed)]) assert.match(p, /default-src 'self'; img-src 'self' https:\/\/media\.adrenl\.com; connect-src/);
   assert.doesNotMatch(home() + designPage(D.ridge, closed), /img-src/);
+});
+
+test('editorial bundle uses current approved card photos at responsive sizes', () => {
+ const html = home(); assert.match(html,/Batch 01 · 12 designs/); assert.match(html,/All designs/);
+ const pair = html.match(/<section class="pair-feature bundle-editorial"[\s\S]*?<\/section>/)![0];
+ for (const id of ['villain-arc','gravity','ridge']) {
+  const p = C.items.find(p=>p.id===id)!;
+  assert.ok(pair.includes(p.cover.url)); assert.ok(pair.includes(p.cover.variants![0].url));
+ }
+ assert.match(pair,/₹2,499/); assert.match(pair,/₹1,899/); assert.match(pair,/Save ₹1,098/);
+});
+
+test('production share preview uses current card, price and MRP', () => {
+ const d = D.gravity, c = C.items.find(p => p.id===d.id)!;
+ const now = designPage(d, closed, c);
+ const img = now.match(/property="og:image" content="([^"]+)"/)![1];
+ assert.match(img,/https:\/\/adrenl.com\/b01\/share\/gravity\?v=/);
+ assert.match(now,/Price ₹1,349. MRP ₹1,599./);
+ const changed = designPage({...d,price:d.price+1},closed,c);
+ assert.notEqual(changed.match(/property="og:image" content="([^"]+)"/)![1],img);
+ assert.doesNotMatch(now,/"offers":/);
+});
+
+test('iPhone-safe vector arrows and one accessible dot per product frame', () => {
+  assert.doesNotMatch(home(), /↗/);
+  assert.match(home(), /<svg class="inline-arrow"/);
+  for (const d of Object.values(D)) {
+    const page = designPage(d, closed);
+    assert.doesNotMatch(page, /↗/);
+    const dots = [...page.matchAll(/<button type="button" data-photo-dot="(\d+)" aria-label="[^"]+" aria-pressed="(true|false)">/g)];
+    assert.equal(dots.length, d.frames.length);
+    assert.deepEqual(dots.map(m => Number(m[1])), d.frames.map((_, i) => i));
+    assert.equal(dots.filter(m => m[2] === 'true').length, 1);
+    assert.equal(dots[0][2], 'true');
+  }
 });

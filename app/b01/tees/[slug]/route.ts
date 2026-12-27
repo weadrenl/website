@@ -8,6 +8,7 @@ export const revalidate = 60;
 type Ctx = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() { return (await getCollection()).items.map((p) => ({ slug: p.id })); }
 export async function GET(_: Request, { params }: Ctx) {
-  const d = await getDesign((await params).slug);
-  return d ? html(designPage(d, MODE)) : new Response('Not found', { status: 404 });
+  const slug = (await params).slug;
+  const [d, collection] = await Promise.all([getDesign(slug), getCollection()]);
+  return d ? html(designPage(d, MODE, collection.items.find(p => p.id === slug))) : new Response('Not found', { status: 404 });
 }

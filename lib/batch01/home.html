@@ -61,29 +61,29 @@
 
 <section id="collection" tabindex="-1" class="collection" aria-labelledby="collection-title"><span id="b-collection" class="edition-anchor" aria-hidden="true"></span>
   <div class="collection-head">
-    <div class="collection-heading"><p class="b-only collection-index">BATCH 01 / 12 DESIGNS</p><h2 id="collection-title">Oversized tees</h2><p class="b-only collection-spec">240 GSM cotton French terry · Oversized fit</p></div>
+    <div class="collection-heading"><p class="b-only collection-index">Batch 01 · 12 designs</p><h2 id="collection-title">Oversized tees</h2><p class="b-only collection-spec">240 GSM cotton French terry · Oversized fit</p></div>
     <div class="browse-controls" role="group" aria-label="Filter products">
-      <button type="button" data-filter="All" aria-pressed="true">All <span class="b-only filter-number" aria-hidden="true">{{nAll}}</span></button>
+      <button type="button" data-filter="All" aria-pressed="true">All designs <span class="b-only filter-number" aria-hidden="true">{{nAll}}</span></button>
       <button type="button" data-filter="Signature" aria-pressed="false">Signature <span class="b-only filter-number" aria-hidden="true">{{nSignature}}</span></button>
       <button type="button" data-filter="Core" aria-pressed="false">Core <span class="b-only filter-number" aria-hidden="true">{{nCore}}</span></button>
       <button type="button" data-filter="Collectible" aria-pressed="false">Collectible <span class="b-only filter-number" aria-hidden="true">{{nCollectible}}</span></button>
     </div>
   </div>
-  <div class="b-only bundle-rail bundle-quiet" aria-label="Collection pricing"><span class="bundle-quiet-label">Collection pricing</span><span>Any two <b>{{two}}</b></span><span>Any three <b>{{three}}</b></span><a href="#pair">See how it works <span aria-hidden="true">↘</span></a></div>
+  <div class="b-only bundle-rail bundle-quiet" aria-label="Collection pricing"><span class="bundle-quiet-label">Pair or trio</span><span>Any two <b>{{two}}</b></span><span>Any three <b>{{three}}</b></span><a href="#pair">See how it works <span aria-hidden="true">↘</span></a></div>
   <p class="sr-only" id="filter-status" role="status"></p><div class="product-grid" id="product-grid"><!--edition-cards:start-->{{cards}}<!--edition-cards:end--></div>
 </section>
 
 <section class="b-only edition-story" aria-labelledby="edition-story-title">
-  <div class="edition-story-copy"><p class="story-index">BATCH 01 / THE EDITION</p><h2 id="edition-story-title">One of 500.</h2><p>Every design shares a single run of 500 numbered pieces. Your number is assigned after quality control.</p><button type="button" data-edition class="story-link">Discover the numbered tag <span aria-hidden="true">↗</span></button></div>
+  <div class="edition-story-copy"><p class="story-index">BATCH 01 / THE EDITION</p><h2 id="edition-story-title">One of 500.</h2><p>Every design shares a single run of 500 numbered pieces. Your number is assigned after quality control.</p><button type="button" data-edition class="story-link">Discover the numbered tag <span aria-hidden="true"><svg class="inline-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
   <button type="button" data-edition class="story-tag" aria-label="See the numbered hang tag"><span class="tag-live-visual"><img src="/img/revamp-preview/edition/official-tag-front.png" alt="ADRENL cream hang tag" width="900" height="1620" loading="lazy" decoding="async"><span class="tag-live-number" data-demo-serial aria-hidden="true">007</span></span><small data-serial-caption>Example serial 007 / 500</small></button>
 </section>
 <section class="pair-feature bundle-editorial" id="pair" aria-labelledby="pair-title">
-  <div class="bundle-editorial-photos" aria-label="Three featured designs">
-    <a href="/tees/villain-arc" data-product="villain-arc"><img src="/img/revamp-preview/villain-arc.webp" alt="Villain Arc worn concept" loading="lazy"><span>Villain Arc <b>{{price:villain-arc}}</b></span></a>
-    <a href="/tees/gravity" data-product="gravity"><img src="/img/revamp-preview/gravity.webp" alt="Gravity worn concept" loading="lazy"><span>Gravity <b>{{price:gravity}}</b></span></a>
-    <a href="/tees/ridge" data-product="ridge"><img src="/img/lab/ridge/back.webp" alt="Ridge worn concept" loading="lazy"><span>Ridge <b>{{price:ridge}}</b></span></a>
+  <div class="bundle-editorial-photos" aria-label="An example trio of designs">
+    <a href="/tees/villain-arc" data-product="villain-arc"><img {{bundleImage:villain-arc}} loading="lazy" decoding="async"><span>Villain Arc <b>{{price:villain-arc}}</b></span></a>
+    <a href="/tees/gravity" data-product="gravity"><img {{bundleImage:gravity}} loading="lazy" decoding="async"><span>Gravity <b>{{price:gravity}}</b></span></a>
+    <a href="/tees/ridge" data-product="ridge"><img {{bundleImage:ridge}} loading="lazy" decoding="async"><span>Ridge <b>{{price:ridge}}</b></span></a>
   </div>
-  <div class="pair-info bundle-editorial-info"><small>THE COLLECTION / 03</small><h2 id="pair-title">Three of your own.</h2><div class="bundle-editorial-prices"><b>{{three}}</b><span><s>{{apart}}</s><small>Separately</small></span></div><p class="bundle-editorial-saved">Save {{saved}} with this selection.</p><a class="under" href="#collection">Explore all designs ↗</a><p class="bundle-editorial-note">{{pairNote}}</p></div>
+  <div class="pair-info bundle-editorial-info"><p class="bundle-kicker">Your edition, your way</p><h2 id="pair-title">Three of your own.</h2><p class="bundle-subtitle">Choose any two or three designs from Batch 01.</p><div class="bundle-trio-label">Any three</div><div class="bundle-editorial-prices"><b>{{three}}</b><span><s>{{apart}}</s><small>This trio separately</small></span></div><p class="bundle-editorial-saved">Save {{saved}} with this selection.</p><p class="bundle-two">Any two <strong>{{two}}</strong></p><a class="under" href="#collection">Explore all designs <span aria-hidden="true"><svg class="inline-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><p class="bundle-editorial-note">{{pairNote}}</p></div>
 </section>
 <section class="b-only shopping-faq" aria-labelledby="shopping-faq-title">
   <div><p class="story-index">ABOUT THE COLLECTION</p><h2 id="shopping-faq-title">Good to know.</h2></div>
@@ -100,7 +100,7 @@
   <div class="ef-brand"><a href="/" aria-label="ADRENL home"><img src="/logo.svg" width="44" height="44" alt=""><span>ADRENL</span></a><p>For Rare.</p></div>
   <nav aria-label="Shop"><h2>Shop</h2><a href="/#collection">All 12 designs</a><a href="/#edition-story-title">Numbered edition</a><a href="/#pair">Collection sets</a></nav>
   <nav aria-label="Help"><h2>Help</h2><a href="/shipping">Shipping</a><a href="/refunds">Refunds &amp; exchanges</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
-  <nav aria-label="Contact"><h2>Contact</h2><a href="https://wa.me/916000095353?text=Hi%20ADRENL%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a><a href="tel:+916000095353">Call +91 600-009-5353</a></nav>
+  <nav aria-label="Contact"><h2>Contact</h2><a href="https://wa.me/916000095353?text=Hi%20ADRENL%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer">WhatsApp us <svg class="inline-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="tel:+916000095353">Call +91 600-009-5353</a></nav>
   <div class="ef-bottom"><span>© 2027 ADRENL LLP</span><button type="button" id="footer-film-toggle" aria-pressed="true">Disable campaign motion</button></div>
 </div><!--edition-footer:end--></div>
   <div class="footer-brand"><img src="/logo.svg" width="44" height="44" alt=""><span>ADRENL</span></div>

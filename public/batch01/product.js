@@ -2,7 +2,7 @@
 const article=document.querySelector('article[data-product-id]');
 const qs=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 let selected='', index=0;
-const thumbs=all('[data-photo]'), img=qs('#main-photo');
+const thumbs=all('[data-photo]'), dots=all('[data-photo-dot]'), img=qs('#main-photo');
 // Measurements from the size table on this page, which the shop backend filled in.
 const measurements=Object.fromEntries(all('#product-size-guide tbody tr').map(r=>{const [size,chest,length]=[...r.children].map(c=>c.textContent);return [size,[Number(chest)/2,Number(chest),Number(length)]]}));
 const load=t=>{const i=new Image();if(t.dataset.srcset){i.sizes=t.dataset.sizes;i.srcset=t.dataset.srcset}i.src=t.dataset.src;return i.decode()};
@@ -19,9 +19,10 @@ async function showPhoto(i){
  if(request!==photoRequest)return;
  img.sizes=t.dataset.sizes||'';img.srcset=t.dataset.srcset||'';img.src=t.dataset.src;img.dataset.mode=t.dataset.mode;img.classList.toggle('early-zoom',index===1&&t.dataset.mode==='worn');
  img.alt=article.querySelector('h1').textContent+': '+t.dataset.label;qs('#photo-count').textContent=(index+1)+' / '+thumbs.length+' · '+t.dataset.label;
- thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));near()
+ thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));dots.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));near()
 }
 thumbs.forEach(b=>b.addEventListener('click',()=>showPhoto(Number(b.dataset.photo))));
+dots.forEach(b=>b.addEventListener('click',()=>showPhoto(Number(b.dataset.photoDot))));
 qs('.photo-prev').addEventListener('click',()=>showPhoto(index-1));qs('.photo-next').addEventListener('click',()=>showPhoto(index+1));
 let x,y;qs('.product-stage').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});qs('.product-stage').addEventListener('touchend',e=>{if(Math.abs(e.changedTouches[0].clientX-x)>45&&Math.abs(e.changedTouches[0].clientX-x)>Math.abs(e.changedTouches[0].clientY-y))showPhoto(index+(e.changedTouches[0].clientX<x?1:-1))},{passive:true});
 qs('#size-guide-button').addEventListener('click',()=>{const d=qs('#product-size-guide');d.open=true;d.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
