@@ -5,9 +5,26 @@ const syncFilter=filter=>{let count=0;$$('.product-card').forEach(card=>{const s
 $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>syncFilter(b.dataset.filter)));
 // The other pictures of a design are looked up the first time someone steps through its card, once per design.
 const galleries=new Map();
-const gallery=id=>{if(!galleries.has(id))galleries.set(id,fetch('/b01/frames/'+id).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{galleries.delete(id);throw e}));return galleries.get(id)};
-const step=async(card,delta)=>{let frames;try{frames=await gallery(card.dataset.product)}catch{return}const i=(Number(card.dataset.cardImage||0)+delta+frames.length)%frames.length;const f=frames[i],img=card.querySelector('.primary');img.src=f.src;img.alt=f.alt;img.classList.toggle('is-flat',f.view==='flat');img.classList.toggle('is-artfocus',f.view==='detail');card.dataset.cardImage=i;card.classList.add('manual-frame');card.closest('.product-card').querySelector('.card-next span').textContent=(i+1)+' / '+frames.length};
-$$('.product-media').forEach(card=>{card.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const img=card.querySelector('.secondary');if(!img.src)img.src=img.dataset.src;if(img.complete&&img.naturalWidth)card.classList.add('secondary-ready');else img.addEventListener('load',()=>card.classList.add('secondary-ready'),{once:true})});let x=0,y=0,swiped=false;card.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;swiped=false},{passive:true});card.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)){step(card,dx<0?1:-1);swiped=true}},{passive:true});card.addEventListener('click',e=>{if(swiped){e.preventDefault();swiped=false}})});
+const gallery=(id,v)=>{if(!galleries.has(id))galleries.set(id,fetch('/b01/frames/'+id+(v?'?v='+v:'')).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{galleries.delete(id);throw e}));return galleries.get(id)};
+// Loads a picture out of sight before it is shown, at the width this screen needs.
+const load=(f,sizes)=>{const i=new Image();if(f.srcset){i.sizes=sizes;i.srcset=f.srcset}i.src=f.src;return i.decode()};
+const show=(img,f,sizes)=>{img.sizes=f.srcset?sizes:'';img.srcset=f.srcset||'';img.src=f.src;img.alt=f.alt};
+const steps=new WeakMap(); // the picture each card is on its way to, so quick taps count and only the last one lands
+const step=async(card,delta)=>{
+ let frames;try{frames=await gallery(card.dataset.product,card.dataset.media)}catch{return}
+ const n=frames.length,i=((steps.get(card)?.i??Number(card.dataset.cardImage||0))+delta+n)%n,ticket={i};steps.set(card,ticket);
+ const f=frames[i],img=card.querySelector('.primary'),sizes=img.sizes||'46vw';let ok=true;
+ try{await load(f,sizes)}catch{ok=false}
+ if(steps.get(card)!==ticket)return;steps.set(card,null);
+ if(!ok)return; // it did not arrive: the picture that is there stays
+ card.classList.add('manual-frame');show(img,f,sizes);img.classList.toggle('is-flat',f.view==='flat');img.classList.toggle('is-artfocus',f.view==='detail');
+ // First pair mirrors the existing detail -> flat settle motion without a bounce.
+ img.classList.toggle('early-zoom',i===1&&f.view==='worn');card.dataset.cardImage=i;
+ card.closest('.product-card').querySelector('.card-next span').textContent=(i+1)+' / '+n
+};
+// A cover that does not arrive: ask for the plain address once.
+$$('.product-media .primary').forEach(img=>{const retry=()=>{if(!img.srcset)return;img.srcset='';img.src=img.dataset.src+'?r=1'};img.addEventListener('error',retry,{once:true});if(img.complete&&!img.naturalWidth&&img.currentSrc)retry()});
+$$('.product-media').forEach(card=>{card.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const img=card.querySelector('.secondary');if(!img.src){img.srcset=img.dataset.srcset||'';img.src=img.dataset.src}if(img.complete&&img.naturalWidth)card.classList.add('secondary-ready');else img.addEventListener('load',()=>card.classList.add('secondary-ready'),{once:true})});let x=0,y=0,swiped=false;card.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;swiped=false},{passive:true});card.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)){step(card,dx<0?1:-1);swiped=true}},{passive:true});card.addEventListener('click',e=>{if(swiped){e.preventDefault();swiped=false}})});
 $$('[data-card-next]').forEach(b=>b.addEventListener('click',()=>step(b.closest('.media-shell').querySelector('.product-media'),1)));
 const ed=$('#edition-dialog');$$('[data-edition]').forEach(b=>b.addEventListener('click',()=>{if(!ed.open){ed.showModal();autoFilm()}}));ed.querySelector('[data-close]').addEventListener('click',()=>ed.close());ed.addEventListener('close',()=>autoFilm());
 const navUpdate=()=>$('#masthead').classList.toggle('scrolled',scrollY>10);

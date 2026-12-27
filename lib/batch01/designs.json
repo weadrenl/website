@@ -57,30 +57,174 @@
   "sizeUnit": "in",
   "images": [
    {
-    "alt": "Villain Arc: Worn concept",
-    "url": "/img/revamp-preview/villain-arc.webp",
-    "kind": "worn",
-    "side": null,
+    "id": "villain-arc-01",
+    "alt": "Villain Arc: Back concept · small print approximate",
+    "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+    "kind": "cover",
+    "side": "back",
+    "width": 593,
+    "height": 796,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/villain-arc-01-240-db5ae0c776.webp",
+      "bytes": 3486,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp",
+      "bytes": 15060,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+      "bytes": 28686,
+      "width": 593
+     }
+    ],
     "role": "cover"
+   },
+   {
+    "id": "villain-arc-04",
+    "alt": "Villain Arc: Worn back concept · small print approximate",
+    "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 596,
+    "height": 796,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/villain-arc-04-240-e788083dea.webp",
+      "bytes": 3818,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp",
+      "bytes": 15818,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+      "bytes": 28866,
+      "width": 596
+     }
+    ],
+    "role": "hover"
+   },
+   {
+    "id": "villain-arc-03",
+    "alt": "Villain Arc: Side fit concept",
+    "url": "/img/b01/villain-arc-03-591-2626ba3cef.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 591,
+    "height": 796,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/villain-arc-03-240-21f3f85d07.webp",
+      "bytes": 2928,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/villain-arc-03-480-50f5092848.webp",
+      "bytes": 11992,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/villain-arc-03-591-2626ba3cef.webp",
+      "bytes": 21010,
+      "width": 591
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "villain-arc-05",
+    "alt": "Villain Arc: Seated front concept · emboss approximate",
+    "url": "/img/b01/villain-arc-05-596-9ba6dc3423.webp",
+    "kind": "editorial",
+    "side": "front",
+    "width": 596,
+    "height": 796,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/villain-arc-05-240-c213171d73.webp",
+      "bytes": 4294,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/villain-arc-05-480-707bd251a7.webp",
+      "bytes": 18488,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/villain-arc-05-596-9ba6dc3423.webp",
+      "bytes": 33010,
+      "width": 596
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "villain-arc-06",
+    "alt": "Villain Arc: Hanger concept · small print approximate",
+    "url": "/img/b01/villain-arc-06-591-7e86b3eb70.webp",
+    "kind": "hanger",
+    "side": "back",
+    "width": 591,
+    "height": 796,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/villain-arc-06-240-936faa6529.webp",
+      "bytes": 3050,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/villain-arc-06-480-658397b570.webp",
+      "bytes": 11618,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/villain-arc-06-591-7e86b3eb70.webp",
+      "bytes": 20462,
+      "width": 591
+     }
+    ],
+    "role": "detail"
    }
   ],
   "frames": [
    {
     "view": "worn",
     "image": 0,
-    "label": "Worn concept"
+    "label": "Back concept · small print approximate"
+   },
+   {
+    "view": "worn",
+    "image": 1,
+    "label": "Worn back concept · small print approximate"
+   },
+   {
+    "view": "worn",
+    "image": 2,
+    "label": "Side fit concept"
+   },
+   {
+    "view": "worn",
+    "image": 3,
+    "label": "Seated front concept · emboss approximate"
    },
    {
     "view": "flat",
-    "image": 0,
-    "label": "Full outfit · same image"
-   },
-   {
-    "view": "detail",
-    "image": 0,
-    "label": "Print crop · same image"
+    "image": 4,
+    "label": "Hanger concept · small print approximate"
    }
   ],
+  "media": "49e1044c38",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -95,17 +239,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -115,17 +285,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -135,17 +331,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    },
    {
@@ -155,17 +377,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/revamp-preview/still-moving.webp",
-     "alt": "Still Moving: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/still-moving-04-768-daab85332f.webp",
+     "alt": "Still Moving: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/still-moving-04-480-2d920451f7.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/still-moving-04-768-daab85332f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/still-moving.webp",
-     "alt": "Still Moving: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/still-moving-01-768-4a8edf1742.webp",
+     "alt": "Still Moving: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1024,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/still-moving-01-480-d131562b27.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/still-moving-01-768-4a8edf1742.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "bbdc648c13",
     "availability": "batch-01"
    }
   ]
@@ -228,38 +476,201 @@
   "sizeUnit": "in",
   "images": [
    {
-    "alt": "Molten: Worn back concept",
-    "url": "/img/lab/molten/back.webp",
-    "kind": "worn",
+    "id": "molten-01",
+    "alt": "Molten: Back concept",
+    "url": "/img/b01/molten-01-1200-ff998bfe0a.webp",
+    "kind": "cover",
     "side": "back",
-    "role": "cover"
-   },
-   {
-    "alt": "Molten: Worn front concept",
-    "url": "/img/lab/molten/front.webp",
-    "kind": "worn",
-    "side": "front",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/molten-01-240-670106b712.webp",
+      "bytes": 11746,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/molten-01-480-56e9e49d5a.webp",
+      "bytes": 49586,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+      "bytes": 80628,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/molten-01-1200-ff998bfe0a.webp",
+      "bytes": 195048,
+      "width": 1200
+     }
+    ],
     "role": "hover"
    },
    {
-    "alt": "Molten: Flat garment concept",
-    "url": "/img/revamp-preview/pilot/molten-back-plate.webp",
-    "kind": "flat",
-    "side": "back",
-    "role": "detail"
-   },
-   {
-    "alt": "Molten: Flat front concept",
-    "url": "/img/revamp-preview/pilot/molten-front-plate.webp",
-    "kind": "flat",
+    "id": "molten-02",
+    "alt": "Molten: Front concept",
+    "url": "/img/b01/molten-02-1200-89aa8d0cc4.webp",
+    "kind": "front",
     "side": "front",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/molten-02-240-394d71149f.webp",
+      "bytes": 11994,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/molten-02-480-085039b7f6.webp",
+      "bytes": 45986,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/molten-02-768-995ed229bb.webp",
+      "bytes": 71570,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/molten-02-1200-89aa8d0cc4.webp",
+      "bytes": 147138,
+      "width": 1200
+     }
+    ],
+    "role": "cover"
+   },
+   {
+    "id": "molten-04",
+    "alt": "Molten: Worn back concept",
+    "url": "/img/b01/molten-04-1200-c32eea0bb4.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/molten-04-240-d4f141aa10.webp",
+      "bytes": 10674,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/molten-04-480-c9876cacd6.webp",
+      "bytes": 45512,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/molten-04-768-0d5d36673e.webp",
+      "bytes": 78130,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/molten-04-1200-c32eea0bb4.webp",
+      "bytes": 148394,
+      "width": 1200
+     }
+    ],
     "role": "detail"
    },
    {
-    "alt": "Molten: Artwork study",
-    "url": "/img/lab/molten/close.jpg",
-    "kind": "artwork",
-    "side": null,
+    "id": "molten-03",
+    "alt": "Molten: Side fit concept",
+    "url": "/img/b01/molten-03-1200-c35465415b.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/molten-03-240-56003405c5.webp",
+      "bytes": 8870,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/molten-03-480-a5249f15e6.webp",
+      "bytes": 37522,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/molten-03-768-aea790deb4.webp",
+      "bytes": 58968,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/molten-03-1200-c35465415b.webp",
+      "bytes": 111074,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "molten-05",
+    "alt": "Molten: Print detail concept",
+    "url": "/img/b01/molten-05-1200-4a49b848fe.webp",
+    "kind": "detail",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/molten-05-240-e5f21c98a8.webp",
+      "bytes": 5408,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/molten-05-480-54c3de3be0.webp",
+      "bytes": 23076,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/molten-05-768-95759131cf.webp",
+      "bytes": 39136,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/molten-05-1200-4a49b848fe.webp",
+      "bytes": 159152,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "molten-06",
+    "alt": "Molten: Hanger concept",
+    "url": "/img/b01/molten-06-1200-588b472bae.webp",
+    "kind": "hanger",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/molten-06-240-9967405270.webp",
+      "bytes": 10752,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/molten-06-480-c06b650f58.webp",
+      "bytes": 51490,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/molten-06-768-1db80fb881.webp",
+      "bytes": 99308,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/molten-06-1200-588b472bae.webp",
+      "bytes": 232996,
+      "width": 1200
+     }
+    ],
     "role": "detail"
    }
   ],
@@ -267,29 +678,35 @@
    {
     "view": "worn",
     "image": 0,
-    "label": "Worn back concept"
+    "label": "Back concept"
    },
    {
     "view": "worn",
     "image": 1,
-    "label": "Worn front concept"
+    "label": "Front concept"
    },
    {
-    "view": "flat",
+    "view": "worn",
     "image": 2,
-    "label": "Flat garment concept"
+    "label": "Worn back concept"
    },
    {
-    "view": "flat",
+    "view": "worn",
     "image": 3,
-    "label": "Flat front concept"
+    "label": "Side fit concept"
+   },
+   {
+    "view": "detail",
+    "image": 4,
+    "label": "Print detail concept"
    },
    {
     "view": "flat",
-    "image": 4,
-    "label": "Artwork study"
+    "image": 5,
+    "label": "Hanger concept"
    }
   ],
+  "media": "410264e70a",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -304,17 +721,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -324,17 +767,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -344,17 +813,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    },
    {
@@ -364,17 +859,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/revamp-preview/still-moving.webp",
-     "alt": "Still Moving: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/still-moving-04-768-daab85332f.webp",
+     "alt": "Still Moving: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/still-moving-04-480-2d920451f7.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/still-moving-04-768-daab85332f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/still-moving.webp",
-     "alt": "Still Moving: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/still-moving-01-768-4a8edf1742.webp",
+     "alt": "Still Moving: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1024,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/still-moving-01-480-d131562b27.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/still-moving-01-768-4a8edf1742.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "bbdc648c13",
     "availability": "batch-01"
    }
   ]
@@ -437,24 +958,102 @@
   "sizeUnit": "in",
   "images": [
    {
+    "id": "ridge-01",
     "alt": "Ridge: Back concept",
-    "url": "/img/lab/ridge/back.webp",
-    "kind": "worn",
+    "url": "/img/b01/ridge-01-1200-9474f194eb.webp",
+    "kind": "cover",
     "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/ridge-01-240-ba87c41c75.webp",
+      "bytes": 3756,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/ridge-01-480-0ae4caf644.webp",
+      "bytes": 17542,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/ridge-01-768-bf53864122.webp",
+      "bytes": 32394,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/ridge-01-1200-9474f194eb.webp",
+      "bytes": 80514,
+      "width": 1200
+     }
+    ],
     "role": "cover"
    },
    {
-    "alt": "Ridge: Front concept",
-    "url": "/img/lab/ridge/front.webp",
-    "kind": "worn",
+    "id": "ridge-02",
+    "alt": "Ridge: Front concept · chest mark approximate",
+    "url": "/img/b01/ridge-02-1200-b154b59b4b.webp",
+    "kind": "front",
     "side": "front",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/ridge-02-240-ad632a7081.webp",
+      "bytes": 3300,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/ridge-02-480-5bfef53391.webp",
+      "bytes": 15238,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+      "bytes": 26854,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/ridge-02-1200-b154b59b4b.webp",
+      "bytes": 66412,
+      "width": 1200
+     }
+    ],
     "role": "hover"
    },
    {
-    "alt": "Ridge: Artwork study",
-    "url": "/img/ridge-art.webp",
-    "kind": "artwork",
-    "side": null,
+    "id": "ridge-03",
+    "alt": "Ridge: Back fit concept · print placement approximate",
+    "url": "/img/b01/ridge-03-1200-efb3c62800.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/ridge-03-240-b1708871d3.webp",
+      "bytes": 3780,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/ridge-03-480-abba1bb8da.webp",
+      "bytes": 16208,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/ridge-03-768-57846aae7c.webp",
+      "bytes": 29020,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/ridge-03-1200-efb3c62800.webp",
+      "bytes": 62570,
+      "width": 1200
+     }
+    ],
     "role": "detail"
    }
   ],
@@ -467,14 +1066,15 @@
    {
     "view": "worn",
     "image": 1,
-    "label": "Front concept"
+    "label": "Front concept · chest mark approximate"
    },
    {
-    "view": "flat",
+    "view": "worn",
     "image": 2,
-    "label": "Artwork study"
+    "label": "Back fit concept · print placement approximate"
    }
   ],
+  "media": "646ceb50a2",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -489,17 +1089,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -509,17 +1135,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -529,17 +1181,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    },
    {
@@ -549,17 +1227,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/revamp-preview/still-moving.webp",
-     "alt": "Still Moving: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/still-moving-04-768-daab85332f.webp",
+     "alt": "Still Moving: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/still-moving-04-480-2d920451f7.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/still-moving-04-768-daab85332f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/still-moving.webp",
-     "alt": "Still Moving: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/still-moving-01-768-4a8edf1742.webp",
+     "alt": "Still Moving: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1024,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/still-moving-01-480-d131562b27.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/still-moving-01-768-4a8edf1742.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "bbdc648c13",
     "availability": "batch-01"
    }
   ]
@@ -622,30 +1326,199 @@
   "sizeUnit": "in",
   "images": [
    {
-    "alt": "Gravity: Worn concept",
-    "url": "/img/revamp-preview/gravity.webp",
-    "kind": "worn",
-    "side": null,
+    "id": "gravity-01",
+    "alt": "Gravity: Back concept",
+    "url": "/img/b01/gravity-01-1200-a3d440b694.webp",
+    "kind": "cover",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/gravity-01-240-7b4a7bc1a2.webp",
+      "bytes": 8742,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/gravity-01-480-7198765f3d.webp",
+      "bytes": 40874,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+      "bytes": 79742,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/gravity-01-1200-a3d440b694.webp",
+      "bytes": 175890,
+      "width": 1200
+     }
+    ],
+    "role": "hover"
+   },
+   {
+    "id": "gravity-04",
+    "alt": "Gravity: Worn back concept",
+    "url": "/img/b01/gravity-04-1200-06ee351f9c.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/gravity-04-240-67100be39f.webp",
+      "bytes": 5490,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/gravity-04-480-79777b770e.webp",
+      "bytes": 24536,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+      "bytes": 45860,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/gravity-04-1200-06ee351f9c.webp",
+      "bytes": 93946,
+      "width": 1200
+     }
+    ],
     "role": "cover"
+   },
+   {
+    "id": "gravity-03",
+    "alt": "Gravity: Side fit concept",
+    "url": "/img/b01/gravity-03-1200-3df81202fe.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 1200,
+    "height": 1600,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/gravity-03-240-b3948b8521.webp",
+      "bytes": 3402,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/gravity-03-480-1e3d6d4995.webp",
+      "bytes": 16618,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/gravity-03-768-a4307ea49e.webp",
+      "bytes": 30724,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/gravity-03-1200-3df81202fe.webp",
+      "bytes": 70098,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "gravity-05",
+    "alt": "Gravity: Print detail concept",
+    "url": "/img/b01/gravity-05-1200-e9b7fcd0b8.webp",
+    "kind": "detail",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/gravity-05-240-32954b2258.webp",
+      "bytes": 17826,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/gravity-05-480-33f2f5abc0.webp",
+      "bytes": 62828,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/gravity-05-768-738028c1f5.webp",
+      "bytes": 141696,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/gravity-05-1200-e9b7fcd0b8.webp",
+      "bytes": 305844,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "gravity-06",
+    "alt": "Gravity: Hanger concept",
+    "url": "/img/b01/gravity-06-1200-4cc17b12db.webp",
+    "kind": "hanger",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/gravity-06-240-2ed1c3bf40.webp",
+      "bytes": 5650,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/gravity-06-480-b7be3a1c67.webp",
+      "bytes": 24320,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/gravity-06-768-7ea3b4c41d.webp",
+      "bytes": 45306,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/gravity-06-1200-4cc17b12db.webp",
+      "bytes": 97272,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
    }
   ],
   "frames": [
    {
     "view": "worn",
     "image": 0,
-    "label": "Worn concept"
+    "label": "Back concept"
    },
    {
-    "view": "flat",
-    "image": 0,
-    "label": "Full outfit · same image"
+    "view": "worn",
+    "image": 1,
+    "label": "Worn back concept"
+   },
+   {
+    "view": "worn",
+    "image": 2,
+    "label": "Side fit concept"
    },
    {
     "view": "detail",
-    "image": 0,
-    "label": "Print crop · same image"
+    "image": 3,
+    "label": "Print detail concept"
+   },
+   {
+    "view": "flat",
+    "image": 4,
+    "label": "Hanger concept"
    }
   ],
+  "media": "b2415e6339",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -660,17 +1533,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -680,17 +1579,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -700,17 +1625,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -720,17 +1671,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/revamp-preview/still-moving.webp",
-     "alt": "Still Moving: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/still-moving-04-768-daab85332f.webp",
+     "alt": "Still Moving: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/still-moving-04-480-2d920451f7.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/still-moving-04-768-daab85332f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/still-moving.webp",
-     "alt": "Still Moving: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/still-moving-01-768-4a8edf1742.webp",
+     "alt": "Still Moving: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1024,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/still-moving-01-480-d131562b27.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/still-moving-01-768-4a8edf1742.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "bbdc648c13",
     "availability": "batch-01"
    }
   ]
@@ -793,30 +1770,199 @@
   "sizeUnit": "in",
   "images": [
    {
-    "alt": "Still Moving: Worn concept",
-    "url": "/img/revamp-preview/still-moving.webp",
-    "kind": "worn",
-    "side": null,
+    "id": "still-moving-01",
+    "alt": "Still Moving: Back concept",
+    "url": "/img/b01/still-moving-01-1200-3b2f67d51a.webp",
+    "kind": "cover",
+    "side": "back",
+    "width": 1200,
+    "height": 1600,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/still-moving-01-240-18f5449faf.webp",
+      "bytes": 6664,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/still-moving-01-480-d131562b27.webp",
+      "bytes": 28144,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/still-moving-01-768-4a8edf1742.webp",
+      "bytes": 50642,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/still-moving-01-1200-3b2f67d51a.webp",
+      "bytes": 105010,
+      "width": 1200
+     }
+    ],
+    "role": "hover"
+   },
+   {
+    "id": "still-moving-04",
+    "alt": "Still Moving: Worn back concept",
+    "url": "/img/b01/still-moving-04-1200-10f7d4d195.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/still-moving-04-240-78b22ab394.webp",
+      "bytes": 5470,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/still-moving-04-480-2d920451f7.webp",
+      "bytes": 22156,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/still-moving-04-768-daab85332f.webp",
+      "bytes": 38292,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/still-moving-04-1200-10f7d4d195.webp",
+      "bytes": 76214,
+      "width": 1200
+     }
+    ],
     "role": "cover"
+   },
+   {
+    "id": "still-moving-03",
+    "alt": "Still Moving: Side fit concept",
+    "url": "/img/b01/still-moving-03-1200-097d30aa22.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/still-moving-03-240-e5ac344ac0.webp",
+      "bytes": 3034,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/still-moving-03-480-a3e6279780.webp",
+      "bytes": 13194,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/still-moving-03-768-f0b9ef9909.webp",
+      "bytes": 21778,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/still-moving-03-1200-097d30aa22.webp",
+      "bytes": 47116,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "still-moving-05",
+    "alt": "Still Moving: Print detail concept",
+    "url": "/img/b01/still-moving-05-1200-87531c6c0c.webp",
+    "kind": "detail",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/still-moving-05-240-3cb5f96ea5.webp",
+      "bytes": 15706,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/still-moving-05-480-9dd3458a60.webp",
+      "bytes": 55020,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/still-moving-05-768-b9a8617087.webp",
+      "bytes": 109314,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/still-moving-05-1200-87531c6c0c.webp",
+      "bytes": 232376,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "still-moving-06",
+    "alt": "Still Moving: Hanger concept",
+    "url": "/img/b01/still-moving-06-1200-977d3c38dd.webp",
+    "kind": "hanger",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/still-moving-06-240-c749d96243.webp",
+      "bytes": 6232,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/still-moving-06-480-5f981d866a.webp",
+      "bytes": 25684,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/still-moving-06-768-c56c3de69f.webp",
+      "bytes": 43212,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/still-moving-06-1200-977d3c38dd.webp",
+      "bytes": 80648,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
    }
   ],
   "frames": [
    {
     "view": "worn",
     "image": 0,
-    "label": "Worn concept"
+    "label": "Back concept"
    },
    {
-    "view": "flat",
-    "image": 0,
-    "label": "Full outfit · same image"
+    "view": "worn",
+    "image": 1,
+    "label": "Worn back concept"
+   },
+   {
+    "view": "worn",
+    "image": 2,
+    "label": "Side fit concept"
    },
    {
     "view": "detail",
-    "image": 0,
-    "label": "Print crop · same image"
+    "image": 3,
+    "label": "Print detail concept"
+   },
+   {
+    "view": "flat",
+    "image": 4,
+    "label": "Hanger concept"
    }
   ],
+  "media": "bbdc648c13",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -831,17 +1977,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -851,17 +2023,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -871,17 +2069,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -891,17 +2115,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    }
   ]
@@ -964,25 +2214,237 @@
   "sizeUnit": "in",
   "images": [
    {
-    "alt": "Explore the Unknown: Worn concept",
-    "url": "/img/revamp-preview/explore.webp",
-    "kind": "worn",
-    "side": null,
+    "id": "explore-01",
+    "alt": "Explore the Unknown: Back concept",
+    "url": "/img/b01/explore-01-1200-50e8468203.webp",
+    "kind": "cover",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/explore-01-240-11b12406de.webp",
+      "bytes": 7388,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/explore-01-480-1d1568de51.webp",
+      "bytes": 31328,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/explore-01-768-7289c3efed.webp",
+      "bytes": 57668,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/explore-01-1200-50e8468203.webp",
+      "bytes": 139466,
+      "width": 1200
+     }
+    ],
     "role": "cover"
+   },
+   {
+    "id": "explore-02",
+    "alt": "Explore the Unknown: Front concept",
+    "url": "/img/b01/explore-02-1200-e12500b99e.webp",
+    "kind": "front",
+    "side": "front",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/explore-02-240-d3b20d3c39.webp",
+      "bytes": 4788,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/explore-02-480-3f2d1dfb14.webp",
+      "bytes": 21016,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/explore-02-768-9aab93d4d0.webp",
+      "bytes": 36732,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/explore-02-1200-e12500b99e.webp",
+      "bytes": 92256,
+      "width": 1200
+     }
+    ],
+    "role": "hover"
+   },
+   {
+    "id": "explore-04",
+    "alt": "Explore the Unknown: Worn back concept",
+    "url": "/img/b01/explore-04-1200-bf0992cb42.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/explore-04-240-9b4842567c.webp",
+      "bytes": 6818,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/explore-04-480-49e25de784.webp",
+      "bytes": 30136,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/explore-04-768-efab31ad02.webp",
+      "bytes": 53530,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/explore-04-1200-bf0992cb42.webp",
+      "bytes": 120584,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "explore-03",
+    "alt": "Explore the Unknown: Side fit concept",
+    "url": "/img/b01/explore-03-1200-c079ebde02.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/explore-03-240-cbd34f91d2.webp",
+      "bytes": 4232,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/explore-03-480-3471379524.webp",
+      "bytes": 19786,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/explore-03-768-90d44a7901.webp",
+      "bytes": 32562,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/explore-03-1200-c079ebde02.webp",
+      "bytes": 72390,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "explore-05",
+    "alt": "Explore the Unknown: Print detail concept",
+    "url": "/img/b01/explore-05-1200-88bc3b2812.webp",
+    "kind": "detail",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/explore-05-240-5e8072f6be.webp",
+      "bytes": 12304,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/explore-05-480-37084fb508.webp",
+      "bytes": 57166,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/explore-05-768-2a5898a2a5.webp",
+      "bytes": 99126,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/explore-05-1200-88bc3b2812.webp",
+      "bytes": 180008,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "explore-06",
+    "alt": "Explore the Unknown: Hanger concept",
+    "url": "/img/b01/explore-06-1200-0c1f2d3ad4.webp",
+    "kind": "hanger",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/explore-06-240-62df88abf5.webp",
+      "bytes": 5170,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/explore-06-480-ec68233eaf.webp",
+      "bytes": 22660,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/explore-06-768-d5e679bff9.webp",
+      "bytes": 43074,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/explore-06-1200-0c1f2d3ad4.webp",
+      "bytes": 99130,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
    }
   ],
   "frames": [
    {
     "view": "worn",
     "image": 0,
-    "label": "Worn concept"
+    "label": "Back concept"
+   },
+   {
+    "view": "worn",
+    "image": 1,
+    "label": "Front concept"
+   },
+   {
+    "view": "worn",
+    "image": 2,
+    "label": "Worn back concept"
+   },
+   {
+    "view": "worn",
+    "image": 3,
+    "label": "Side fit concept"
+   },
+   {
+    "view": "detail",
+    "image": 4,
+    "label": "Print detail concept"
    },
    {
     "view": "flat",
-    "image": 0,
-    "label": "Full outfit · same image"
+    "image": 5,
+    "label": "Hanger concept"
    }
   ],
+  "media": "1e872ad044",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -997,17 +2459,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -1017,17 +2505,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -1037,17 +2551,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -1057,17 +2597,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    }
   ]
@@ -1130,24 +2696,102 @@
   "sizeUnit": "in",
   "images": [
    {
+    "id": "summit-01",
     "alt": "Summit: Back concept",
-    "url": "/img/lab/summit/back.webp",
-    "kind": "worn",
+    "url": "/img/b01/summit-01-1200-a191b46451.webp",
+    "kind": "cover",
     "side": "back",
-    "role": "cover"
-   },
-   {
-    "alt": "Summit: Front concept",
-    "url": "/img/lab/summit/front.webp",
-    "kind": "worn",
-    "side": "front",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/summit-01-240-d0bbfb7ef9.webp",
+      "bytes": 6882,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/summit-01-480-7a714fae07.webp",
+      "bytes": 30624,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/summit-01-768-3017ef4e71.webp",
+      "bytes": 53040,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/summit-01-1200-a191b46451.webp",
+      "bytes": 113576,
+      "width": 1200
+     }
+    ],
     "role": "hover"
    },
    {
-    "alt": "Summit: Artwork study",
-    "url": "/img/lab/summit/close.jpg",
-    "kind": "artwork",
-    "side": null,
+    "id": "summit-04",
+    "alt": "Summit: Worn back concept",
+    "url": "/img/b01/summit-04-1200-1ed334d200.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/summit-04-240-c0c1d1abbc.webp",
+      "bytes": 6842,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/summit-04-480-7dc1439459.webp",
+      "bytes": 29670,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/summit-04-768-a44be68d1c.webp",
+      "bytes": 50340,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/summit-04-1200-1ed334d200.webp",
+      "bytes": 100154,
+      "width": 1200
+     }
+    ],
+    "role": "cover"
+   },
+   {
+    "id": "summit-03",
+    "alt": "Summit: Side fit concept",
+    "url": "/img/b01/summit-03-1200-53142ad5a0.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/summit-03-240-97eb57ddb9.webp",
+      "bytes": 5324,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/summit-03-480-240f9aa4b6.webp",
+      "bytes": 25228,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/summit-03-768-0ff6847475.webp",
+      "bytes": 39440,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/summit-03-1200-53142ad5a0.webp",
+      "bytes": 77318,
+      "width": 1200
+     }
+    ],
     "role": "detail"
    }
   ],
@@ -1160,14 +2804,15 @@
    {
     "view": "worn",
     "image": 1,
-    "label": "Front concept"
+    "label": "Worn back concept"
    },
    {
-    "view": "flat",
+    "view": "worn",
     "image": 2,
-    "label": "Artwork study"
+    "label": "Side fit concept"
    }
   ],
+  "media": "8203c8e80e",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -1182,17 +2827,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -1202,17 +2873,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -1222,17 +2919,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -1242,17 +2965,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    }
   ]
@@ -1315,25 +3064,199 @@
   "sizeUnit": "in",
   "images": [
    {
-    "alt": "No Story Without Risk: Worn concept",
-    "url": "/img/revamp-preview/risk.webp",
-    "kind": "worn",
-    "side": null,
+    "id": "risk-01",
+    "alt": "No Story Without Risk: Back concept",
+    "url": "/img/b01/risk-01-1200-92a5000825.webp",
+    "kind": "cover",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/risk-01-240-d17059cb61.webp",
+      "bytes": 7640,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/risk-01-480-f4ccf8d741.webp",
+      "bytes": 36304,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/risk-01-768-f7059061cd.webp",
+      "bytes": 65578,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/risk-01-1200-92a5000825.webp",
+      "bytes": 147304,
+      "width": 1200
+     }
+    ],
     "role": "cover"
+   },
+   {
+    "id": "risk-04",
+    "alt": "No Story Without Risk: Worn back concept",
+    "url": "/img/b01/risk-04-1200-703cf230c2.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/risk-04-240-e685c8a563.webp",
+      "bytes": 7338,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/risk-04-480-6442cc8a92.webp",
+      "bytes": 39110,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/risk-04-768-6e6c446b07.webp",
+      "bytes": 73542,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/risk-04-1200-703cf230c2.webp",
+      "bytes": 174042,
+      "width": 1200
+     }
+    ],
+    "role": "hover"
+   },
+   {
+    "id": "risk-03",
+    "alt": "No Story Without Risk: Side fit concept",
+    "url": "/img/b01/risk-03-1200-c624f58415.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/risk-03-240-b87dcb426c.webp",
+      "bytes": 7130,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/risk-03-480-66b86d854b.webp",
+      "bytes": 32936,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/risk-03-768-407599d60e.webp",
+      "bytes": 56076,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/risk-03-1200-c624f58415.webp",
+      "bytes": 117598,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "risk-05",
+    "alt": "No Story Without Risk: Print detail concept",
+    "url": "/img/b01/risk-05-1200-189b22cb20.webp",
+    "kind": "detail",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/risk-05-240-d1a91da6c2.webp",
+      "bytes": 9132,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/risk-05-480-fb61f7d6cb.webp",
+      "bytes": 48634,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/risk-05-768-9d41001446.webp",
+      "bytes": 103442,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/risk-05-1200-189b22cb20.webp",
+      "bytes": 213334,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "risk-06",
+    "alt": "No Story Without Risk: Hanger concept",
+    "url": "/img/b01/risk-06-1200-9f278af6bf.webp",
+    "kind": "hanger",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/risk-06-240-ceba8f6c5e.webp",
+      "bytes": 4110,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/risk-06-480-860659e3f3.webp",
+      "bytes": 21624,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/risk-06-768-9851b07f87.webp",
+      "bytes": 44764,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/risk-06-1200-9f278af6bf.webp",
+      "bytes": 152444,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
    }
   ],
   "frames": [
    {
     "view": "worn",
     "image": 0,
-    "label": "Worn concept"
+    "label": "Back concept"
+   },
+   {
+    "view": "worn",
+    "image": 1,
+    "label": "Worn back concept"
+   },
+   {
+    "view": "worn",
+    "image": 2,
+    "label": "Side fit concept"
+   },
+   {
+    "view": "detail",
+    "image": 3,
+    "label": "Print detail concept"
    },
    {
     "view": "flat",
-    "image": 0,
-    "label": "Full outfit · same image"
+    "image": 4,
+    "label": "Hanger concept"
    }
   ],
+  "media": "b1061eafec",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -1348,17 +3271,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -1368,17 +3317,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -1388,17 +3363,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -1408,17 +3409,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    }
   ]
@@ -1481,10 +3508,36 @@
   "sizeUnit": "in",
   "images": [
    {
+    "id": "air-live",
     "alt": "AIR: Worn back concept",
-    "url": "/img/revamp-preview/air.webp",
-    "kind": "worn",
+    "url": "/img/b01/air-live-1100-0e37b8dabb.webp",
+    "kind": "cover",
     "side": "back",
+    "width": 1100,
+    "height": 1202,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/air-live-240-8648765478.webp",
+      "bytes": 6514,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/air-live-480-be4c6cea78.webp",
+      "bytes": 32936,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/air-live-768-f7d04e2c92.webp",
+      "bytes": 62728,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/air-live-1100-0e37b8dabb.webp",
+      "bytes": 112948,
+      "width": 1100
+     }
+    ],
     "role": "cover"
    }
   ],
@@ -1500,6 +3553,7 @@
     "label": "Print crop · same image"
    }
   ],
+  "media": "95fc29cb6c",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -1514,17 +3568,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -1534,17 +3614,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -1554,17 +3660,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -1574,17 +3706,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    }
   ]
@@ -1647,17 +3805,102 @@
   "sizeUnit": "in",
   "images": [
    {
+    "id": "long-way-club-live",
     "alt": "The Long Way Club: Worn studio concept",
-    "url": "/img/revamp-preview/long-way-club-worn.webp",
-    "kind": "worn",
-    "side": null,
+    "url": "/img/b01/long-way-club-live-1040-6c8a591c34.webp",
+    "kind": "cover",
+    "side": "back",
+    "width": 1040,
+    "height": 1136,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/long-way-club-live-240-795da5e5b7.webp",
+      "bytes": 4166,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/long-way-club-live-480-ccdba89b4c.webp",
+      "bytes": 15596,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/long-way-club-live-768-26e332d902.webp",
+      "bytes": 23982,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/long-way-club-live-1040-6c8a591c34.webp",
+      "bytes": 47278,
+      "width": 1040
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "long-way-club-04",
+    "alt": "The Long Way Club: Worn back concept",
+    "url": "/img/b01/long-way-club-04-1200-12cd0edd29.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/long-way-club-04-240-6271993fe8.webp",
+      "bytes": 6202,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/long-way-club-04-480-c6711ddb24.webp",
+      "bytes": 26452,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/long-way-club-04-768-936ee825ae.webp",
+      "bytes": 45482,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/long-way-club-04-1200-12cd0edd29.webp",
+      "bytes": 85886,
+      "width": 1200
+     }
+    ],
     "role": "cover"
    },
    {
-    "alt": "The Long Way Club: Original artwork proof",
-    "url": "/img/revamp-preview/long-way-club.webp",
-    "kind": "artwork",
-    "side": null,
+    "id": "long-way-club-03",
+    "alt": "The Long Way Club: Side fit concept",
+    "url": "/img/b01/long-way-club-03-1200-5a8893ede9.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/long-way-club-03-240-74ebb9c55b.webp",
+      "bytes": 3594,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/long-way-club-03-480-35df1299b4.webp",
+      "bytes": 14586,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/long-way-club-03-768-6f981802f7.webp",
+      "bytes": 24848,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/long-way-club-03-1200-5a8893ede9.webp",
+      "bytes": 47048,
+      "width": 1200
+     }
+    ],
     "role": "hover"
    }
   ],
@@ -1668,16 +3911,17 @@
     "label": "Worn studio concept"
    },
    {
-    "view": "flat",
+    "view": "worn",
     "image": 1,
-    "label": "Original artwork proof"
+    "label": "Worn back concept"
    },
    {
-    "view": "detail",
-    "image": 0,
-    "label": "Print crop · same concept"
+    "view": "worn",
+    "image": 2,
+    "label": "Side fit concept"
    }
   ],
+  "media": "e5779fd852",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -1692,17 +3936,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -1712,17 +3982,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -1732,17 +4028,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -1752,17 +4074,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    }
   ]
@@ -1825,30 +4173,199 @@
   "sizeUnit": "in",
   "images": [
    {
-    "alt": "Win in Silence: Worn concept",
-    "url": "/img/revamp-preview/win-in-silence.webp",
-    "kind": "worn",
-    "side": null,
+    "id": "win-in-silence-01",
+    "alt": "Win in Silence: Back concept",
+    "url": "/img/b01/win-in-silence-01-1200-043bc82812.webp",
+    "kind": "cover",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/win-in-silence-01-240-88e0aacbd1.webp",
+      "bytes": 7644,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/win-in-silence-01-480-b1b47faf0b.webp",
+      "bytes": 39022,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/win-in-silence-01-768-4691fc8101.webp",
+      "bytes": 69100,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/win-in-silence-01-1200-043bc82812.webp",
+      "bytes": 146020,
+      "width": 1200
+     }
+    ],
+    "role": "hover"
+   },
+   {
+    "id": "win-in-silence-04",
+    "alt": "Win in Silence: Worn back concept",
+    "url": "/img/b01/win-in-silence-04-1200-b35dee76da.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/win-in-silence-04-240-10f70ade1e.webp",
+      "bytes": 7554,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/win-in-silence-04-480-6598155c32.webp",
+      "bytes": 33798,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/win-in-silence-04-768-bfe876ed64.webp",
+      "bytes": 59220,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/win-in-silence-04-1200-b35dee76da.webp",
+      "bytes": 127038,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "win-in-silence-03",
+    "alt": "Win in Silence: Side fit concept",
+    "url": "/img/b01/win-in-silence-03-1200-391ae91439.webp",
+    "kind": "side",
+    "side": "side",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/win-in-silence-03-240-309f72bcf1.webp",
+      "bytes": 7586,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/win-in-silence-03-480-0d14657aa1.webp",
+      "bytes": 38168,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/win-in-silence-03-768-afdf1c97d0.webp",
+      "bytes": 62838,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/win-in-silence-03-1200-391ae91439.webp",
+      "bytes": 129368,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "win-in-silence-05",
+    "alt": "Win in Silence: Print detail concept",
+    "url": "/img/b01/win-in-silence-05-1200-9494fc76f6.webp",
+    "kind": "detail",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/win-in-silence-05-240-e88187b3dc.webp",
+      "bytes": 7860,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/win-in-silence-05-480-756e59786d.webp",
+      "bytes": 36314,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/win-in-silence-05-768-5e0c2ccd44.webp",
+      "bytes": 70180,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/win-in-silence-05-1200-9494fc76f6.webp",
+      "bytes": 182816,
+      "width": 1200
+     }
+    ],
     "role": "cover"
+   },
+   {
+    "id": "win-in-silence-06",
+    "alt": "Win in Silence: Hanger concept",
+    "url": "/img/b01/win-in-silence-06-1200-fe52d78f36.webp",
+    "kind": "hanger",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/win-in-silence-06-240-f293ba29b7.webp",
+      "bytes": 5802,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/win-in-silence-06-480-e098b0455a.webp",
+      "bytes": 41186,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/win-in-silence-06-768-d459ffdcb6.webp",
+      "bytes": 107716,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/win-in-silence-06-1200-fe52d78f36.webp",
+      "bytes": 185286,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
    }
   ],
   "frames": [
    {
     "view": "worn",
     "image": 0,
-    "label": "Worn concept"
+    "label": "Back concept"
    },
    {
-    "view": "flat",
-    "image": 0,
-    "label": "Full outfit · same image"
+    "view": "worn",
+    "image": 1,
+    "label": "Worn back concept"
+   },
+   {
+    "view": "worn",
+    "image": 2,
+    "label": "Side fit concept"
    },
    {
     "view": "detail",
-    "image": 0,
-    "label": "Print crop · same image"
+    "image": 3,
+    "label": "Print detail concept"
+   },
+   {
+    "view": "flat",
+    "image": 4,
+    "label": "Hanger concept"
    }
   ],
+  "media": "e371d4aea5",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -1863,17 +4380,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -1883,17 +4426,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -1903,17 +4472,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -1923,17 +4518,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    }
   ]
@@ -1996,30 +4617,161 @@
   "sizeUnit": "in",
   "images": [
    {
-    "alt": "Before the City Wakes: Worn concept",
-    "url": "/img/revamp-preview/before-city-wakes.webp",
-    "kind": "worn",
-    "side": null,
+    "id": "before-city-wakes-01",
+    "alt": "Before the City Wakes: Oversized fit concept",
+    "url": "/img/b01/before-city-wakes-01-1200-e798c3ad32.webp",
+    "kind": "cover",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/before-city-wakes-01-240-2d68c0e4bf.webp",
+      "bytes": 3532,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/before-city-wakes-01-480-9a4642af39.webp",
+      "bytes": 15886,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/before-city-wakes-01-768-2e10fd06ef.webp",
+      "bytes": 29158,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/before-city-wakes-01-1200-e798c3ad32.webp",
+      "bytes": 65112,
+      "width": 1200
+     }
+    ],
     "role": "cover"
+   },
+   {
+    "id": "before-city-wakes-02",
+    "alt": "Before the City Wakes: Studio concept",
+    "url": "/img/b01/before-city-wakes-02-1200-c75321d496.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/before-city-wakes-02-240-51f59a3faf.webp",
+      "bytes": 4972,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/before-city-wakes-02-480-f1b86c1a34.webp",
+      "bytes": 20874,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/before-city-wakes-02-768-2973ce3b35.webp",
+      "bytes": 36550,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/before-city-wakes-02-1200-c75321d496.webp",
+      "bytes": 78014,
+      "width": 1200
+     }
+    ],
+    "role": "hover"
+   },
+   {
+    "id": "before-city-wakes-05",
+    "alt": "Before the City Wakes: Print detail concept",
+    "url": "/img/b01/before-city-wakes-05-1200-943afd3537.webp",
+    "kind": "detail",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/before-city-wakes-05-240-b565934ff1.webp",
+      "bytes": 9512,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/before-city-wakes-05-480-0941968041.webp",
+      "bytes": 40162,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/before-city-wakes-05-768-c3a17bf949.webp",
+      "bytes": 87520,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/before-city-wakes-05-1200-943afd3537.webp",
+      "bytes": 173432,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
+   },
+   {
+    "id": "before-city-wakes-04",
+    "alt": "Before the City Wakes: Lifestyle concept",
+    "url": "/img/b01/before-city-wakes-04-1200-b4937bc444.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1200,
+    "height": 1607,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/before-city-wakes-04-240-f4c5d217d2.webp",
+      "bytes": 8404,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/before-city-wakes-04-480-acae9e0924.webp",
+      "bytes": 33890,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/before-city-wakes-04-768-ceff93bbce.webp",
+      "bytes": 54958,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/before-city-wakes-04-1200-b4937bc444.webp",
+      "bytes": 114260,
+      "width": 1200
+     }
+    ],
+    "role": "detail"
    }
   ],
   "frames": [
    {
     "view": "worn",
     "image": 0,
-    "label": "Worn concept"
+    "label": "Oversized fit concept"
    },
    {
-    "view": "flat",
-    "image": 0,
-    "label": "Full outfit · same image"
+    "view": "worn",
+    "image": 1,
+    "label": "Studio concept"
    },
    {
     "view": "detail",
-    "image": 0,
-    "label": "Print crop · same image"
+    "image": 2,
+    "label": "Print detail concept"
+   },
+   {
+    "view": "worn",
+    "image": 3,
+    "label": "Lifestyle concept"
    }
   ],
+  "media": "3a27d9d43a",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -2034,17 +4786,43 @@
     "price": 1399,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp",
+     "alt": "Villain Arc: Back concept · small print approximate",
+     "view": "worn",
+     "width": 593,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-01-480-2ccabe892f.webp"
+      },
+      {
+       "width": 593,
+       "url": "/img/b01/villain-arc-01-593-4ae1c5610f.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/villain-arc.webp",
-     "alt": "Villain Arc: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp",
+     "alt": "Villain Arc: Worn back concept · small print approximate",
+     "view": "worn",
+     "width": 596,
+     "height": 796,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/villain-arc-04-480-b86e1fd387.webp"
+      },
+      {
+       "width": 596,
+       "url": "/img/b01/villain-arc-04-596-b50fe109f0.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 0,
+    "media": "49e1044c38",
     "availability": "batch-01"
    },
    {
@@ -2054,17 +4832,43 @@
     "price": 1049,
     "mrp": 1299,
     "cover": {
-     "url": "/img/lab/molten/back.webp",
-     "alt": "Molten: Worn back concept",
-     "view": "worn"
+     "url": "/img/b01/molten-02-768-995ed229bb.webp",
+     "alt": "Molten: Front concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-02-480-085039b7f6.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-02-768-995ed229bb.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/molten/front.webp",
-     "alt": "Molten: Worn front concept",
+     "url": "/img/b01/molten-01-768-b933f21b6c.webp",
+     "alt": "Molten: Back concept",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/molten-01-480-56e9e49d5a.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/molten-01-768-b933f21b6c.webp"
+      }
+     ],
      "sameImage": false
     },
-    "frames": 5,
+    "frames": 6,
+    "coverFrame": 1,
+    "media": "410264e70a",
     "availability": "batch-01"
    },
    {
@@ -2074,17 +4878,43 @@
     "price": 849,
     "mrp": 1099,
     "cover": {
-     "url": "/img/lab/ridge/back.webp",
+     "url": "/img/b01/ridge-01-768-bf53864122.webp",
      "alt": "Ridge: Back concept",
-     "view": "worn"
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-01-480-0ae4caf644.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-01-768-bf53864122.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/lab/ridge/front.webp",
-     "alt": "Ridge: Front concept",
+     "url": "/img/b01/ridge-02-768-0f8ca1a617.webp",
+     "alt": "Ridge: Front concept · chest mark approximate",
      "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/ridge-02-480-5bfef53391.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/ridge-02-768-0f8ca1a617.webp"
+      }
+     ],
      "sameImage": false
     },
     "frames": 3,
+    "coverFrame": 0,
+    "media": "646ceb50a2",
     "availability": "batch-01"
    },
    {
@@ -2094,17 +4924,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Worn concept",
-     "view": "worn"
+     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
+     "alt": "Gravity: Worn back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+      }
+     ]
     },
     "hover": {
-     "url": "/img/revamp-preview/gravity.webp",
-     "alt": "Gravity: Full outfit · same image",
-     "view": "flat",
-     "sameImage": true
+     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
+     "alt": "Gravity: Back concept",
+     "view": "worn",
+     "width": 768,
+     "height": 1028,
+     "variants": [
+      {
+       "width": 480,
+       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+      },
+      {
+       "width": 768,
+       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+      }
+     ],
+     "sameImage": false
     },
-    "frames": 3,
+    "frames": 5,
+    "coverFrame": 1,
+    "media": "b2415e6339",
     "availability": "batch-01"
    }
   ]

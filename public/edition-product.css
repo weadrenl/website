@@ -11,3 +11,11 @@ header .brand{display:flex;gap:7px;align-items:center;justify-content:center;lin
 header .header-bag svg{transform:translateY(-1.5px);vertical-align:middle}header .header-bag span{line-height:1;align-self:center}
 
 .related .related-prices{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}.related-prices b{font-size:17px;font-weight:650}.related-prices s{font-size:11px;color:#62675a;font-weight:450}
+
+.product-stage .primary-photo{transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+.product-stage .primary-photo.early-zoom{transform:scale(1.22);transform-origin:50% 32%}
+@media(prefers-reduced-motion:reduce){.product-stage .primary-photo{transition:none!important}.product-stage .primary-photo.early-zoom{transform:none}}
+
+/* Same restrained photo corner language on the product page. */
+.product-stage,.related img{border-radius:8px}.detail-thumbs button,.detail-thumbs img{border-radius:4px}
+@media(max-width:760px){.product-stage,.related img{border-radius:6px}}

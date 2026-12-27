@@ -41,6 +41,8 @@ const nextConfig = {
     return [
       // Hero films and stills are named per film and never overwritten, so browsers and the CDN may keep them for a year.
       { source: '/video/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      // Batch 01 pictures have a hash of their bytes in the name (pay/scripts/batch01-photos.mjs): a changed picture is a new address.
+      { source: '/img/b01/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/pitch', headers: noindex },
       { source: '/pitch/:path+', headers: noindex },
     ];

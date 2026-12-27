@@ -5,7 +5,22 @@ let selected='', index=0;
 const thumbs=all('[data-photo]'), img=qs('#main-photo');
 // Measurements from the size table on this page, which the shop backend filled in.
 const measurements=Object.fromEntries(all('#product-size-guide tbody tr').map(r=>{const [size,chest,length]=[...r.children].map(c=>c.textContent);return [size,[Number(chest)/2,Number(chest),Number(length)]]}));
-function showPhoto(i){index=(i+thumbs.length)%thumbs.length;const t=thumbs[index];img.src=t.dataset.src;img.dataset.mode=t.dataset.mode;if(!matchMedia('(prefers-reduced-motion: reduce)').matches) img.animate([{opacity:.64},{opacity:1}],{duration:240,easing:'ease-out'});img.alt=article.querySelector('h1').textContent+': '+t.dataset.label;qs('#photo-count').textContent=(index+1)+' / '+thumbs.length+' · '+t.dataset.label;thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)))}
+const load=t=>{const i=new Image();if(t.dataset.srcset){i.sizes=img.sizes;i.srcset=t.dataset.srcset}i.src=t.dataset.src;return i.decode()};
+// The photo on either side of this one, once it is on screen. The rest wait until someone gets near them.
+const near=()=>{if(navigator.connection?.saveData||thumbs.length<2)return;for(const d of [1,-1])load(thumbs[(index+d+thumbs.length)%thumbs.length]).catch(()=>{})};
+// The first photo does not arrive: ask for its plain address once.
+const retry=()=>{if(!img.srcset)return;img.srcset='';img.src=thumbs[0].dataset.src+'?r=1'};
+img.addEventListener('error',retry,{once:true});
+if(!img.complete)img.addEventListener('load',near,{once:true});else if(img.naturalWidth)near();else retry();
+let photoRequest=0;
+async function showPhoto(i){
+ index=(i+thumbs.length)%thumbs.length;const t=thumbs[index],request=++photoRequest;
+ try{await load(t)}catch{return} // it did not arrive: the photo that is there stays
+ if(request!==photoRequest)return;
+ img.srcset=t.dataset.srcset||'';img.src=t.dataset.src;img.dataset.mode=t.dataset.mode;img.classList.toggle('early-zoom',index===1&&t.dataset.mode==='worn');
+ img.alt=article.querySelector('h1').textContent+': '+t.dataset.label;qs('#photo-count').textContent=(index+1)+' / '+thumbs.length+' · '+t.dataset.label;
+ thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));near()
+}
 thumbs.forEach(b=>b.addEventListener('click',()=>showPhoto(Number(b.dataset.photo))));
 qs('.photo-prev').addEventListener('click',()=>showPhoto(index-1));qs('.photo-next').addEventListener('click',()=>showPhoto(index+1));
 let x,y;qs('.product-stage').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});qs('.product-stage').addEventListener('touchend',e=>{if(Math.abs(e.changedTouches[0].clientX-x)>45&&Math.abs(e.changedTouches[0].clientX-x)>Math.abs(e.changedTouches[0].clientY-y))showPhoto(index+(e.changedTouches[0].clientX<x?1:-1))},{passive:true});

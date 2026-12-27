@@ -15,3 +15,13 @@
 
 .catalogue-only .product-grid .card-meta{grid-template-rows:auto;min-height:69px;padding-bottom:12px;row-gap:5px}
 @media(max-width:760px){.catalogue-only .product-grid .card-meta{grid-template-rows:auto auto;min-height:83px}}
+
+/* Early frames: zoom in and settle at image 2, zoom out and settle at image 3. Existing detail scales unchanged. */
+.product-grid .product-media img.early-zoom{transform:scale(1.22);transform-origin:50% 32%}
+@media(prefers-reduced-motion:reduce){.product-grid .product-media img.early-zoom{transition:none!important;transform:none}}
+
+/* Collection art direction: soften imagery and give names breathing room without boxed cards. */
+.hero-variant-b .product-grid .product-media,.hero-variant-b .product-grid .featured .product-media{border-radius:8px}
+.hero-variant-b .product-grid .card-meta{border-bottom:0;padding-bottom:4px}
+.hero-variant-b .product-grid{row-gap:36px}
+@media(max-width:760px){.hero-variant-b .product-grid .product-media,.hero-variant-b .product-grid .featured .product-media{border-radius:6px}.hero-variant-b .product-grid{row-gap:25px}}
