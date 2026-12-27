@@ -19,7 +19,7 @@ const tags = (s: string) => (s.replace(/\s+/g, ' ').match(/<[^>]*>|[^<]+/g) ?? [
 
 test('home page: the approved page', () => {
   const plain = (s: string) => tags(s.replace(/ data-tier="\w+"/g, '').replace(/connect-src '(none|self)'/, 'connect-src').replace(/(catalogue)(-\w+)?\.(js|css)(\?v=x)?/g, '$1.$3'));
-  assert.deepEqual(plain(home(C0).replaceAll('loading="eager"', 'loading="lazy"')), plain(approved('index')));
+  assert.deepEqual(plain(home(C0)), plain(approved('index')));
 });
 
 test('product pages: the approved pages, plus the MRP on "Explore more designs"', () => {
@@ -56,8 +56,8 @@ test('new pictures: the same page around them, only right-sized covers in it, an
   const strip = (s: string) => s.replace(/<img class="(primary|secondary)[^>]*>/g, '<img>').replace(/ data-media="\w+"|data-card-image="\d+"|<span>\d+ \/ \d+<\/span>|loading="\w+"/g, '');
   assert.equal(strip(home()), strip(home(C0)));
   const covers = home().match(/<img class="primary[^>]*>/g)!; assert.equal(covers.length, 12);
-  covers.forEach((t, i) => {
-    assert.match(attr(t, 'srcset')!, /^\S+ 480w, \S+ (768|59\d)w$/); assert.ok(attr(t, 'sizes')); assert.equal(attr(t, 'loading'), i < 2 ? 'eager' : 'lazy');
+  covers.forEach((t) => {
+    assert.match(attr(t, 'srcset')!, /^\S+ 480w, \S+ (768|59\d)w$/); assert.ok(attr(t, 'sizes')); assert.equal(attr(t, 'loading'), 'lazy'); // the first row starts below the first screen, so it must not compete with the hero
     assert.ok(Number(attr(t, 'width')) && Number(attr(t, 'height'))); // the space is kept before the picture comes
   });
   for (const p of [home(), ...Object.values(D).map((d) => designPage(d, closed))]) assert.doesNotMatch(p, /\bheld\b|review.only|not verified|physical proof|contact-sheet|local-photo/i);

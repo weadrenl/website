@@ -5,7 +5,7 @@ let selected='', index=0;
 const thumbs=all('[data-photo]'), img=qs('#main-photo');
 // Measurements from the size table on this page, which the shop backend filled in.
 const measurements=Object.fromEntries(all('#product-size-guide tbody tr').map(r=>{const [size,chest,length]=[...r.children].map(c=>c.textContent);return [size,[Number(chest)/2,Number(chest),Number(length)]]}));
-const load=t=>{const i=new Image();if(t.dataset.srcset){i.sizes=img.sizes;i.srcset=t.dataset.srcset}i.src=t.dataset.src;return i.decode()};
+const load=t=>{const i=new Image();if(t.dataset.srcset){i.sizes=t.dataset.sizes;i.srcset=t.dataset.srcset}i.src=t.dataset.src;return i.decode()};
 // The photo on either side of this one, once it is on screen. The rest wait until someone gets near them.
 const near=()=>{if(navigator.connection?.saveData||thumbs.length<2)return;for(const d of [1,-1])load(thumbs[(index+d+thumbs.length)%thumbs.length]).catch(()=>{})};
 // The first photo does not arrive: ask for its plain address once.
@@ -17,7 +17,7 @@ async function showPhoto(i){
  index=(i+thumbs.length)%thumbs.length;const t=thumbs[index],request=++photoRequest;
  try{await load(t)}catch{return} // it did not arrive: the photo that is there stays
  if(request!==photoRequest)return;
- img.srcset=t.dataset.srcset||'';img.src=t.dataset.src;img.dataset.mode=t.dataset.mode;img.classList.toggle('early-zoom',index===1&&t.dataset.mode==='worn');
+ img.sizes=t.dataset.sizes||'';img.srcset=t.dataset.srcset||'';img.src=t.dataset.src;img.dataset.mode=t.dataset.mode;img.classList.toggle('early-zoom',index===1&&t.dataset.mode==='worn');
  img.alt=article.querySelector('h1').textContent+': '+t.dataset.label;qs('#photo-count').textContent=(index+1)+' / '+thumbs.length+' · '+t.dataset.label;
  thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));near()
 }
