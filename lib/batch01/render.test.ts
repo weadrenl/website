@@ -15,7 +15,7 @@ const HOME = readFileSync(new URL('./home.html', import.meta.url), 'utf8');
 const closed: Mode = { open: false, api: 'https://pay.adrenl.com', v: 'x' }, open: Mode = { ...closed, open: true };
 const approved = (f: string) => execFileSync('git', ['show', `8f8b3d9:public/batch01/${f}.html`], { encoding: 'utf8' });
 const home = (c = C, m = closed) => homePage(HOME, c, (id) => D[id]?.description, m);
-const tags = (s: string) => (s.replace(/<svg class="inline-arrow"[\s\S]*?<\/svg>/g, '↗').replace(/<div class="gallery-dots"[\s\S]*?<\/div>/g, '').replace(/\s+/g, ' ').match(/<[^>]*>|[^<]+/g) ?? []).map((t) => t.replace(/\s+>/, '>').replace(/&#39;/g, "'").trim()).filter(Boolean);
+const tags = (s: string) => (s.replace(/<svg class="inline-arrow inline-arrow-down"[\s\S]*?<\/svg>/g, '↘').replace(/<svg class="inline-arrow"[\s\S]*?<\/svg>/g, '↗').replace(/<div class="gallery-dots"[\s\S]*?<\/div>/g, '').replace(/\s+/g, ' ').match(/<[^>]*>|[^<]+/g) ?? []).map((t) => t.replace(/\s+>/, '>').replace(/&#39;/g, "'").trim()).filter(Boolean);
 
 test('home page: the approved page', () => {
   const plain = (s: string) => tags(s.replace(/ data-tier="\w+"/g, '').replace(/connect-src '(none|self)'/, 'connect-src').replace(/(catalogue)(-\w+)?\.(js|css)(\?v=x)?/g, '$1.$3'));
@@ -108,7 +108,7 @@ test('production share preview uses current card, price and MRP', () => {
 });
 
 test('iPhone-safe vector arrows and one accessible dot per product frame', () => {
-  assert.doesNotMatch(home(), /↗/);
+  assert.doesNotMatch(home(), /[↗↘]/);
   assert.match(home(), /<svg class="inline-arrow"/);
   for (const d of Object.values(D)) {
     const page = designPage(d, closed);
