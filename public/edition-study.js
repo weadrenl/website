@@ -737,7 +737,7 @@ const portrait = matchMedia($('.hero-media source').media);
 let posterPainted = false;
 function syncPoster() {
   inlineFilm.poster = portrait.matches ? $('.hero-media source').srcset : $('.hero-media img').src;
-  inlineFilm.dataset.src = portrait.matches ? '/img/revamp-preview/edition/mobile-campaign-clean-loop.mp4' : '/img/revamp-preview/edition/desktop-campaign-clean-loop.mp4';
+  inlineFilm.dataset.src = portrait.matches ? '/img/revamp-preview/edition/mobile-campaign-clean-loop.mp4' : '/img/revamp-preview/edition/desktop-summit-b01-18-pingpong.mp4';
 }
 syncPoster();
 portrait.addEventListener('change', () => {
