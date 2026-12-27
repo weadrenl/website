@@ -24,7 +24,9 @@ async function coverData(url: string) {
 }
 
 export async function GET(_: Request, {params}: {params: Promise<{slug:string}>}) {
-  const {slug} = await params;
+  const {slug: pathSlug} = await params;
+  const jpeg = pathSlug.endsWith('.jpg');
+  const slug = jpeg ? pathSlug.slice(0, -4) : pathSlug;
   if (!/^[a-z0-9-]+$/.test(slug)) return new Response('Not found',{status:404});
   const [d, collection] = await Promise.all([getDesign(slug),getCollection()]);
   const card = collection.items.find(p=>p.id===slug);
@@ -33,7 +35,7 @@ export async function GET(_: Request, {params}: {params: Promise<{slug:string}>}
   let image: string;
   try { image = await coverData(s.cover.url); }
   catch { return new Response('Image unavailable',{status:503,headers:{'Cache-Control':'no-store'}}); }
-  return new ImageResponse(
+  const cardImage = new ImageResponse(
     <div style={{width:1200,height:630,display:'flex',background:'#efede4',color:'#1c231c'}}>
       <div style={{width:560,height:630,display:'flex',flexDirection:'column',justifyContent:'center',padding:'58px 46px'}}>
         <div style={{fontSize:29,letterSpacing:6,marginBottom:46}}>ADRENL</div>
@@ -49,4 +51,8 @@ export async function GET(_: Request, {params}: {params: Promise<{slug:string}>}
       <img alt={s.cover.alt} src={image} width={640} height={630} style={{objectFit:'cover'}}/>
     </div>, {width:1200,height:630,headers:{'Cache-Control':'public, max-age=60, s-maxage=60, stale-while-revalidate=60'}}
   );
+  // Keep the original PNG URL working for previously shared pages. New cards use a small, conventional JPEG URL.
+  if (!jpeg) return cardImage;
+  const bytes = await sharp(Buffer.from(await cardImage.arrayBuffer())).jpeg({quality:82, mozjpeg:true}).toBuffer();
+  return new Response(new Uint8Array(bytes), { headers: {'Content-Type':'image/jpeg','Cache-Control':'public, max-age=60, s-maxage=60, stale-while-revalidate=60'} });
 }
