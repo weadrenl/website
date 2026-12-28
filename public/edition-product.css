@@ -40,3 +40,12 @@ header .header-bag svg{transform:translateY(-1.5px);vertical-align:middle}header
 @media(max-width:760px){.mobile-concept-caution:not([hidden]){display:block;font-size:12px;color:#62675a;text-align:center;margin:0 0 5px}}
 
 .product-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.product-title-row h1{min-width:0}.product-share{position:relative;flex:0 0 auto;align-self:center}.product-share button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding:0 6px;color:#354c33;font-size:13px}.product-share button:hover{text-decoration:underline;text-underline-offset:4px}.share-status{position:absolute;top:100%;right:0;white-space:nowrap;color:#354c33;font-size:12px;pointer-events:none}.share-status:empty{display:none}#share-copy-fallback:not([hidden]){position:absolute;right:0;top:calc(100% + 20px);width:240px;max-width:75vw;padding:8px;background:#f1ebe0;color:#151713;border:1px solid #aaa99c;z-index:5}@media(max-width:760px){.product-title-row{gap:8px}.product-share button{padding:0 3px}.product-share button span{display:none}}
+
+
+/* Share: compact filled network symbol, accessible label retained. */
+.inline-arrow{display:none}
+.header-bag{text-decoration:none;border-bottom:0}
+.product-share button{min-width:44px;min-height:44px;padding:0;background:transparent;color:#354c33}
+.product-share button svg{display:block;width:22px;height:22px}
+.product-share button span{display:none}
+.product-share button:focus-visible{outline:1px solid #354c33;outline-offset:2px}

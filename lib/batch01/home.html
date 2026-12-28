@@ -30,7 +30,7 @@
 <main id="top"><span id="b" class="edition-anchor" aria-hidden="true"></span>
 <section class="hero" aria-labelledby="hero-title-b">
   <picture class="hero-media">
-    <source media="(max-aspect-ratio: 2/3)" srcset="/img/revamp-preview/edition/mobile-summit-b01-poster.jpg">
+    <source media="(max-aspect-ratio: 2/3)" srcset="/img/revamp-preview/edition/mobile-summit-b01-tight-poster.jpg">
     <img src="/img/revamp-preview/edition/desktop-summit-b01-18-poster.jpg" width="1280" height="712" alt="Three figures wearing black graphic tees on a mountain ridge at sunset." fetchpriority="high">
   </picture>
   <video id="inline-motion" muted playsinline loop preload="none" aria-hidden="true"></video>
@@ -41,7 +41,7 @@
   <div class="hero-b-copy">
     <span class="hero-b-kicker">BATCH 01</span>
     <h1 id="hero-title-b">Take the long way.</h1>
-    <a href="#collection" class="hero-b-action">Explore the collection <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v15m-6-6 6 6 6-6"/></svg></a>
+    <a href="#collection" class="hero-b-action">Explore the collection <svg class="scroll-cue" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l5 5 5-5"/><path d="M5 10l5 5 5-5"/></svg></a>
   </div>
 <section class="edition-register launch-register" aria-label="Batch 01 launch countdown">
   <div class="launch-main">
@@ -55,7 +55,7 @@
     <p id="launch-ended" hidden>Launch day.</p>
   </div>
   {{edition}}
-  <div class="launch-caption"><span>First edition</span><small>12 designs · Batch 01</small></div>
+  <div class="launch-caption"><span>First edition</span><small>12 designs</small></div>
 </section>
 </section>
 
@@ -78,12 +78,27 @@
   <button type="button" data-edition class="story-tag" aria-label="See the numbered hang tag"><span class="tag-live-visual"><img src="/img/revamp-preview/edition/official-tag-front.png" alt="ADRENL cream hang tag" width="900" height="1620" loading="lazy" decoding="async"><span class="tag-live-number" data-demo-serial aria-hidden="true">007</span></span><small data-serial-caption>Example serial 007 / 500</small></button>
 </section>
 <section class="pair-feature bundle-editorial" id="pair" aria-labelledby="pair-title">
-  <div class="bundle-editorial-photos" aria-label="An example trio of designs">
+  <div class="pair-info bundle-editorial-info">
+    <p class="bundle-kicker">Collection sets</p>
+    <h2 id="pair-title">Your edition, your way.</h2>
+    <p class="bundle-subtitle">Choose any designs from Batch 01.</p>
+    <div class="set-offers" aria-label="Collection set pricing">
+      <div class="set-option"><span>Any two</span><strong>{{two}}</strong><div class="set-saving">{{pairSavingsLabel}}</div></div>
+      <div class="set-option set-option-trio"><span>Any three</span><strong>{{three}}</strong><div class="set-saving">{{maxTrioSavingsLabel}}</div></div>
+    </div>
+    <p class="bundle-editorial-note">Savings vary by selection. {{pairNote}}</p>
+    <a class="set-explore" href="#collection">Explore all designs</a>
+  </div>
+  <div class="bundle-example">
+    <div class="bundle-example-heading"><span>The featured trio</span><strong>{{trioSavingsLabel}}</strong></div>
+    <div class="bundle-editorial-photos" aria-label="An example trio of designs">
     <a href="/tees/villain-arc" data-product="villain-arc"><img {{bundleImage:villain-arc}} loading="lazy" decoding="async"><span>Villain Arc <b>{{price:villain-arc}}</b></span></a>
     <a href="/tees/gravity" data-product="gravity"><img {{bundleImage:gravity}} loading="lazy" decoding="async"><span>Gravity <b>{{price:gravity}}</b></span></a>
     <a href="/tees/ridge" data-product="ridge"><img {{bundleImage:ridge}} loading="lazy" decoding="async"><span>Ridge <b>{{price:ridge}}</b></span></a>
   </div>
-  <div class="pair-info bundle-editorial-info"><p class="bundle-kicker">Your edition, your way</p><h2 id="pair-title">Three of your own.</h2><p class="bundle-subtitle">Choose any two or three designs from Batch 01.</p><div class="bundle-trio-label">Any three</div><div class="bundle-editorial-prices"><b>{{three}}</b><span><s>{{apart}}</s><small>This trio separately</small></span></div><p class="bundle-editorial-saved">Save {{saved}} with this selection.</p><p class="bundle-two">Any two <strong>{{two}}</strong></p><a class="under" href="#collection">Explore all designs <span aria-hidden="true"><svg class="inline-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><p class="bundle-editorial-note">{{pairNote}}</p></div>
+
+    <p class="bundle-example-note">This trio separately <s>{{apart}}</s> · Set total <b>{{three}}</b></p>
+  </div>
 </section>
 <section class="b-only shopping-faq" aria-labelledby="shopping-faq-title">
   <div><p class="story-index">ABOUT THE COLLECTION</p><h2 id="shopping-faq-title">Good to know.</h2></div>
