@@ -1,6 +1,17 @@
 'use strict';
 const article=document.querySelector('article[data-product-id]');
 const qs=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const share=qs('#product-share'),shareStatus=qs('#share-status'),shareFallback=qs('#share-copy-fallback');
+if(share)share.addEventListener('click',async()=>{
+ const url=share.dataset.shareUrl,title=article.querySelector('h1').textContent+' · ADRENL';
+ shareStatus.textContent='';shareFallback.hidden=true;
+ if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({url,title}))){
+  try{await navigator.share({url,title});return}catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);shareStatus.textContent='Link copied';}
+ catch{shareFallback.hidden=false;shareFallback.focus();shareFallback.select();shareStatus.textContent='Copy this link';}
+});
+
 let selected='', index=0;
 const thumbs=all('[data-photo]'), dots=all('[data-photo-dot]'), img=qs('#main-photo');
 // Measurements from the size table on this page, which the shop backend filled in.

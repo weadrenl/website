@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { Collection, Design } from './api';
-import { designPage, framesOf, homePage, type Mode } from './render.ts';
+import { designPage, framesOf, homePage, shareCard, type Mode } from './render.ts';
 
 const json = (f: string) => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
 const C: Collection = json('./collection.json'), D: Record<string, Design> = json('./designs.json');
@@ -15,7 +15,7 @@ const HOME = readFileSync(new URL('./home.html', import.meta.url), 'utf8');
 const closed: Mode = { open: false, api: 'https://pay.adrenl.com', v: 'x' }, open: Mode = { ...closed, open: true };
 const approved = (f: string) => execFileSync('git', ['show', `8f8b3d9:public/batch01/${f}.html`], { encoding: 'utf8' });
 const home = (c = C, m = closed) => homePage(HOME, c, (id) => D[id]?.description, m);
-const tags = (s: string) => (s.replace(/<meta property="og:(?:url|site_name|locale|image:secure_url|image:type)"[^>]*>/g, '').replace(/content="https:\/\/adrenl.com\/edition-og\//g, 'content="/edition-og/').replace(/<svg class="inline-arrow inline-arrow-down"[\s\S]*?<\/svg>/g, '↘').replace(/<svg class="inline-arrow"[\s\S]*?<\/svg>/g, '↗').replace(/<div class="gallery-dots"[\s\S]*?<\/div>/g, '').replace(/\s+/g, ' ').match(/<[^>]*>|[^<]+/g) ?? []).map((t) => t.replace(/\s+>/, '>').replace(/&#39;/g, "'").trim()).filter(Boolean);
+const tags = (s: string) => (s.replace(/<div class="product-share"[\s\S]*?<\/div>/g, '').replace(/<div class="product-title-row">(<h1>[\s\S]*?<\/h1>)<\/div>/g, '$1').replace(/<meta property="og:(?:url|site_name|locale|image:secure_url|image:type)"[^>]*>/g, '').replace(/content="https:\/\/adrenl.com\/edition-og\//g, 'content="/edition-og/').replace(/<svg class="inline-arrow inline-arrow-down"[\s\S]*?<\/svg>/g, '↘').replace(/<svg class="inline-arrow"[\s\S]*?<\/svg>/g, '↗').replace(/<div class="gallery-dots"[\s\S]*?<\/div>/g, '').replace(/\s+/g, ' ').match(/<[^>]*>|[^<]+/g) ?? []).map((t) => t.replace(/\s+>/, '>').replace(/&#39;/g, "'").trim()).filter(Boolean);
 
 test('home page: the approved page', () => {
   const plain = (s: string) => tags(s.replace(/ data-tier="\w+"/g, '').replace(/connect-src '(none|self)'/, 'connect-src').replace(/(catalogue)(-\w+)?\.(js|css)(\?v=x)?/g, '$1.$3'));
@@ -132,4 +132,15 @@ test('desktop uses the approved ping-pong hero, mobile retains its own crop', ()
   assert.match(markup, /<video id="inline-motion" muted playsinline loop preload="none"/);
   const js = readFileSync('public/batch01/catalogue.js', 'utf8');
   assert.match(js, /portrait\.matches \? '\/img\/revamp-preview\/edition\/mobile-campaign-clean-loop\.mp4' : '\/img\/revamp-preview\/edition\/desktop-summit-b01-18-pingpong\.mp4'/);
+});
+
+test('all twelve product pages have a versioned share URL and retain canonical SEO URL', () => {
+ for (const d of Object.values(D)) {
+   const c = C.items.find(i => i.id === d.id)!;
+   const html = designPage(d, closed, c);
+   const url = new URL(html.match(/data-share-url="([^"]+)"/)![1]);
+   assert.equal(url.origin, 'https://adrenl.com'); assert.equal(url.pathname, '/tees/'+d.id);
+   assert.equal(url.searchParams.get('share'), new URL(shareCard(d,c).url).searchParams.get('v'));
+   assert.match(html, new RegExp('rel="canonical" href="https://adrenl.com/tees/'+d.id+'"'));
+ }
 });
