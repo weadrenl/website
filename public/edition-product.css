@@ -35,3 +35,6 @@ header .header-bag svg{transform:translateY(-1.5px);vertical-align:middle}header
  article{gap:11px}
 }
 @media(prefers-reduced-motion:reduce){.gallery-dots button::before{transition:none}}
+
+.mobile-concept-caution{display:none}
+@media(max-width:760px){.mobile-concept-caution:not([hidden]){display:block;font-size:12px;color:#62675a;text-align:center;margin:0 0 5px}}

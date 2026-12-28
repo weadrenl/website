@@ -3,28 +3,49 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], r
 // The cards arrive in the HTML, rendered from the shop backend (lib/batch01). Nothing here holds a price.
 const syncFilter=filter=>{let count=0;$$('.product-card').forEach(card=>{const show=filter==='All'||card.dataset.tier===filter;card.hidden=!show;if(show)count++});$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));$('#filter-status').textContent=count+' designs shown'};
 $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>syncFilter(b.dataset.filter)));
-// The other pictures of a design are looked up the first time someone steps through its card, once per design.
+// Warm only visible cards, after their cover loads; first swipe no longer needs serial metadata + image requests.
 const galleries=new Map();
-const gallery=(id,v)=>{if(!galleries.has(id))galleries.set(id,fetch('/b01/frames/'+id+(v?'?v='+v:'')).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{galleries.delete(id);throw e}));return galleries.get(id)};
-// Loads a picture out of sight before it is shown, at the width this screen needs.
-const load=(f,sizes)=>{const i=new Image();if(f.srcset){i.sizes=sizes;i.srcset=f.srcset}i.src=f.src;return i.decode()};
+const gallery=(id,v)=>{const key=id+'|'+(v||'');if(!galleries.has(key))galleries.set(key,fetch('/b01/frames/'+encodeURIComponent(id)+(v?'?v='+encodeURIComponent(v):'')).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{galleries.delete(key);throw e}));return galleries.get(key)};
+const cardSizes=f=>f.view==='detail'?'(min-width:1120px) 39vw, (min-width:901px) 52vw, 75vw':'(min-width:1120px) 24vw, (min-width:901px) 32vw, 46vw';
+// Retain a small LRU of decoded responsive images; share pending requests between prefetch and swipe.
+const decoded=new Map(), MAX_DECODED=12;
+const load=(f,sizes,priority='auto')=>{const key=JSON.stringify([f.src,f.srcset,sizes]);let entry=decoded.get(key);
+ if(entry){decoded.delete(key);decoded.set(key,entry);if(priority==='auto')entry.image.fetchPriority='auto';return entry.promise}
+ const image=new Image();image.fetchPriority=priority;if(f.srcset){image.sizes=sizes;image.srcset=f.srcset}image.src=f.src;
+ entry={image,promise:image.decode().catch(e=>{if(decoded.get(key)===entry)decoded.delete(key);throw e})};decoded.set(key,entry);
+ while(decoded.size>MAX_DECODED)decoded.delete(decoded.keys().next().value);return entry.promise};
 const show=(img,f,sizes)=>{img.sizes=f.srcset?sizes:'';img.srcset=f.srcset||'';img.src=f.src;img.alt=f.alt};
-const steps=new WeakMap(); // the picture each card is on its way to, so quick taps count and only the last one lands
+const lowData=()=>navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||'');
+const visibleCards=new Set(),queue=new Set(),warming=new WeakSet();let activeWarm=0;
+const warm=card=>{if(lowData()||!visibleCards.has(card)||warming.has(card)||!card.closest('.product-card').querySelector('.card-next'))return;queue.add(card);drain()};
+const drain=()=>{while(activeWarm<2&&queue.size){const card=queue.values().next().value;queue.delete(card);if(!visibleCards.has(card)||lowData()||warming.has(card))continue;
+ const startedAt=card.dataset.cardImage;activeWarm++;warming.add(card);(async()=>{const img=card.querySelector('.primary');if(!img.complete||!img.naturalWidth)return;
+ const frames=await gallery(card.dataset.product,card.dataset.media);if(!visibleCards.has(card)||frames.length<2)return;
+ const i=Number(card.dataset.cardImage||0),next=frames[(i+1)%frames.length],prev=frames[(i-1+frames.length)%frames.length];
+ await load(next,cardSizes(next),'low');if(visibleCards.has(card)&&prev!==next)await load(prev,cardSizes(prev),'low');
+ })().catch(()=>{}).finally(()=>{activeWarm--;warming.delete(card);if(startedAt!==card.dataset.cardImage)warm(card);drain()})}};
+const steps=new WeakMap(); // target index; only the latest requested image may replace the visible one
 const step=async(card,delta)=>{
  let frames;try{frames=await gallery(card.dataset.product,card.dataset.media)}catch{return}
- const n=frames.length,i=((steps.get(card)?.i??Number(card.dataset.cardImage||0))+delta+n)%n,ticket={i};steps.set(card,ticket);
- const f=frames[i],img=card.querySelector('.primary'),sizes=img.sizes||'46vw';let ok=true;
+ const n=frames.length;if(n<2)return;
+ const i=((steps.get(card)?.i??Number(card.dataset.cardImage||0))+delta+n)%n,ticket={i};steps.set(card,ticket);
+ const f=frames[i],img=card.querySelector('.primary'),sizes=cardSizes(f);let ok=true;
  try{await load(f,sizes)}catch{ok=false}
- if(steps.get(card)!==ticket)return;steps.set(card,null);
- if(!ok)return; // it did not arrive: the picture that is there stays
+ if(steps.get(card)!==ticket)return;steps.delete(card);
+ if(!ok)return;
  card.classList.add('manual-frame');show(img,f,sizes);img.classList.toggle('is-flat',f.view==='flat');img.classList.toggle('is-artfocus',f.view==='detail');
- // First pair mirrors the existing detail -> flat settle motion without a bounce.
  img.classList.toggle('early-zoom',i===1&&f.view==='worn');card.dataset.cardImage=i;
- card.closest('.product-card').querySelector('.card-next span').textContent=(i+1)+' / '+n
+ const counter=card.closest('.product-card').querySelector('.card-next span');if(counter)counter.textContent=(i+1)+' / '+n;
+ warm(card)
 };
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){const card=entry.target;
+ if(entry.isIntersecting){visibleCards.add(card);warm(card)}else{visibleCards.delete(card);queue.delete(card)}}},{threshold:0.25});
+ $$('.product-media').forEach(card=>{observer.observe(card);card.querySelector('.primary').addEventListener('load',()=>warm(card))});
+}
 // A cover that does not arrive: ask for the plain address once.
 $$('.product-media .primary').forEach(img=>{const retry=()=>{if(!img.srcset)return;img.srcset='';img.src=img.dataset.src+'?r=1'};img.addEventListener('error',retry,{once:true});if(img.complete&&!img.naturalWidth&&img.currentSrc)retry()});
-$$('.product-media').forEach(card=>{card.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const img=card.querySelector('.secondary');if(!img.src){img.srcset=img.dataset.srcset||'';img.src=img.dataset.src}if(img.complete&&img.naturalWidth)card.classList.add('secondary-ready');else img.addEventListener('load',()=>card.classList.add('secondary-ready'),{once:true})});let x=0,y=0,swiped=false;card.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;swiped=false},{passive:true});card.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)){step(card,dx<0?1:-1);swiped=true}},{passive:true});card.addEventListener('click',e=>{if(swiped){e.preventDefault();swiped=false}})});
+$$('.product-media').forEach(card=>{card.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const img=card.querySelector('.secondary');if(!img.src){img.srcset=img.dataset.srcset||'';img.src=img.dataset.src}if(img.complete&&img.naturalWidth)card.classList.add('secondary-ready');else img.addEventListener('load',()=>card.classList.add('secondary-ready'),{once:true})});let x=0,y=0,swiped=false;card.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;swiped=false;if(!lowData())warm(card)},{passive:true});card.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)){step(card,dx<0?1:-1);swiped=true}},{passive:true});card.addEventListener('click',e=>{if(swiped){e.preventDefault();swiped=false}})});
 $$('[data-card-next]').forEach(b=>b.addEventListener('click',()=>step(b.closest('.media-shell').querySelector('.product-media'),1)));
 const ed=$('#edition-dialog');$$('[data-edition]').forEach(b=>b.addEventListener('click',()=>{if(!ed.open){ed.showModal();autoFilm()}}));ed.querySelector('[data-close]').addEventListener('click',()=>ed.close());ed.addEventListener('close',()=>autoFilm());
 const navUpdate=()=>$('#masthead').classList.toggle('scrolled',scrollY>10);

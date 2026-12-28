@@ -3539,6 +3539,39 @@
      }
     ],
     "role": "cover"
+   },
+   {
+    "id": "air-02",
+    "alt": "AIR: Editorial back concept — linework approximate, not print proof",
+    "url": "/img/b01/air-02-1195-0c7a1a6cbc.webp",
+    "kind": "editorial",
+    "side": "back",
+    "width": 1195,
+    "height": 1600,
+    "status": "approved-concept",
+    "variants": [
+     {
+      "url": "/img/b01/air-02-240-38635db349.webp",
+      "bytes": 8046,
+      "width": 240
+     },
+     {
+      "url": "/img/b01/air-02-480-d6d6461d9c.webp",
+      "bytes": 37200,
+      "width": 480
+     },
+     {
+      "url": "/img/b01/air-02-768-0329ca76a6.webp",
+      "bytes": 61752,
+      "width": 768
+     },
+     {
+      "url": "/img/b01/air-02-1195-0c7a1a6cbc.webp",
+      "bytes": 119200,
+      "width": 1195
+     }
+    ],
+    "role": "detail"
    }
   ],
   "frames": [
@@ -3551,9 +3584,14 @@
     "view": "detail",
     "image": 0,
     "label": "Print crop · same image"
+   },
+   {
+    "view": "worn",
+    "image": 1,
+    "label": "Editorial back concept — linework approximate, not print proof"
    }
   ],
-  "media": "95fc29cb6c",
+  "media": "ee7f1d04a0",
   "availability": {
    "scope": "batch",
    "cap": 500,
