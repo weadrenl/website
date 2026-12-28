@@ -19,7 +19,7 @@ async function showPhoto(i){
  if(request!==photoRequest)return;
  img.sizes=t.dataset.sizes||'';img.srcset=t.dataset.srcset||'';img.src=t.dataset.src;img.dataset.mode=t.dataset.mode;img.classList.toggle('early-zoom',index===1&&t.dataset.mode==='worn');
  img.alt=article.querySelector('h1').textContent+': '+t.dataset.label;qs('#photo-count').textContent=(index+1)+' / '+thumbs.length+' · '+t.dataset.label;
- const caution=qs('#mobile-concept-caution');if(caution)caution.hidden=!/not print proof/i.test(t.dataset.label);
+ const caution=qs('#mobile-concept-caution');if(caution){caution.hidden=!/not print proof/i.test(t.dataset.label);caution.textContent=/print size approximate/i.test(t.dataset.label)?'Print size approximate · not a print proof.':/linework approximate/i.test(t.dataset.label)?'Linework approximate · not a print proof.':'Concept imagery · not a print proof.';}
  thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));dots.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));near()
 }
 thumbs.forEach(b=>b.addEventListener('click',()=>showPhoto(Number(b.dataset.photo))));

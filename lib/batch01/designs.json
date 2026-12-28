@@ -331,43 +331,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    },
    {
@@ -813,43 +813,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    },
    {
@@ -1181,43 +1181,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    },
    {
@@ -1326,199 +1326,237 @@
   "sizeUnit": "in",
   "images": [
    {
-    "id": "gravity-01",
-    "alt": "Gravity: Back concept",
-    "url": "/img/b01/gravity-01-1200-a3d440b694.webp",
+    "id": "gravity-r2-01",
+    "url": "/img/b01/gravity-r2-01-864-baf293dfa7.webp",
+    "width": 864,
+    "height": 1184,
+    "variants": [
+     {
+      "width": 240,
+      "url": "/img/b01/gravity-r2-01-240-906f10b29d.webp",
+      "bytes": 4700
+     },
+     {
+      "width": 480,
+      "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp",
+      "bytes": 19954
+     },
+     {
+      "width": 768,
+      "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+      "bytes": 33250
+     },
+     {
+      "width": 864,
+      "url": "/img/b01/gravity-r2-01-864-baf293dfa7.webp",
+      "bytes": 39194
+     }
+    ],
+    "alt": "Gravity: Walking back concept",
     "kind": "cover",
     "side": "back",
-    "width": 1200,
-    "height": 1607,
     "status": "approved-concept",
-    "variants": [
-     {
-      "url": "/img/b01/gravity-01-240-7b4a7bc1a2.webp",
-      "bytes": 8742,
-      "width": 240
-     },
-     {
-      "url": "/img/b01/gravity-01-480-7198765f3d.webp",
-      "bytes": 40874,
-      "width": 480
-     },
-     {
-      "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-      "bytes": 79742,
-      "width": 768
-     },
-     {
-      "url": "/img/b01/gravity-01-1200-a3d440b694.webp",
-      "bytes": 175890,
-      "width": 1200
-     }
-    ],
-    "role": "hover"
-   },
-   {
-    "id": "gravity-04",
-    "alt": "Gravity: Worn back concept",
-    "url": "/img/b01/gravity-04-1200-06ee351f9c.webp",
-    "kind": "editorial",
-    "side": "back",
-    "width": 1200,
-    "height": 1607,
-    "status": "approved-concept",
-    "variants": [
-     {
-      "url": "/img/b01/gravity-04-240-67100be39f.webp",
-      "bytes": 5490,
-      "width": 240
-     },
-     {
-      "url": "/img/b01/gravity-04-480-79777b770e.webp",
-      "bytes": 24536,
-      "width": 480
-     },
-     {
-      "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-      "bytes": 45860,
-      "width": 768
-     },
-     {
-      "url": "/img/b01/gravity-04-1200-06ee351f9c.webp",
-      "bytes": 93946,
-      "width": 1200
-     }
-    ],
     "role": "cover"
    },
    {
-    "id": "gravity-03",
-    "alt": "Gravity: Side fit concept",
-    "url": "/img/b01/gravity-03-1200-3df81202fe.webp",
-    "kind": "side",
-    "side": "side",
+    "id": "gravity-r2-02",
+    "url": "/img/b01/gravity-r2-02-1200-ce3296c411.webp",
     "width": 1200,
     "height": 1600,
-    "status": "approved-concept",
     "variants": [
      {
-      "url": "/img/b01/gravity-03-240-b3948b8521.webp",
-      "bytes": 3402,
-      "width": 240
+      "width": 240,
+      "url": "/img/b01/gravity-r2-02-240-96bd08f4d4.webp",
+      "bytes": 4018
      },
      {
-      "url": "/img/b01/gravity-03-480-1e3d6d4995.webp",
-      "bytes": 16618,
-      "width": 480
+      "width": 480,
+      "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp",
+      "bytes": 18292
      },
      {
-      "url": "/img/b01/gravity-03-768-a4307ea49e.webp",
-      "bytes": 30724,
-      "width": 768
+      "width": 768,
+      "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+      "bytes": 32366
      },
      {
-      "url": "/img/b01/gravity-03-1200-3df81202fe.webp",
-      "bytes": 70098,
-      "width": 1200
+      "width": 1200,
+      "url": "/img/b01/gravity-r2-02-1200-ce3296c411.webp",
+      "bytes": 81732
      }
     ],
+    "alt": "Gravity: Front emboss concept — not print proof",
+    "kind": "editorial",
+    "side": "front",
+    "status": "approved-concept",
+    "role": "hover"
+   },
+   {
+    "id": "gravity-r2-03",
+    "url": "/img/b01/gravity-r2-03-1200-c1082e0fa3.webp",
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+     {
+      "width": 240,
+      "url": "/img/b01/gravity-r2-03-240-3e4e77660e.webp",
+      "bytes": 6496
+     },
+     {
+      "width": 480,
+      "url": "/img/b01/gravity-r2-03-480-45a92c8b4c.webp",
+      "bytes": 28736
+     },
+     {
+      "width": 768,
+      "url": "/img/b01/gravity-r2-03-768-dbf48fbc22.webp",
+      "bytes": 48190
+     },
+     {
+      "width": 1200,
+      "url": "/img/b01/gravity-r2-03-1200-c1082e0fa3.webp",
+      "bytes": 86176
+     }
+    ],
+    "alt": "Gravity: Back concept — print size approximate, not print proof",
+    "kind": "editorial",
+    "side": "back",
+    "status": "approved-concept",
     "role": "detail"
    },
    {
-    "id": "gravity-05",
-    "alt": "Gravity: Print detail concept",
-    "url": "/img/b01/gravity-05-1200-e9b7fcd0b8.webp",
+    "id": "gravity-r2-04",
+    "url": "/img/b01/gravity-r2-04-1200-539bbf93fb.webp",
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+     {
+      "width": 240,
+      "url": "/img/b01/gravity-r2-04-240-47e4aa978f.webp",
+      "bytes": 3240
+     },
+     {
+      "width": 480,
+      "url": "/img/b01/gravity-r2-04-480-a18d7f22f7.webp",
+      "bytes": 14588
+     },
+     {
+      "width": 768,
+      "url": "/img/b01/gravity-r2-04-768-7b9a062f98.webp",
+      "bytes": 24862
+     },
+     {
+      "width": 1200,
+      "url": "/img/b01/gravity-r2-04-1200-539bbf93fb.webp",
+      "bytes": 45158
+     }
+    ],
+    "alt": "Gravity: Side fit concept — print size approximate, not print proof",
+    "kind": "side",
+    "side": "side",
+    "status": "approved-concept",
+    "role": "detail"
+   },
+   {
+    "id": "gravity-r2-05",
+    "url": "/img/b01/gravity-r2-05-1200-8ad92872e0.webp",
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+     {
+      "width": 240,
+      "url": "/img/b01/gravity-r2-05-240-a646ea6231.webp",
+      "bytes": 12706
+     },
+     {
+      "width": 480,
+      "url": "/img/b01/gravity-r2-05-480-8005914850.webp",
+      "bytes": 52248
+     },
+     {
+      "width": 768,
+      "url": "/img/b01/gravity-r2-05-768-5666a71e68.webp",
+      "bytes": 107456
+     },
+     {
+      "width": 1200,
+      "url": "/img/b01/gravity-r2-05-1200-8ad92872e0.webp",
+      "bytes": 190720
+     }
+    ],
+    "alt": "Gravity: Print detail concept — not print proof",
     "kind": "detail",
     "side": "back",
-    "width": 1200,
-    "height": 1607,
     "status": "approved-concept",
-    "variants": [
-     {
-      "url": "/img/b01/gravity-05-240-32954b2258.webp",
-      "bytes": 17826,
-      "width": 240
-     },
-     {
-      "url": "/img/b01/gravity-05-480-33f2f5abc0.webp",
-      "bytes": 62828,
-      "width": 480
-     },
-     {
-      "url": "/img/b01/gravity-05-768-738028c1f5.webp",
-      "bytes": 141696,
-      "width": 768
-     },
-     {
-      "url": "/img/b01/gravity-05-1200-e9b7fcd0b8.webp",
-      "bytes": 305844,
-      "width": 1200
-     }
-    ],
     "role": "detail"
    },
    {
-    "id": "gravity-06",
-    "alt": "Gravity: Hanger concept",
-    "url": "/img/b01/gravity-06-1200-4cc17b12db.webp",
-    "kind": "hanger",
-    "side": "back",
+    "id": "gravity-r2-06",
+    "url": "/img/b01/gravity-r2-06-1200-a45defbdcd.webp",
     "width": 1200,
-    "height": 1607,
-    "status": "approved-concept",
+    "height": 1600,
     "variants": [
      {
-      "url": "/img/b01/gravity-06-240-2ed1c3bf40.webp",
-      "bytes": 5650,
-      "width": 240
+      "width": 240,
+      "url": "/img/b01/gravity-r2-06-240-998d88cdc6.webp",
+      "bytes": 4722
      },
      {
-      "url": "/img/b01/gravity-06-480-b7be3a1c67.webp",
-      "bytes": 24320,
-      "width": 480
+      "width": 480,
+      "url": "/img/b01/gravity-r2-06-480-310aef4b8d.webp",
+      "bytes": 19636
      },
      {
-      "url": "/img/b01/gravity-06-768-7ea3b4c41d.webp",
-      "bytes": 45306,
-      "width": 768
+      "width": 768,
+      "url": "/img/b01/gravity-r2-06-768-d3041c6d01.webp",
+      "bytes": 33844
      },
      {
-      "url": "/img/b01/gravity-06-1200-4cc17b12db.webp",
-      "bytes": 97272,
-      "width": 1200
+      "width": 1200,
+      "url": "/img/b01/gravity-r2-06-1200-a45defbdcd.webp",
+      "bytes": 59184
      }
     ],
+    "alt": "Gravity: Hanger concept",
+    "kind": "hanger",
+    "side": "back",
+    "status": "approved-concept",
     "role": "detail"
    }
   ],
   "frames": [
    {
-    "view": "worn",
     "image": 0,
-    "label": "Back concept"
+    "view": "worn",
+    "label": "Walking back concept"
    },
    {
-    "view": "worn",
     "image": 1,
-    "label": "Worn back concept"
-   },
-   {
     "view": "worn",
+    "label": "Front emboss concept — not print proof"
+   },
+   {
     "image": 2,
-    "label": "Side fit concept"
+    "view": "worn",
+    "label": "Back concept — print size approximate, not print proof"
    },
    {
-    "view": "detail",
     "image": 3,
-    "label": "Print detail concept"
+    "view": "worn",
+    "label": "Side fit concept — print size approximate, not print proof"
    },
    {
-    "view": "flat",
     "image": 4,
+    "view": "detail",
+    "label": "Print detail concept — not print proof"
+   },
+   {
+    "image": 5,
+    "view": "flat",
     "label": "Hanger concept"
    }
   ],
-  "media": "b2415e6339",
+  "media": "8b668769dd",
   "availability": {
    "scope": "batch",
    "cap": 500,
@@ -2115,43 +2153,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    }
   ]
@@ -2597,43 +2635,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    }
   ]
@@ -2965,43 +3003,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    }
   ]
@@ -3409,43 +3447,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    }
   ]
@@ -3744,43 +3782,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    }
   ]
@@ -4112,43 +4150,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    }
   ]
@@ -4556,43 +4594,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    }
   ]
@@ -4962,43 +5000,43 @@
     "price": 1349,
     "mrp": 1599,
     "cover": {
-     "url": "/img/b01/gravity-04-768-1f1ce787d1.webp",
-     "alt": "Gravity: Worn back concept",
+     "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp",
+     "alt": "Gravity: Walking back concept",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1052,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-04-480-79777b770e.webp"
+       "url": "/img/b01/gravity-r2-01-480-b109c653c7.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-04-768-1f1ce787d1.webp"
+       "url": "/img/b01/gravity-r2-01-768-6d77c7967d.webp"
       }
      ]
     },
     "hover": {
-     "url": "/img/b01/gravity-01-768-0e7c1da90d.webp",
-     "alt": "Gravity: Back concept",
+     "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp",
+     "alt": "Gravity: Front emboss concept — not print proof",
      "view": "worn",
      "width": 768,
-     "height": 1028,
+     "height": 1024,
      "variants": [
       {
        "width": 480,
-       "url": "/img/b01/gravity-01-480-7198765f3d.webp"
+       "url": "/img/b01/gravity-r2-02-480-ad163bb478.webp"
       },
       {
        "width": 768,
-       "url": "/img/b01/gravity-01-768-0e7c1da90d.webp"
+       "url": "/img/b01/gravity-r2-02-768-d57d744a47.webp"
       }
      ],
      "sameImage": false
     },
-    "frames": 5,
-    "coverFrame": 1,
-    "media": "b2415e6339",
+    "frames": 6,
+    "coverFrame": 0,
+    "media": "8b668769dd",
     "availability": "batch-01"
    }
   ]

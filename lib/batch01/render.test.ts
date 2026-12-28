@@ -75,7 +75,7 @@ test('new pictures: a card opens at its cover\'s own place, and every design say
 test('product page: one full photo in the page, tiny files in the strip, the rest only named', () => {
   for (const d of Object.values(D)) {
     const now = designPage(d, closed), main = now.match(/<img id="main-photo"[^>]*>/)![0], strip = now.match(/data-photo="\d+"[^>]*><img [^>]*>/g)!;
-    assert.match(attr(main, 'srcset')!, /1[012]\d\dw|59\dw/); assert.equal(strip.length, d.frames.length);
+    assert.match(attr(main, 'srcset')!, /1[012]\d\dw|59\dw|864w/); assert.equal(strip.length, d.frames.length);
     for (const t of strip) assert.match(t.slice(t.indexOf('<img')), /-240-/);
   }
 });
