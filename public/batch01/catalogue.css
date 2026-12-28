@@ -66,3 +66,6 @@
 @media(max-width:760px){.hero-variant-b #pair.bundle-editorial{grid-template-columns:1fr;gap:23px;margin-block:40px}.hero-variant-b #pair .bundle-editorial-photos{gap:7px}.hero-variant-b #pair .bundle-editorial-photos img{border-radius:6px}.hero-variant-b #pair .bundle-editorial-photos a>span{display:grid;font-size:12px;padding-top:7px;gap:2px}.hero-variant-b #pair .bundle-editorial-info{grid-row:1}.hero-variant-b #pair h2{font-size:36px;margin-bottom:9px}.hero-variant-b #pair .bundle-subtitle{font-size:14px;margin-bottom:15px}.hero-variant-b #pair .bundle-editorial-prices>b{font-size:44px}.hero-variant-b #pair .bundle-editorial-saved{margin-bottom:12px}.hero-variant-b #pair .bundle-two{margin-bottom:10px}.hero-variant-b #pair .bundle-editorial-note{font-size:11px}}
 
 .inline-arrow{display:inline-block;vertical-align:-.08em;flex:none;stroke:currentColor}
+
+/* Portrait campaign: preserve heads and back graphics; let excess lower rock/legs crop. */
+@media(max-aspect-ratio:2/3){.hero-variant-b .hero-media img,.hero-variant-b #inline-motion{object-position:50% 25%}}

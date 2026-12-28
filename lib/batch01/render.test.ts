@@ -19,7 +19,7 @@ const tags = (s: string) => (s.replace(/<div class="product-share"[\s\S]*?<\/div
 
 test('home page: the approved page', () => {
   const plain = (s: string) => tags(s.replace(/ data-tier="\w+"/g, '').replace(/connect-src '(none|self)'/, 'connect-src').replace(/(catalogue)(-\w+)?\.(js|css)(\?v=x)?/g, '$1.$3'));
-  const approvedEditorial = (s: string) => s.replace('src="/img/revamp-preview/edition/desktop-summit-b01-18-poster.jpg" width="1280" height="712" alt="Three figures wearing black graphic tees on a mountain ridge at sunset."', 'src="/img/revamp-preview/edition/desktop-clean-poster.jpg" width="1280" height="720" alt="Three figures on a ridge at sunset, Molten’s fire print across the nearest black tee."').replace('BATCH 01 / 12 DESIGNS', 'Batch 01 · 12 designs').replace('>All <span class="b-only filter-number"', '>All designs <span class="b-only filter-number"').replace('>Collection pricing</span>', '>Pair or trio</span>').replace(/<section class="pair-feature bundle-editorial"[\s\S]*?<\/section>/, '<section id="pair"></section>');
+  const approvedEditorial = (s: string) => s.replace('mobile-summit-b01-poster.jpg', 'mobile-clean-poster.jpg').replace('src="/img/revamp-preview/edition/desktop-summit-b01-18-poster.jpg" width="1280" height="712" alt="Three figures wearing black graphic tees on a mountain ridge at sunset."', 'src="/img/revamp-preview/edition/desktop-clean-poster.jpg" width="1280" height="720" alt="Three figures on a ridge at sunset, Molten’s fire print across the nearest black tee."').replace('BATCH 01 / 12 DESIGNS', 'Batch 01 · 12 designs').replace('>All <span class="b-only filter-number"', '>All designs <span class="b-only filter-number"').replace('>Collection pricing</span>', '>Pair or trio</span>').replace(/<section class="pair-feature bundle-editorial"[\s\S]*?<\/section>/, '<section id="pair"></section>');
   assert.deepEqual(plain(approvedEditorial(home(C0))), plain(approvedEditorial(approved('index'))));
 });
 
@@ -125,13 +125,13 @@ test('iPhone-safe vector arrows and one accessible dot per product frame', () =>
   }
 });
 
-test('desktop uses the approved ping-pong hero, mobile retains its own crop', () => {
+test('desktop and mobile use independent approved ping-pong heroes', () => {
   const markup = home();
   assert.match(markup, /desktop-summit-b01-18-poster\.jpg/);
-  assert.match(markup, /mobile-clean-poster\.jpg/);
+  assert.match(markup, /mobile-summit-b01-poster\.jpg/);
   assert.match(markup, /<video id="inline-motion" muted playsinline loop preload="none"/);
   const js = readFileSync('public/batch01/catalogue.js', 'utf8');
-  assert.match(js, /portrait\.matches \? '\/img\/revamp-preview\/edition\/mobile-campaign-clean-loop\.mp4' : '\/img\/revamp-preview\/edition\/desktop-summit-b01-18-pingpong\.mp4'/);
+  assert.match(js, /portrait\.matches \? '\/img\/revamp-preview\/edition\/mobile-summit-b01-pingpong\.mp4' : '\/img\/revamp-preview\/edition\/desktop-summit-b01-18-pingpong\.mp4'/);
 });
 
 test('all twelve product pages have a versioned share URL and retain canonical SEO URL', () => {
